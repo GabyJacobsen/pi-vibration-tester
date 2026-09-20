@@ -9,6 +9,10 @@ const int MAX_PULSE = 2000;   // 2000 us = Rotação máxima
 Servo esc;
 int pulsoAtual = MIN_PULSE;
 
+void ajustarPulso(int alvo);
+void paradaEmergencia();
+void exibirAjuda();
+
 void setup() {
   Serial.begin(115200);
   delay(1500);
