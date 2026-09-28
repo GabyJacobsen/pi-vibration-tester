@@ -20,8 +20,8 @@ O módulo GY-291 possui pinos de seleção de modo e endereço que precisam de a
  [ Conexões da ESC mantidas do teste anterior: ]
     GPIO 18      ────────────────►  Fio fino Amarelo/Branco (Sinal PWM)[cite: 1, 4]
     GND          ────────────────►  Fio fino Preto/Marrom (GND de sinal)[cite: 1, 4]
-    (Isolado)    ────────────────   Fio fino Vermelho da ESC (BEC 5V cortado/isolado)[cite: 1, 4]
-    Fonte 12V    ────────────────►  Cabos grossos da ESC (Vermelho no +, Preto no -)[cite: 1, 4]
+    (Isolado)    ────────────────   Fio fino Vermelho da ESC (BEC 5V cortado/isolado)
+    Fonte 12V    ────────────────►  Cabos grossos da ESC (Vermelho no +, Preto no -)
 
 ```
 
