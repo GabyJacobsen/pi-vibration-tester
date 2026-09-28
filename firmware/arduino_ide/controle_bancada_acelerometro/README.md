@@ -2,6 +2,8 @@ A integração do acelerômetro digital (ADXL345) ao circuito atual da ESP32 com
 
 O módulo **GY-291 (ADXL345)** é conectado à ESP32 por meio do barramento I2C, integrando a leitura de aceleração de alta taxa ao circuito já montado com o ESC e o motor BLDC.
 
+**O código foi estruturado especificamente para a ESC BIDIRECIONAL.**
+
 ---
 
 ### 1. Esquema de Ligação do Circuito
