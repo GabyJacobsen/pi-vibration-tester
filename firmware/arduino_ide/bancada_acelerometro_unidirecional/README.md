@@ -10,18 +10,18 @@ O módulo GY-291 possui pinos de seleção de modo e endereço que precisam de a
 
 ```text
  [ ESP32-WROOM ]                   [ Módulo GY-291 (ADXL345) ]
-    3V3          ────────────────►  VCC
-    GND          ────────────────►  GND
-    GPIO 21      ────────────────►  SDA
-    GPIO 22      ────────────────►  SCL
-    3V3          ────────────────►  CS   (Mantém o módulo em modo I2C)
-    GND          ────────────────►  SDO  (Define o endereço I2C como 0x53)
+    3V3            ────────────────►  VCC
+    GND            ────────────────►  GND
+    GPIO 21 (p6)   ────────────────►  SDA
+    GPIO 22 (p3)   ────────────────►  SCL
+    3V3            ────────────────►  CS   (Mantém o módulo em modo I2C)
+    GND            ────────────────►  SDO  (Define o endereço I2C como 0x53)
 
  [ Conexões da ESC mantidas do teste anterior: ]
-    GPIO 18      ────────────────►  Fio fino Amarelo/Branco (Sinal PWM)
-    GND          ────────────────►  Fio fino Preto/Marrom (GND de sinal)
-    (Isolado)    ────────────────   Fio fino Vermelho da ESC (BEC 5V cortado/isolado)
-    Fonte 12V    ────────────────►  Cabos grossos da ESC (Vermelho no +, Preto no -)
+    GPIO 18 (p9)  ────────────────►  Fio fino Amarelo/Branco (Sinal PWM)
+    GND           ────────────────►  Fio fino Preto/Marrom (GND de sinal)
+    (Isolado)     ────────────────   Fio fino Vermelho da ESC (BEC 5V cortado/isolado)
+    Fonte 12V     ────────────────►  Cabos grossos da ESC (Vermelho no +, Preto no -)
 
 ```
 
