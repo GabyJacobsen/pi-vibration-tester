@@ -1,7 +1,25 @@
+/**
+ * ==============================================================================
+ * @file    main.cpp
+ * @brief   Firmware de Controle de Bancada Vibratória - Versão PlatformIO
+ * @version 1.0.0 (Equivalente ao Ensaio 01: ESC Unidirecional)
+ * @target  ESP32-WROOM-32 (ESP32 Dev Module)
+ * 
+ * NOTA DE VERSÃO:
+ * Este código corresponde à versão do primeiro ensaio de validação de bancada:
+ * - Modo de Controle: ESC Unidirecional convencional (SimonK / BLHeli aero)
+ * - Faixa de Pulso: 1000 us (0% / Repouso) a 2000 us (100% / ~14.000 RPM a 233 Hz)
+ * - Rotina de Armamento: Sinal em 1000 us durante 3,5 segundos
+ * - Código equivalente na Arduino IDE:
+ *   firmware/arduino/calibration-and-tests/01_esc_unidirectional/01_esc_unidirectional.ino
+ * ==============================================================================
+ */
+
 #include <Arduino.h>
 #include <ESP32Servo.h>
 
 // Definição dos pinos e limites do pulso PWM (padrão ESC)
+
 const int ESC_PIN = 18;       // GPIO conectado ao fio de sinal do ESC
 const int MIN_PULSE = 1000;   // 1000 us = Motor parado (repouso)
 const int MAX_PULSE = 2000;   // 2000 us = Rotação máxima
