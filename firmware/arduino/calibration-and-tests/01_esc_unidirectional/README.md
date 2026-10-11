@@ -6,12 +6,14 @@ Documentação técnica do firmware para acionamento e controle dos motores brus
 
 ## 📌 Visão Geral do Firmware
 
-* **Arquivo principal:** `controle_bancada.ino`
+* **Arquivo principal:** `01_esc_unidirectional.ino`
+* **Tipo de Controle:** ESC Unidirecional (Padrão Aero / SimonK / BLHeli convencional)
 * **Microcontrolador Alvo:** ESP32-WROOM-32 (ESP32 DevKit V1)
 * **Frequência de Pulso ESC:** 50 Hz (período de 20 ms)
 * **Faixa de Trabalho do Pulso:** 1000 µs (0% / parado) a 2000 µs (100% / ~14.000 RPM a 233 Hz)
 * **Pino de Saída PWM:** GPIO 18 (ligado em paralelo ao sinal dos dois ESCs)
 * **Taxa de Comunicação Serial:** 115200 baud
+
 
 ---
 

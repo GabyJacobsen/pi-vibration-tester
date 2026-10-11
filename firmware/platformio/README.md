@@ -4,6 +4,14 @@ Documentação técnica para compilação, upload e monitoramento do firmware da
 
 ---
 
+## 📌 Versão Atual do Código (`src/main.cpp`)
+
+* **Versão Implementada:** `v1.0.0`
+* **Tipo de Controle:** **Ensaio 01 — ESC Unidirecional** (Pulso de 1000 µs a 2000 µs, armamento em 1000 µs).
+* **Equivalente na Arduino IDE:** [`firmware/arduino/calibration-and-tests/01_esc_unidirectional/01_esc_unidirectional.ino`](../arduino/calibration-and-tests/01_esc_unidirectional/01_esc_unidirectional.ino).
+* **Finalidade:** Primeiro ensaio de bancada para acionamento e validação de RPM dos motores brushless 1806 operando em rotação direta.
+
+
 ## 📌 1. Estrutura do Projeto
 
 O projeto segue a estrutura padrão do PlatformIO para controle de versão:
