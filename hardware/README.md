@@ -8,12 +8,19 @@ Documentação dos circuitos de potência, condicionamento de sinais, placas de 
 
 ```text
 hardware/
-├── schematics/           # Diagramas esquemáticos gerais em PDF ou imagens de alta resolução
-├── wiring/               # Diagramas de chicote elétrico de bancada e conexões físicas
-└── pcb/                  # Projeto da placa de circuito impresso (KiCad / EasyEDA)
-    ├── gerber/           # Arquivos de fabricação industrial (.zip com arquivos Gerber RS-274X)
-    └── bom/              # Lista de materiais elétricos (Bill of Materials - BOM.csv)
+├── boards/                   # Projetos e placas KiCad versionados incrementalmente
+│   ├── 01_esc_power_basic/   # Circuito de potência básico sem sensores (ESP32 + 2x ESCs + 12V + E-Stop)
+│   ├── 02_esc_adxl345/       # Circuito com sensor acelerômetro ADXL345 (I2C GPIO 21/22)
+│   └── main_controller/      # Placa controladora principal consolidada
+├── wiring/                   # Diagramas de chicote elétrico de bancada e conexões físicas
+└── exports/                  # Arquivos gerados para manufatura e documentação
+    ├── schematics/           # Esquemáticos exportados em PDF e SVG
+    ├── gerber/               # Arquivos de fabricação industrial (.zip com arquivos Gerber RS-274X)
+    └── bom/                  # Lista de materiais elétricos (Bill of Materials - BOM.csv)
 ```
+
+> 💡 **Convenção de Projetos no KiCad:**  
+> Cada subpasta dentro de `boards/` mantém seu próprio projeto unificado (`.kicad_pro`, `.kicad_sch` e `.kicad_pcb` com o mesmo nome base). Isso assegura sincronização nativa de trilhas e componentes (via tecla `F8`), anotações consistentes e rastreabilidade independente de cada fase de desenvolvimento.
 
 ---
 
