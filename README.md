@@ -124,16 +124,18 @@ pi-vibration-tester/
 │
 ├── hardware/                          # ⚡ Subsistema Elétrico e Eletrônico
 │   ├── README.md                      # Guia do chicote de potência e pinagem
-│   ├── schematics/                    # Diagramas esquemáticos gerais
+│   ├── boards/                        # Projetos KiCad versionados (01_esc_power, 02_esc_adxl345, main)
 │   ├── wiring/                        # Esquema de ligações de bancada e E-Stop
-│   └── pcb/                           # Placa de circuito impresso (KiCad / Gerbers / BOM)
+│   └── exports/                       # Saídas para fabricação e docs (Gerbers, BOM, PDFs)
 │
 ├── firmware/                          # 💻 Códigos Embarcados para ESP32
 │   ├── README.md                      # Guia de compilação, upload e bibliotecas
 │   ├── arduino/                       # 🟢 CÓDIGOS PARA ARDUINO IDE (Ambiente Principal)
 │   │   ├── calibration-and-tests/     # Ensaios modulares de validação de bancada
 │   │   │   ├── 01_esc_unidirectional/ # Ensaio com ESC unipolar (1000 a 2000 µs)
-│   │   │   └── 02_esc_bidirectional/  # Ensaio com ESC bidirecional (neutro em 1500 µs)
+│   │   │   ├── 02_esc_bidirectional/  # Ensaio com ESC bidirecional (neutro em 1500 µs)
+│   │   │   ├── 03_esc_unidirectional_adxl345/ # Ensaio com telemetria ADXL345
+│   │   │   └── 04_esc_adxl345_control/ # Controle com realimentação do acelerômetro
 │   │   └── main_controller/           # Firmware integrado da bancada (PWM + Sweep + MEMS)
 │   └── platformio/                    # 🔵 Ambiente C++ PlatformIO (src, lib, include)
 │
