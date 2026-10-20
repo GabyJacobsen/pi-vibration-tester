@@ -132,11 +132,9 @@ pi-vibration-tester/
 │   ├── README.md                      # Guia de compilação, upload e bibliotecas
 │   ├── arduino/                       # 🟢 CÓDIGOS PARA ARDUINO IDE (Ambiente Principal)
 │   │   ├── calibration-and-tests/     # Ensaios modulares de validação de bancada
-│   │   │   ├── 01_esc_unidirectional/ # Ensaio com ESC unipolar (1000 a 2000 µs)
-│   │   │   ├── 02_esc_bidirectional/  # Ensaio com ESC bidirecional (neutro em 1500 µs)
-│   │   │   ├── 03_esc_unidirectional_adxl345/ # Ensaio com telemetria ADXL345
-│   │   │   └── 04_esc_adxl345_control/ # Controle com realimentação do acelerômetro
-│   │   └── main_controller/           # Firmware integrado da bancada (PWM + Sweep + MEMS)
+│   │   │   ├── unidirectional/        # 🟢 Ensaios com ESC Unidirecional (01_manual, 02_telemetria, 03_malha_fechada)
+│   │   │   └── bidirectional/         # 🔵 Ensaios com ESC Bidirecional (01_manual, 02_telemetria)
+│   │   └── main_controller/           # Firmware integrado da bancada (PWM + Sweep + ADXL345)
 │   └── platformio/                    # 🔵 Ambiente C++ PlatformIO (src, lib, include)
 │
 ├── software/                          # 📊 Software de Apoio e Análise de Dados
@@ -163,8 +161,9 @@ pi-vibration-tester/
 
 1. Instale o pacote de placas da Espressif e a biblioteca **ESP32Servo** (veja detalhes em [`firmware/README.md`](firmware/README.md)).
 2. Navegue até o código desejado:
-   * Para teste de ESC comum: abra [`firmware/arduino/calibration-and-tests/01_esc_unidirectional/01_esc_unidirectional.ino`](firmware/arduino/calibration-and-tests/01_esc_unidirectional/01_esc_unidirectional.ino).
-   * Para teste de ESC bidirecional: abra [`firmware/arduino/calibration-and-tests/02_esc_bidirectional/02_esc_bidirectional.ino`](firmware/arduino/calibration-and-tests/02_esc_bidirectional/02_esc_bidirectional.ino).
+   * Para teste de ESC unidirecional básico: abra [irmware/arduino/calibration-and-tests/unidirectional/01_esc_unidirectional/01_esc_unidirectional.ino](firmware/arduino/calibration-and-tests/unidirectional/01_esc_unidirectional/01_esc_unidirectional.ino).
+   * Para controle em malha fechada (ADXL345): abra [irmware/arduino/calibration-and-tests/unidirectional/03_esc_control_adxl345/03_esc_control_adxl345.ino](firmware/arduino/calibration-and-tests/unidirectional/03_esc_control_adxl345/03_esc_control_adxl345.ino).
+   * Para teste de ESC bidirecional: abra [irmware/arduino/calibration-and-tests/bidirectional/01_esc_bidirectional/01_esc_bidirectional.ino](firmware/arduino/calibration-and-tests/bidirectional/01_esc_bidirectional/01_esc_bidirectional.ino).
 3. Selecione a placa **ESP32 Dev Module**, garanta **Flash Mode = DIO** e taxa de **Upload = 115200**.
 4. Conecte o cabo USB, clique em **Carregar** e abra o **Monitor Serial a 115200 baud**.
 

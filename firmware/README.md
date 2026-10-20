@@ -9,10 +9,16 @@ Diretório central dos códigos embarcados para o microcontrolador **ESP32-WROOM
 ```text
 firmware/
 ├── arduino/                           # 🟢 AMBIENTE PRINCIPAL (Arduino IDE)
-│   ├── calibration-and-tests/         # Ensaios modulares de validação de bancada
-│   │   ├── 01_esc_unidirectional/     # Teste de ESC unidirecional padrão (1000 a 2000 µs)
-│   │   └── 02_esc_bidirectional/      # Teste de ESC bidirecional / modo 3D (neutro em 1500 µs)
-│   └── main_controller/               # Firmware integrado final (PWM + varredura 0-233 Hz + MPU6050)
+│   ├── calibration-and-tests/         # Ensaios modulares de calibração e validação
+│   │   ├── unidirectional/            # 🟢 Ensaios com ESC Unidirecional (01_manual, 02_telemetria, 03_malha_fechada)
+│   │   │   ├── 01_esc_unidirectional/
+│   │   │   ├── 02_esc_unidirectional_adxl345/
+│   │   │   ├── 03_esc_control_adxl345/
+│   │   │   └── 04_esc_lcd_adxl345/
+│   │   └── bidirectional/             # 🔵 Ensaios com ESC Bidirecional (Modo 3D / Ré)
+│   │       ├── 01_esc_bidirectional/
+│   │       └── 02_esc_bidirectional_adxl345/
+│   └── main_controller/               # Firmware integrado final (PWM + varredura 0-233 Hz + ADXL345)
 │
 └── platformio/                        # 🔵 AMBIENTE ALTERNATIVO (PlatformIO / VS Code)
     ├── platformio.ini                 # Configuração de build interna
@@ -51,4 +57,3 @@ Para desenvolvedores que preferem compilar via linha de comando ou utilizar a ba
 * **Versão atual em `firmware/platformio/src/main.cpp`:** Corresponde ao **Ensaio 01 (ESC Unidirecional)**, adaptado para C++ padrão com inclusão de `<Arduino.h>` e protótipos de função.
 * Isso permite compilar (`pio run`) e gravar (`pio run --target upload`) **diretamente da pasta raiz do projeto**, sem necessidade de navegar para subdiretórios.
 * Consulte o guia detalhado em [`firmware/platformio/README.md`](platformio/README.md).
-

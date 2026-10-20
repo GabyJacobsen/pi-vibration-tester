@@ -1,4 +1,4 @@
-# 🔄 Ensaio 02: Controle de ESC Bidirecional (Modo 3D / Ré)
+# 🔄 Ensaio 01: Controle de ESC Bidirecional (Modo 3D / Ré)
 
 Documentação do ensaio de bancada para motores brushless utilizando drivers ESC configurados em modo bidirecional (ex.: firmwares BLHeli-3D, drivers automotivos/náuticos ou drivers reversíveis).
 
@@ -6,7 +6,7 @@ Documentação do ensaio de bancada para motores brushless utilizando drivers ES
 
 ## 📌 Visão Geral
 
-* **Arquivo principal:** `02_esc_bidirectional.ino`
+* **Arquivo principal:** `01_esc_bidirectional.ino`
 * **Microcontrolador Alvo:** ESP32-WROOM-32 (ESP32 DevKit V1)
 * **Frequência de Pulso ESC:** 50 Hz (período de 20 ms)
 * **Ponto Neutro (Motor Parado):** 1500 µs
