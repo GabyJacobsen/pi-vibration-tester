@@ -1,4 +1,4 @@
-# 💻 Firmware — Plataforma de Ensaios Vibratórios
+# 💻 Firmware — Plataforma de Ensaios Vibratórios!!
 
 Diretório central dos códigos embarcados para o microcontrolador **ESP32-WROOM-32**, responsáveis pelo acionamento PWM dos motores brushless, rotinas de segurança, sensoriamento inercial e telemetria.
 
