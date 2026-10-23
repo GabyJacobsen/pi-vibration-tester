@@ -8,16 +8,17 @@ Documentação dos circuitos de potência, condicionamento de sinais, placas de 
 
 ```text
 hardware/
-├── boards/                   # Projetos e placas KiCad versionados incrementalmente
-│   ├── 01_esc_power_basic/   # Circuito de potência básico sem sensores (ESP32 + 2x ESCs + 12V + E-Stop)
-│   ├── 02_esc_adxl345/       # Circuito com sensor acelerômetro ADXL345 (I2C GPIO 21/22)
-│   ├── 03_esc_lcd_adxl345/   # Circuito com ADXL345 e Display LCD 16x2 I2C compartilhado
-│   └── main_controller/      # Placa controladora principal consolidada
-├── wiring/                   # Diagramas de chicote elétrico de bancada e conexões físicas
-└── exports/                  # Arquivos gerados para manufatura e documentação
-    ├── schematics/           # Esquemáticos exportados em PDF e SVG
-    ├── gerber/               # Arquivos de fabricação industrial (.zip com arquivos Gerber RS-274X)
-    └── bom/                  # Lista de materiais elétricos (Bill of Materials - BOM.csv)
+├── boards/                         # Projetos e placas KiCad versionados incrementalmente
+│   ├── 01_esc_power_basic/         # Circuito de potência básico sem sensores (ESP32 + 2x ESCs + 12V + E-Stop)
+│   ├── 02_esc_adxl345/             # Circuito com sensor acelerômetro ADXL345 (I2C GPIO 21/22)
+│   ├── 03_esc_lcd_adxl345/         # Circuito com ADXL345 e Display LCD 16x2 I2C compartilhado
+│   ├── 04_esc_lcd_adxl345_buck/    # Bancada autônoma com regulador Buck LM2596 (12V para 5V)
+│   └── main_controller/            # Placa controladora principal consolidada
+├── wiring/                         # Diagramas de chicote elétrico de bancada e conexões físicas
+└── exports/                        # Arquivos gerados para manufatura e documentação
+    ├── schematics/                 # Esquemáticos exportados em PDF e SVG
+    ├── gerber/                     # Arquivos de fabricação industrial (.zip com arquivos Gerber RS-274X)
+    └── bom/                        # Lista de materiais elétricos (Bill of Materials - BOM.csv)
 ```
 
 > 💡 **Convenção de Projetos no KiCad:**  
