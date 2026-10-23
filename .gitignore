@@ -79,3 +79,7 @@ Testing/
 *.sketch/
 
 .agents
+
+# --- VS Code Local History & KiCad Locks ---
+.history/
+*.lck
