@@ -11,6 +11,7 @@ hardware/
 ├── boards/                   # Projetos e placas KiCad versionados incrementalmente
 │   ├── 01_esc_power_basic/   # Circuito de potência básico sem sensores (ESP32 + 2x ESCs + 12V + E-Stop)
 │   ├── 02_esc_adxl345/       # Circuito com sensor acelerômetro ADXL345 (I2C GPIO 21/22)
+│   ├── 03_esc_lcd_adxl345/   # Circuito com ADXL345 e Display LCD 16x2 I2C compartilhado
 │   └── main_controller/      # Placa controladora principal consolidada
 ├── wiring/                   # Diagramas de chicote elétrico de bancada e conexões físicas
 └── exports/                  # Arquivos gerados para manufatura e documentação
