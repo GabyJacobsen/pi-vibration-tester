@@ -1,4 +1,4 @@
-# 💻 Firmware — Plataforma de Ensaios Vibratórios!!
+# 💻 Firmware — Plataforma de Ensaios Vibratórios
 
 Diretório central dos códigos embarcados para o microcontrolador **ESP32-WROOM-32**, responsáveis pelo acionamento PWM dos motores brushless, rotinas de segurança, sensoriamento inercial e telemetria.
 
@@ -10,11 +10,11 @@ Diretório central dos códigos embarcados para o microcontrolador **ESP32-WROOM
 firmware/
 ├── arduino/                           # 🟢 AMBIENTE PRINCIPAL (Arduino IDE)
 │   ├── calibration-and-tests/         # Ensaios modulares de calibração e validação
-│   │   ├── unidirectional/            # 🟢 Ensaios com ESC Unidirecional (01_manual, 02_telemetria, 03_malha_fechada)
+│   │   ├── unidirectional/            # 🟢 Ensaios com ESC Unidirecional (01_manual, 02_telemetria, 03_lcd, 04_malha_fechada)
 │   │   │   ├── 01_esc_unidirectional/
 │   │   │   ├── 02_esc_unidirectional_adxl345/
-│   │   │   ├── 03_esc_control_adxl345/
-│   │   │   └── 04_esc_lcd_adxl345/
+│   │   │   ├── 03_esc_lcd_adxl345/
+│   │   │   └── 04_esc_control_adxl345/
 │   │   └── bidirectional/             # 🔵 Ensaios com ESC Bidirecional (Modo 3D / Ré)
 │   │       ├── 01_esc_bidirectional/
 │   │       └── 02_esc_bidirectional_adxl345/
@@ -38,8 +38,9 @@ A Arduino IDE é o ambiente preferencial para a maioria dos desenvolvedores. Par
 1. **Pacote de Placas ESP32 instalado:**
    * URL de placas adicionais: `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
    * Placa selecionada: **ESP32 Dev Module**
-2. **Biblioteca Obrigatória:**
-   * **ESP32Servo** (por *Kevin Harrington* / *madhephaestus*), instalada via Gerenciador de Bibliotecas (`Ctrl + Shift + I`).
+2. **Bibliotecas Obrigatórias:**
+   * **`ESP32Servo`** (por *Kevin Harrington* / *madhephaestus*).
+   * **`LiquidCrystal_I2C`** (por *Frank de Brabander* ou *Marco Schwartz*), necessária para os ensaios com display.
 
 ### Parâmetros de Gravação Obrigatórios (Menu Ferramentas)
 * **Flash Mode:** `DIO` *(CRÍTICO: não use QIO/Octal em ESP32-WROOM-32)*

@@ -1,4 +1,4 @@
-# 🎯 Ensaio 03: Controle em Malha Fechada de Frequência (ESP32 + ESC Unidirecional + ADXL345)
+# 🎯 Ensaio 04: Controle em Malha Fechada de Frequência (ESP32 + ESC Unidirecional + ADXL345)
 
 Documentação técnica do firmware de **controle em malha fechada (Closed-Loop Frequency Control)** para a bancada de ensaios vibratórios de qualificação estrutural de nanossatélites da equipe **Ad Astra (IFSC / OBSAT)**.
 
