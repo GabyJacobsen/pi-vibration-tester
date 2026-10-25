@@ -34,7 +34,7 @@ Utiliza drivers ESC com sinal convencional de aeromodelo:
 | **01** | [`01_esc_unidirectional.ino`](unidirectional/01_esc_unidirectional/01_esc_unidirectional.ino) | Validação do protocolo PWM (50 Hz na GPIO 18), rotina de armamento e comandos seriais (+, -, 0 a 100%). |
 | **02** | [`02_esc_unidirectional_adxl345.ino`](unidirectional/02_esc_unidirectional_adxl345/02_esc_unidirectional_adxl345.ino) | Integração do sensor MEMS ADXL345 (GY-291) a 1 kHz via I2C Fast Mode (400 kHz), medindo frequência e amplitude em $g$. |
 | **03** | [`03_esc_lcd_adxl345.ino`](unidirectional/03_esc_lcd_adxl345/03_esc_lcd_adxl345.ino) | **Interface visual local (LCD 16x2 I2C):** telemetria de PWM, frequência e aceleração de pico exibida na bancada com atualização periódica desacoplada. |
-| **04** | [`04_esc_control_adxl345.ino`](unidirectional/04_esc_control_adxl345/04_esc_control_adxl345.ino) | **Controle ativo em malha fechada:** o usuário digita a frequência desejada (ex.: 80, 150, 233 Hz); o sistema aplica salto de *Feedforward* e ajusta o PWM até cravar no setpoint. Possui watchdog de sensor. |
+| **04** | [`04_esc_control_adxl345_lcd.ino`](unidirectional/04_esc_control_adxl345_lcd/04_esc_control_adxl345_lcd.ino) | **Sistema autônomo com IHM (LCD + Joystick) e controle ativo em malha fechada:** seleção de modo (OBSAT, Fixo, Rampa 70/30, Random) com operação sem computador, watchdog e parada de emergência física. |
 
 ---
 
@@ -54,4 +54,4 @@ Mantidos para documentação de arquitetura caso a bancada adote drivers com fre
 ## ⚠️ Regra de Compilação na Arduino IDE
 Para abrir qualquer um dos códigos sem mensagens de erro da Arduino IDE:
 * Abra diretamente o arquivo `.ino` navegando até sua respectiva pasta.
-* Exemplo: para o controle em malha fechada, abra [`unidirectional/04_esc_control_adxl345/04_esc_control_adxl345.ino`](unidirectional/04_esc_control_adxl345/04_esc_control_adxl345.ino).
+* Exemplo: para o controle em malha fechada com IHM, abra [`unidirectional/04_esc_control_adxl345_lcd/04_esc_control_adxl345_lcd.ino`](unidirectional/04_esc_control_adxl345_lcd/04_esc_control_adxl345_lcd.ino).
