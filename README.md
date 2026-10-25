@@ -124,7 +124,7 @@ pi-vibration-tester/
 │
 ├── hardware/                          # ⚡ Subsistema Elétrico e Eletrônico
 │   ├── README.md                      # Guia do chicote de potência e pinagem
-│   ├── boards/                        # Projetos KiCad versionados (01_esc_power, 02_esc_adxl345, main)
+│   ├── boards/                        # Projetos KiCad versionados (01_esc_adxl345 a 04_esc_lcd_adxl345_buck_buttons)
 │   ├── wiring/                        # Esquema de ligações de bancada e E-Stop
 │   └── exports/                       # Saídas para fabricação e docs (Gerbers, BOM, PDFs)
 │
