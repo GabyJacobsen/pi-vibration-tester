@@ -10,12 +10,35 @@ Este diretório contém o projeto de hardware KiCad 10 para a **bancada de teste
 * **Esquemático Elétrico:** [`04_esc_lcd_adxl345_buck_buttons.kicad_sch`](./04_esc_lcd_adxl345_buck_buttons.kicad_sch)
 * **Placa de Circuito Impresso:** [`04_esc_lcd_adxl345_buck_buttons.kicad_pcb`](./04_esc_lcd_adxl345_buck_buttons.kicad_pcb)
 * **Netlist Compilado:** [`04_esc_lcd_adxl345_buck_buttons.net`](./04_esc_lcd_adxl345_buck_buttons.net)
-* **Relatório ERC:** [`04_esc_lcd_adxl345_buck_buttons-erc.rpt`](./04_esc_lcd_adxl345_buck_buttons-erc.rpt) (**0 Erros**, 9 avisos)
-* **Pré-visualizações:**
-  * [Exportação em PDF da Placa](./04_esc_lcd_adxl345_buck_buttons.pdf)
+* **Relatório ERC do Esquemático:** [`04_esc_lcd_adxl345_buck_buttons-erc.rpt`](./04_esc_lcd_adxl345_buck_buttons-erc.rpt) (**0 Erros**, 9 avisos)
+* **Relatório DRC do Layout da PCB:** [`04_esc_lcd_adxl345_buck_buttons-drc.rpt`](./04_esc_lcd_adxl345_buck_buttons-drc.rpt) (**0 Erros Elétricos**, **0 Ilhas Desconectadas**)
+* **Pré-visualizações e Desenhos Técnicos:**
+  * [Esquemático em PDF](./04_esc_lcd_adxl345_buck_buttons.pdf)
+  * [Layout da PCB em PDF Multipágina (F.Cu, B.Cu, Silk, Edge)](./04_esc_lcd_adxl345_buck_buttons_pcb.pdf)
   * [Exportação Central em PDF](../../exports/schematics/04_esc_lcd_adxl345_buck_buttons.pdf)
   * [Exportação em SVG](./04_esc_lcd_adxl345_buck_buttons.svg)
-* **Script Gerador Automatizado:** [`build_04_schematic.py`](./build_04_schematic.py)
+* **Scripts Geradores Automatizados:**
+  * Gerador do Esquemático: [`build_04_schematic.py`](./build_04_schematic.py)
+  * Gerador do Layout da PCB: [`build_04_pcb.py`](./build_04_pcb.py)
+* **Arquivos de Fabricação CNC LPKF (Gerbers & Furadeira):** [`manufacturing/gerber/`](./manufacturing/gerber/)
+
+---
+
+## 🛠️ Especificações de Fabricação da PCB (CNC LPKF & Rebites Manuais)
+
+A placa foi projetada e roteada sob medida para usinagem mecânica em fresadora CNC LPKF com substrato FR4 face dupla (1,6 mm, 1 oz cobre) e aplicação manual de rebites de ilhós para interconexão entre faces:
+
+| Parâmetro | Valor de Projeto | Justificativa / Norma de Fabricação |
+| :--- | :--- | :--- |
+| **Dimensões do Contorno** | 100,0 mm × 80,0 mm | Padrão Eurocard compacto, camada `Edge.Cuts` |
+| **Furos de Fixação (M3)** | 4 furos Ø 3,2 mm | Coordenadas a 4,0 mm das bordas: `(4,4)`, `(96,4)`, `(4,76)`, `(96,76)` |
+| **Isolamento Mínimo (*Clearance*)** | **0,4 mm** | Compatível com fresa de isolamento LPKF de 0,2 mm / 0,3 mm em placa sem máscara |
+| **Largura de Trilha Potência 12V** | **1,5 mm** | Suporta surtos de corrente da ESC e do conversor Buck LM2596 |
+| **Largura de Trilha Lógica (5V / 3V3)** | **0,8 mm** | Distribuição de baixa impedância para ESP32 e sensores |
+| **Largura de Trilha Sinais (I2C, ADC, PWM)**| **0,6 mm** | Alta robustez mecânica para fresagem CNC sem delaminação de cobre |
+| **Vias para Rebites LPKF** | **Ø Externo 1,6 mm / Furo 0,8 mm** | Anel anular de **0,4 mm** para prensagem com ponteira mecânica de rebite LPKF |
+| **Acessibilidade dos Rebites** | **100% Livre** | Nenhuma via posicionada sob o ESP32, LM2596 ou conectores |
+| **Plano de Terra (*GND Plane*)** | **Zone B.Cu Integral** | Plano contínuo com alívios térmicos nas ilhas THT para blindagem EMI |
 
 ---
 
