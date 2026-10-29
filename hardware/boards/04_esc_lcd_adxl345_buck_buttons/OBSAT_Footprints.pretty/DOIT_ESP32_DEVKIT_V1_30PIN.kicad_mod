@@ -36,4 +36,19 @@
 	(pad "28" thru_hole circle (at 12.70 12.70) (size 2.0 2.0) (drill 1.0) (layers "*.Cu" "*.Mask") (pinfunction "28") (pintype "passive"))
 	(pad "29" thru_hole circle (at 12.70 15.24) (size 2.0 2.0) (drill 1.0) (layers "*.Cu" "*.Mask") (pinfunction "29") (pintype "passive"))
 	(pad "30" thru_hole roundrect (at 12.70 17.78) (size 2.0 2.0) (drill 1.0) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25) (pinfunction "30") (pintype "passive"))
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x15_P2.54mm_Vertical.step"
+		(offset (xyz -12.70 17.78 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x15_P2.54mm_Vertical.step"
+		(offset (xyz 12.70 17.78 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+  (model "${KIPRJMOD}/OBSAT_Footprints.pretty/esp32_30pin.step"
+    (offset (xyz -12.065 -25.051 12.9))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )

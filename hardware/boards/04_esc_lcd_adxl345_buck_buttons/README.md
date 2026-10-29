@@ -15,7 +15,6 @@ Este diretório contém o projeto de hardware KiCad 10 para a **bancada de teste
 * **Pré-visualizações e Desenhos Técnicos:**
   * [Esquemático em PDF](./04_esc_lcd_adxl345_buck_buttons.pdf)
   * [Layout da PCB em PDF Multipágina (F.Cu, B.Cu, Silk, Edge)](./04_esc_lcd_adxl345_buck_buttons_pcb.pdf)
-  * [Exportação Central em PDF](../../exports/schematics/04_esc_lcd_adxl345_buck_buttons.pdf)
   * [Exportação em SVG](./04_esc_lcd_adxl345_buck_buttons.svg)
 * **Scripts Geradores Automatizados:**
   * Gerador do Esquemático: [`build_04_schematic.py`](./build_04_schematic.py)
@@ -30,8 +29,8 @@ A placa foi projetada e roteada sob medida para usinagem mecânica em fresadora 
 
 | Parâmetro | Valor de Projeto | Justificativa / Norma de Fabricação |
 | :--- | :--- | :--- |
-| **Dimensões do Contorno** | 100,0 mm × 80,0 mm | Padrão Eurocard compacto, camada `Edge.Cuts` |
-| **Furos de Fixação (M3)** | 4 furos Ø 3,2 mm | Coordenadas a 4,0 mm das bordas: `(4,4)`, `(96,4)`, `(4,76)`, `(96,76)` |
+| **Dimensões do Contorno** | 90,0 mm × 70,0 mm | Padrão Eurocard compacto, camada `Edge.Cuts` |
+| **Furos de Fixação (M3)** | 4 furos Ø 3,2 mm | Coordenadas a 4,0 mm das bordas: `(4,4)`, `(86,4)`, `(4,66)`, `(86,66)` |
 | **Isolamento Mínimo (*Clearance*)** | **0,4 mm** | Compatível com fresa de isolamento LPKF de 0,2 mm / 0,3 mm em placa sem máscara |
 | **Largura de Trilha Potência 12V** | **1,5 mm** | Suporta surtos de corrente da ESC e do conversor Buck LM2596 |
 | **Largura de Trilha Lógica (5V / 3V3)** | **0,8 mm** | Distribuição de baixa impedância para ESP32 e sensores |
@@ -53,7 +52,7 @@ A placa foi projetada e roteada sob medida para usinagem mecânica em fresadora 
 * **Pino 2:** Saída de 12V chaveada (Net Label `+12V_SWITCHED`, com diretiva `PWR_FLAG`).
 * **Função:** Interrupção física imediata da linha de potência de 12V antes de alimentar o conversor Buck e a ESC.
 
-### 3. C1 - Capacitor Eletrolítico Buffer (470 µF / 25V)
+### 3. C1 - Capacitor Eletrolítico Buffer (470 µF / 50V)
 * **Pino 1 (+):** Conectado à linha de 12V chaveada (`+12V_SWITCHED`).
 * **Pino 2 (-):** Conectado ao terra comum `GND`.
 * **Função:** Amortecimento de transientes e absorção de corrente pulsada de chaveamento dos MOSFETs da ESC.
@@ -71,7 +70,7 @@ A placa foi projetada e roteada sob medida para usinagem mecânica em fresadora 
 * **Pino 4 (VRy):** Saída analógica vertical ➔ `U1:GPIO35` (Net Label `JOY_Y`).
 * **Pino 5 (SW):** Saída do pushbutton digital ➔ `U1:GPIO32` (Net Label `JOY_SW`, leitura com `INPUT_PULLUP`).
 
-### 6. U1 - Microcontrolador ESP32 DevKit V1 (30 pinos)
+### 6. U1 - Microcontrolador ESP32 DevKit V1 (38 pinos - ESP32-DevKitC / NodeMCU-32S)
 * **Alimentação:**
   * Pino 15 (`VIN`): Recebe `+5V` regulados do conversor LM2596.
   * Pino 30 (`3V3`): Barramento regulado `+3V3` fornecido pelo LDO interno da ESP32 (com `PWR_FLAG`).

@@ -1,6 +1,6 @@
 """
 Gerador automatizado do esquemático KiCad 10 para a Bancada de Ensaios Vibratórios OBSAT v4.0:
-ESP32 DevKit V1 (30P), Chave Gangorra KCD1, Step-Down LM2596, Joystick Analógico,
+ESP32 DevKit V1 (38P), Chave Gangorra KCD1, Step-Down LM2596, Joystick Analógico,
 Display LCD 16x2 I2C, Acelerômetro ADXL345 (GY-291), ESC Unidirecional e Motor BLDC 1806.
 """
 
@@ -57,49 +57,57 @@ def get_lib_symbols():
     conn_05 = extract_lib_symbol("Conn_01x05", "Connector_Generic.kicad_sym", "Connector_Generic")
     sw_spst = extract_lib_symbol("SW_SPST", "Switch.kicad_sym", "Switch")
 
-    esp32_devkit = """\t(symbol "ESP32_DevKit_V1_30P"
+    esp32_devkit = """\t(symbol "ESP32_DevKit_V1_38P"
 \t\t(pin_names (offset 1.016))
 \t\t(exclude_from_sim no)
 \t\t(in_bom yes)
 \t\t(on_board yes)
-\t\t(property "Reference" "U" (at 0 22.86 0) (effects (font (size 1.27 1.27))))
-\t\t(property "Value" "ESP32 DevKit V1 (30P)" (at 0 -22.86 0) (effects (font (size 1.27 1.27))))
-\t\t(property "Footprint" "Module:DOIT_ESP32_DEVKIT_V1_30PIN" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-\t\t(property "Description" "DOIT ESP32 DevKit V1 (30-pin DIP layout)" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-\t\t(symbol "ESP32_DevKit_V1_30P_0_1"
-\t\t\t(rectangle (start -12.70 20.32) (end 12.70 -20.32) (stroke (width 0.254) (type default)) (fill (type background)))
+\t\t(property "Reference" "U" (at 0 27.94 0) (effects (font (size 1.27 1.27))))
+\t\t(property "Value" "ESP32 DevKit V1 (38P)" (at 0 -27.94 0) (effects (font (size 1.27 1.27))))
+\t\t(property "Footprint" "Module:ESP32_DEVKIT_V1_38PIN" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+\t\t(property "Description" "ESP32 DevKit V1 (38-pin DIP layout)" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+\t\t(symbol "ESP32_DevKit_V1_38P_0_1"
+\t\t\t(rectangle (start -12.70 25.40) (end 12.70 -25.40) (stroke (width 0.254) (type default)) (fill (type background)))
 \t\t)
-\t\t(symbol "ESP32_DevKit_V1_30P_1_1"
-\t\t\t(pin input line (at -15.24 17.78 0) (length 2.54) (name "EN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin input line (at -15.24 15.24 0) (length 2.54) (name "VP/GPIO36" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin input line (at -15.24 12.70 0) (length 2.54) (name "VN/GPIO39" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin input line (at -15.24 10.16 0) (length 2.54) (name "GPIO34" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin input line (at -15.24 7.62 0) (length 2.54) (name "GPIO35" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at -15.24 5.08 0) (length 2.54) (name "GPIO32" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at -15.24 2.54 0) (length 2.54) (name "GPIO33" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at -15.24 0.00 0) (length 2.54) (name "GPIO25" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at -15.24 -2.54 0) (length 2.54) (name "GPIO26" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at -15.24 -5.08 0) (length 2.54) (name "GPIO27" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at -15.24 -7.62 0) (length 2.54) (name "GPIO14" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at -15.24 -10.16 0) (length 2.54) (name "GPIO12" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at -15.24 -12.70 0) (length 2.54) (name "GPIO13" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin power_in line (at -15.24 -15.24 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin power_in line (at -15.24 -17.78 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 17.78 180) (length 2.54) (name "GPIO23" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 15.24 180) (length 2.54) (name "GPIO22" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 12.70 180) (length 2.54) (name "TX0/GPIO1" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 10.16 180) (length 2.54) (name "RX0/GPIO3" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 7.62 180) (length 2.54) (name "GPIO21" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 5.08 180) (length 2.54) (name "GPIO19" (effects (font (size 1.27 1.27)))) (number "21" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 2.54 180) (length 2.54) (name "GPIO18" (effects (font (size 1.27 1.27)))) (number "22" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 0.00 180) (length 2.54) (name "GPIO5" (effects (font (size 1.27 1.27)))) (number "23" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 -2.54 180) (length 2.54) (name "TX2/GPIO17" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 -5.08 180) (length 2.54) (name "RX2/GPIO16" (effects (font (size 1.27 1.27)))) (number "25" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 -7.62 180) (length 2.54) (name "GPIO4" (effects (font (size 1.27 1.27)))) (number "26" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 -10.16 180) (length 2.54) (name "GPIO2" (effects (font (size 1.27 1.27)))) (number "27" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin bidirectional line (at 15.24 -12.70 180) (length 2.54) (name "GPIO15" (effects (font (size 1.27 1.27)))) (number "28" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin power_in line (at 15.24 -15.24 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "29" (effects (font (size 1.27 1.27)))))
-\t\t\t(pin power_in line (at 15.24 -17.78 180) (length 2.54) (name "3V3" (effects (font (size 1.27 1.27)))) (number "30" (effects (font (size 1.27 1.27)))))
+\t\t(symbol "ESP32_DevKit_V1_38P_1_1"
+\t\t\t(pin power_out line (at -15.24 22.86 0) (length 2.54) (name "3V3" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin input line (at -15.24 20.32 0) (length 2.54) (name "EN" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin input line (at -15.24 17.78 0) (length 2.54) (name "VP/GPIO36" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin input line (at -15.24 15.24 0) (length 2.54) (name "VN/GPIO39" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin input line (at -15.24 12.70 0) (length 2.54) (name "GPIO34" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin input line (at -15.24 10.16 0) (length 2.54) (name "GPIO35" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 7.62 0) (length 2.54) (name "GPIO32" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 5.08 0) (length 2.54) (name "GPIO33" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 2.54 0) (length 2.54) (name "GPIO25" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 0.00 0) (length 2.54) (name "GPIO26" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 -2.54 0) (length 2.54) (name "GPIO27" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 -5.08 0) (length 2.54) (name "GPIO14" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 -7.62 0) (length 2.54) (name "GPIO12" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin power_in line (at -15.24 -10.16 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 -12.70 0) (length 2.54) (name "GPIO13" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 -15.24 0) (length 2.54) (name "D2/GPIO9" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 -17.78 0) (length 2.54) (name "D3/GPIO10" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at -15.24 -20.32 0) (length 2.54) (name "CMD/GPIO11" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin power_in line (at -15.24 -22.86 0) (length 2.54) (name "5V" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin power_in line (at 15.24 22.86 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 20.32 180) (length 2.54) (name "GPIO23" (effects (font (size 1.27 1.27)))) (number "21" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 17.78 180) (length 2.54) (name "GPIO22" (effects (font (size 1.27 1.27)))) (number "22" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 15.24 180) (length 2.54) (name "TX0/GPIO1" (effects (font (size 1.27 1.27)))) (number "23" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 12.70 180) (length 2.54) (name "RX0/GPIO3" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 10.16 180) (length 2.54) (name "GPIO21" (effects (font (size 1.27 1.27)))) (number "25" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin power_in line (at 15.24 7.62 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "26" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 5.08 180) (length 2.54) (name "GPIO19" (effects (font (size 1.27 1.27)))) (number "27" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 2.54 180) (length 2.54) (name "GPIO18" (effects (font (size 1.27 1.27)))) (number "28" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 0.00 180) (length 2.54) (name "GPIO5" (effects (font (size 1.27 1.27)))) (number "29" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -2.54 180) (length 2.54) (name "GPIO17" (effects (font (size 1.27 1.27)))) (number "30" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -5.08 180) (length 2.54) (name "GPIO16" (effects (font (size 1.27 1.27)))) (number "31" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -7.62 180) (length 2.54) (name "GPIO4" (effects (font (size 1.27 1.27)))) (number "32" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -10.16 180) (length 2.54) (name "GPIO0" (effects (font (size 1.27 1.27)))) (number "33" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -12.70 180) (length 2.54) (name "GPIO2" (effects (font (size 1.27 1.27)))) (number "34" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -15.24 180) (length 2.54) (name "GPIO15" (effects (font (size 1.27 1.27)))) (number "35" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -17.78 180) (length 2.54) (name "SD1/GPIO8" (effects (font (size 1.27 1.27)))) (number "36" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -20.32 180) (length 2.54) (name "SD0/GPIO7" (effects (font (size 1.27 1.27)))) (number "37" (effects (font (size 1.27 1.27)))))
+\t\t\t(pin bidirectional line (at 15.24 -22.86 180) (length 2.54) (name "CLK/GPIO6" (effects (font (size 1.27 1.27)))) (number "38" (effects (font (size 1.27 1.27)))))
 \t\t)
 \t)"""
 
@@ -255,7 +263,7 @@ def build_schematic_file():
     # TÍTULOS DOS BLOCOS FUNCIONAIS
     # =========================================================================
     text("1. ALIMENTAÇÃO PRINCIPAL, CHAVE GERAL E REGULAÇÃO (12V / 5V)", 25.40, 26.67, 2.0)
-    text("2. CONTROLE CENTRAL: ESP32 DEVKIT V1 (30 PINOS)", 105.00, 85.00, 2.0)
+    text("2. CONTROLE CENTRAL: ESP32 DEVKIT V1 (38 PINOS)", 105.00, 85.00, 2.0)
     text("3. NAVEGAÇÃO IHM: JOYSTICK ANALÓGICO (ADC1 / 3V3)", 25.40, 95.00, 2.0)
     text("4. PERIFÉRICOS I2C: DISPLAY LCD 16x2 E ACELERÔMETRO ADXL345", 175.00, 26.67, 2.0)
     text("5. POTÊNCIA E ATUAÇÃO: ESC E MOTOR BLDC 1806", 175.00, 118.00, 2.0)
@@ -333,7 +341,7 @@ def build_schematic_file():
     pwr_flg(60.96, 38.10) # PWR_FLAG na rede +12V_SWITCHED!
 
     # =========================================================================
-    # COMPONENTE C1: Capacitor Polarizado 470uF / 25V (Device:C_Polarized)
+    # COMPONENTE C1: Capacitor Polarizado 470uF / 50V (Device:C_Polarized)
     # =========================================================================
     c1_x, c1_y = 68.58, 53.34
     symbols.append(f"""\t(symbol
@@ -346,8 +354,8 @@ def build_schematic_file():
 \t\t(dnp no)
 \t\t(uuid "{uid()}")
 \t\t(property "Reference" "C1" (at {c1_x+3.81:.2f} {c1_y-2.54:.2f} 0) (effects (font (size 1.27 1.27))))
-\t\t(property "Value" "470uF / 25V" (at {c1_x+3.81:.2f} {c1_y+2.54:.2f} 0) (effects (font (size 1.27 1.27))))
-\t\t(property "Footprint" "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm" (at {c1_x:.2f} {c1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
+\t\t(property "Value" "470uF / 50V" (at {c1_x+3.81:.2f} {c1_y+2.54:.2f} 0) (effects (font (size 1.27 1.27))))
+\t\t(property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm" (at {c1_x:.2f} {c1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
 \t\t(property "Datasheet" "~" (at {c1_x:.2f} {c1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
 \t\t(property "Description" "Capacitor Eletrolítico de Filtragem / Buffer da Malha 12V" (at {c1_x:.2f} {c1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
 \t\t(pin "1" (uuid "{uid()}"))
@@ -467,11 +475,10 @@ def build_schematic_file():
     label("JOY_SW", 68.58, 124.46)
 
     # =========================================================================
-    # COMPONENTE U1: ESP32 DevKit V1 (30P) (ESP32_DevKit_V1_30P)
-    # =========================================================================
+    # COMPONENTE U1: ESP32 DevKit V1 (38P) (ESP32_DevKit_V1_38P)
     u1_x, u1_y = 129.54, 129.54
     symbols.append(f"""\t(symbol
-\t\t(lib_id "ESP32_DevKit_V1_30P")
+\t\t(lib_id "ESP32_DevKit_V1_38P")
 \t\t(at {u1_x:.2f} {u1_y:.2f} 0)
 \t\t(unit 1)
 \t\t(exclude_from_sim no)
@@ -479,119 +486,95 @@ def build_schematic_file():
 \t\t(on_board yes)
 \t\t(dnp no)
 \t\t(uuid "{uid()}")
-\t\t(property "Reference" "U1" (at {u1_x:.2f} {u1_y-22.86:.2f} 0) (effects (font (size 1.27 1.27))))
-\t\t(property "Value" "ESP32 DevKit V1 (30P)" (at {u1_x:.2f} {u1_y+22.86:.2f} 0) (effects (font (size 1.27 1.27))))
-\t\t(property "Footprint" "Module:DOIT_ESP32_DEVKIT_V1_30PIN" (at {u1_x:.2f} {u1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
+\t\t(property "Reference" "U1" (at {u1_x:.2f} {u1_y-27.94:.2f} 0) (effects (font (size 1.27 1.27))))
+\t\t(property "Value" "ESP32 DevKit V1 (38P)" (at {u1_x:.2f} {u1_y+27.94:.2f} 0) (effects (font (size 1.27 1.27))))
+\t\t(property "Footprint" "Module:ESP32_DEVKIT_V1_38PIN" (at {u1_x:.2f} {u1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
 \t\t(property "Datasheet" "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkit-v1.html" (at {u1_x:.2f} {u1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
-\t\t(property "Description" "Placa de Desenvolvimento DOIT ESP32 DevKit V1 de 30 Pinos" (at {u1_x:.2f} {u1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
-\t\t(pin "1" (uuid "{uid()}"))
-\t\t(pin "2" (uuid "{uid()}"))
-\t\t(pin "3" (uuid "{uid()}"))
-\t\t(pin "4" (uuid "{uid()}"))
-\t\t(pin "5" (uuid "{uid()}"))
-\t\t(pin "6" (uuid "{uid()}"))
-\t\t(pin "7" (uuid "{uid()}"))
-\t\t(pin "8" (uuid "{uid()}"))
-\t\t(pin "9" (uuid "{uid()}"))
-\t\t(pin "10" (uuid "{uid()}"))
-\t\t(pin "11" (uuid "{uid()}"))
-\t\t(pin "12" (uuid "{uid()}"))
-\t\t(pin "13" (uuid "{uid()}"))
-\t\t(pin "14" (uuid "{uid()}"))
-\t\t(pin "15" (uuid "{uid()}"))
-\t\t(pin "16" (uuid "{uid()}"))
-\t\t(pin "17" (uuid "{uid()}"))
-\t\t(pin "18" (uuid "{uid()}"))
-\t\t(pin "19" (uuid "{uid()}"))
-\t\t(pin "20" (uuid "{uid()}"))
-\t\t(pin "21" (uuid "{uid()}"))
-\t\t(pin "22" (uuid "{uid()}"))
-\t\t(pin "23" (uuid "{uid()}"))
-\t\t(pin "24" (uuid "{uid()}"))
-\t\t(pin "25" (uuid "{uid()}"))
-\t\t(pin "26" (uuid "{uid()}"))
-\t\t(pin "27" (uuid "{uid()}"))
-\t\t(pin "28" (uuid "{uid()}"))
-\t\t(pin "29" (uuid "{uid()}"))
-\t\t(pin "30" (uuid "{uid()}"))
+\t\t(property "Description" "Placa de Desenvolvimento ESP32 DevKit V1 de 38 Pinos" (at {u1_x:.2f} {u1_y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))
+""" + "\n".join([f'\t\t(pin "{p}" (uuid "{uid()}"))' for p in range(1, 39)]) + f"""
 \t\t(instances
-\t\t\t(project "{PROJECT_NAME}"
+\t\t\t(project "04_esc_lcd_adxl345_buck_buttons"
 \t\t\t\t(path "/{SHEET_UUID}" (reference "U1") (unit 1))
 \t\t\t)
 \t\t)
 \t)""")
 
     # PINOS DO LADO ESQUERDO DA ESP32 (px = 129.54 - 15.24 = 114.30)
-    # Pin 1: EN (py = 129.54 - 17.78 = 111.76)
+    # Pin 1: 3V3 (py = 129.54 - 22.86 = 106.68)
+    wire(114.30, 106.68, 104.14, 106.68)
+    pwr_sym("power:+3V3", "+3V3", 104.14, 106.68)
+
+    # Pin 2: EN (py = 129.54 - 20.32 = 109.22)
+    nc(114.30, 109.22)
+    # Pin 3: VP / GPIO36 (py = 129.54 - 17.78 = 111.76)
     nc(114.30, 111.76)
-    # Pin 2: VP (py = 129.54 - 15.24 = 114.30)
+    # Pin 4: VN / GPIO39 (py = 129.54 - 15.24 = 114.30)
     nc(114.30, 114.30)
-    # Pin 3: VN (py = 129.54 - 12.70 = 116.84)
-    nc(114.30, 116.84)
 
-    # Pin 4: GPIO34 (VRx do Joystick) (py = 129.54 - 10.16 = 119.38)
+    # Pin 5: GPIO34 (VRx Joystick) (py = 129.54 - 12.70 = 116.84)
+    wire(114.30, 116.84, 104.14, 116.84)
+    label("JOY_X", 104.14, 116.84, rot=180, justify="right bottom")
+
+    # Pin 6: GPIO35 (VRy Joystick) (py = 129.54 - 10.16 = 119.38)
     wire(114.30, 119.38, 104.14, 119.38)
-    label("JOY_X", 104.14, 119.38, rot=180, justify="right bottom")
+    label("JOY_Y", 104.14, 119.38, rot=180, justify="right bottom")
 
-    # Pin 5: GPIO35 (VRy do Joystick) (py = 129.54 - 7.62 = 121.92)
+    # Pin 7: GPIO32 (SW Joystick) (py = 129.54 - 7.62 = 121.92)
     wire(114.30, 121.92, 104.14, 121.92)
-    label("JOY_Y", 104.14, 121.92, rot=180, justify="right bottom")
+    label("JOY_SW", 104.14, 121.92, rot=180, justify="right bottom")
 
-    # Pin 6: GPIO32 (SW do Joystick) (py = 129.54 - 5.08 = 124.46)
-    wire(114.30, 124.46, 104.14, 124.46)
-    label("JOY_SW", 104.14, 124.46, rot=180, justify="right bottom")
+    # Pinos 8 a 13: NC (GPIO33, 25, 26, 27, 14, 12)
+    for py_offset in [5.08, 2.54, 0.00, -2.54, -5.08, -7.62]:
+        nc(114.30, 129.54 - py_offset)
 
-    # Pinos 7 a 13: NC
-    for i, offset in enumerate([2.54, 0.00, -2.54, -5.08, -7.62, -10.16, -12.70], start=7):
-        py = 129.54 - offset
-        nc(114.30, py)
+    # Pin 14: GND (py = 129.54 - (-10.16) = 139.70)
+    wire(114.30, 139.70, 106.68, 139.70)
+    pwr_sym("power:GND", "GND", 106.68, 139.70)
 
-    # Pin 14: GND (py = 129.54 + 15.24 = 144.78)
-    wire(114.30, 144.78, 106.68, 144.78)
-    pwr_sym("power:GND", "GND", 106.68, 144.78)
+    # Pinos 15 a 18: NC (GPIO13, D2, D3, CMD)
+    for py_offset in [-12.70, -15.24, -17.78, -20.32]:
+        nc(114.30, 129.54 - py_offset)
 
-    # Pin 15: VIN (5V do LM2596) (py = 129.54 + 17.78 = 147.32)
-    wire(114.30, 147.32, 106.68, 147.32)
-    pwr_sym("power:+5V", "+5V", 106.68, 147.32)
+    # Pin 19: 5V (VIN do LM2596) (py = 129.54 - (-22.86) = 152.40)
+    wire(114.30, 152.40, 106.68, 152.40)
+    pwr_sym("power:+5V", "+5V", 106.68, 152.40)
 
     # PINOS DO LADO DIREITO DA ESP32 (px = 129.54 + 15.24 = 144.78)
-    # Pin 16: GPIO23 (py = 129.54 - 17.78 = 111.76)
-    nc(144.78, 111.76)
+    # Pin 20: GND (py = 129.54 - 22.86 = 106.68)
+    wire(144.78, 106.68, 152.40, 106.68)
+    pwr_sym("power:GND", "GND", 152.40, 106.68)
 
-    # Pin 17: GPIO22 (I2C_SCL) (py = 129.54 - 15.24 = 114.30)
-    wire(144.78, 114.30, 154.94, 114.30)
-    label("I2C_SCL", 154.94, 114.30)
+    # Pin 21: GPIO23 (py = 129.54 - 20.32 = 109.22)
+    nc(144.78, 109.22)
 
-    # Pins 18, 19: TX0, RX0 (py = 116.84, 119.38)
+    # Pin 22: GPIO22 (I2C_SCL) (py = 129.54 - 17.78 = 111.76)
+    wire(144.78, 111.76, 154.94, 111.76)
+    label("I2C_SCL", 154.94, 111.76)
+
+    # Pins 23, 24: TX0, RX0 (py = 114.30, 116.84)
+    nc(144.78, 114.30)
     nc(144.78, 116.84)
-    nc(144.78, 119.38)
 
-    # Pin 20: GPIO21 (I2C_SDA) (py = 129.54 - 7.62 = 121.92)
-    wire(144.78, 121.92, 154.94, 121.92)
-    label("I2C_SDA", 154.94, 121.92)
+    # Pin 25: GPIO21 (I2C_SDA) (py = 129.54 - 10.16 = 119.38)
+    wire(144.78, 119.38, 154.94, 119.38)
+    label("I2C_SDA", 154.94, 119.38)
 
-    # Pin 21: GPIO19 (py = 129.54 - 5.08 = 124.46)
+    # Pin 26: GND (py = 129.54 - 7.62 = 121.92)
+    wire(144.78, 121.92, 152.40, 121.92)
+    pwr_sym("power:GND", "GND", 152.40, 121.92)
+
+    # Pin 27: GPIO19 (py = 129.54 - 5.08 = 124.46)
     nc(144.78, 124.46)
 
-    # Pin 22: GPIO18 (PWM_ESC) (py = 129.54 - 2.54 = 127.00)
+    # Pin 28: GPIO18 (PWM_ESC) (py = 129.54 - 2.54 = 127.00)
     wire(144.78, 127.00, 154.94, 127.00)
     label("PWM_ESC", 154.94, 127.00)
 
-    # Pins 23 a 28: NC
-    for offset in [0.00, -2.54, -5.08, -7.62, -10.16, -12.70]:
-        py = 129.54 - offset
-        nc(144.78, py)
+    # Pins 29 a 38: NC (GPIO5, 17, 16, 4, 0, 2, 15, SD1, SD0, CLK)
+    for py_offset in [0.00, -2.54, -5.08, -7.62, -10.16, -12.70, -15.24, -17.78, -20.32, -22.86]:
+        nc(144.78, 129.54 - py_offset)
 
-    # Pin 29: GND (py = 129.54 + 15.24 = 144.78)
-    wire(144.78, 144.78, 152.40, 144.78)
-    pwr_sym("power:GND", "GND", 152.40, 144.78)
-
-    # Pin 30: 3V3 (py = 129.54 + 17.78 = 147.32)
-    wire(144.78, 147.32, 154.94, 147.32)
-    pwr_sym("power:+3V3", "+3V3", 154.94, 147.32)
-    wire(154.94, 147.32, 154.94, 152.40)
-    pwr_flg(154.94, 152.40) # PWR_FLAG no barramento de 3,3V regulado internamente pela ESP32!
-
+    # =========================================================================
     # =========================================================================
     # COMPONENTE DS1: Display LCD 16x2 I2C (Display:LCD_16x2_I2C)
     # =========================================================================

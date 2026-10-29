@@ -1,4 +1,4 @@
-ERC report (2026-10-25T17:54:30, Encoding UTF8)
+ERC report (2026-10-27T16:16:19, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -8,12 +8,12 @@ Report includes: Errors, Warnings, Exclusions
 [lib_symbol_issues]: A configuração atual não inclui os símbolos da biblioteca ''
     ; warning
     @(96.52 mm, 49.53 mm): Symbol VR1 [Module_LM2596_StepDown]
-[footprint_link_issues]: Footprint 'DOIT_ESP32_DEVKIT_V1_30PIN' não encontrado na biblioteca 'Module'
+[footprint_link_issues]: Footprint 'ESP32_DEVKIT_V1_38PIN' não encontrado na biblioteca 'Module'
     ; warning
-    @(129.54 mm, 129.54 mm): Symbol U1 [ESP32_DevKit_V1_30P]
+    @(129.54 mm, 129.54 mm): Symbol U1 [ESP32_DevKit_V1_38P]
 [lib_symbol_issues]: A configuração atual não inclui os símbolos da biblioteca ''
     ; warning
-    @(129.54 mm, 129.54 mm): Symbol U1 [ESP32_DevKit_V1_30P]
+    @(129.54 mm, 129.54 mm): Symbol U1 [ESP32_DevKit_V1_38P]
 [lib_symbol_issues]: A configuração atual não inclui os símbolos da biblioteca 'Display'
     ; warning
     @(220.98 mm, 48.26 mm): Symbol DS1 [LCD_16x2_I2C]

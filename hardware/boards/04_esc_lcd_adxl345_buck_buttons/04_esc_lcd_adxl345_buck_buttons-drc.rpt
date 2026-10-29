@@ -1,50 +1,53 @@
 ** Drc report for 04_esc_lcd_adxl345_buck_buttons.kicad_pcb **
-** Created on 2026-10-25T19:13:30 **
-** Report includes: Errors, Warnings, Exclusions **
+** Created on 2026-10-27T17:05:42 **
+** Report includes: Errors, Warnings **
 
-** Found 14 DRC violations **
+** Found 15 DRC violations **
+[lib_footprint_mismatch]: O footprint 'PinHeader_1x05_P2.54mm_Horizontal' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(27.2200 mm, 63.5000 mm): Footprint JOY1
 [lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
     Local override; warning
     @(4.0000 mm, 4.0000 mm): Footprint H1
+[lib_footprint_mismatch]: O footprint 'CP_Radial_D12.5mm_P5.00mm' não corresponde à cópia na biblioteca 'Capacitor_THT'
+    Local override; warning
+    @(24.0000 mm, 19.0000 mm): Footprint C1
 [lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
     Local override; warning
-    @(96.0000 mm, 4.0000 mm): Footprint H2
-[lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
+    @(4.0000 mm, 66.0000 mm): Footprint H3
+[lib_footprint_mismatch]: O footprint 'PinHeader_1x08_P2.54mm_Horizontal' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
     Local override; warning
-    @(4.0000 mm, 76.0000 mm): Footprint H3
-[lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
-    Local override; warning
-    @(96.0000 mm, 76.0000 mm): Footprint H4
-[lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
-    Local override; warning
-    @(13.0000 mm, 10.0000 mm): Footprint J1
-[lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
-    Local override; warning
-    @(24.0000 mm, 10.0000 mm): Footprint SW1
-[lib_footprint_mismatch]: O footprint 'CP_Radial_D10.0mm_P5.00mm' não corresponde à cópia na biblioteca 'Capacitor_THT'
-    Local override; warning
-    @(35.0000 mm, 10.0000 mm): Footprint C1
+    @(45.0000 mm, 63.5000 mm): Footprint U2
 [lib_footprint_mismatch]: O footprint 'LM2596_StepDown_Module' não corresponde à cópia na biblioteca 'OBSAT_Footprints'
     Local override; warning
-    @(52.0000 mm, 18.0000 mm): Footprint VR1
+    @(56.0000 mm, 16.5000 mm): Footprint VR1
 [lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
     Local override; warning
-    @(75.0000 mm, 10.0000 mm): Footprint J3
+    @(9.0000 mm, 8.5000 mm): Footprint J1
+[lib_footprint_issues]: Footprint 'ESP32_DEVKIT_V1_38PIN' não encontrado na biblioteca 'OBSAT_Footprints'
+    Local override; warning
+    @(45.0000 mm, 44.0000 mm): Footprint U1
+[lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
+    Local override; warning
+    @(80.0000 mm, 8.5000 mm): Footprint J3
+[lib_footprint_mismatch]: O footprint 'PinHeader_1x04_P2.54mm_Horizontal' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(9.0000 mm, 63.5000 mm): Footprint DS1
+[lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
+    Local override; warning
+    @(86.0000 mm, 4.0000 mm): Footprint H2
+[lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
+    Local override; warning
+    @(86.0000 mm, 66.0000 mm): Footprint H4
+[lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
+    Local override; warning
+    @(18.5000 mm, 8.5000 mm): Footprint SW1
+[lib_footprint_mismatch]: O footprint 'PinHeader_1x03_P2.54mm_Horizontal' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(73.0000 mm, 63.5000 mm): Footprint J2
 [lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
     Local override; warning
-    @(87.0000 mm, 10.0000 mm): Footprint J4
-[lib_footprint_mismatch]: O footprint 'PinHeader_1x04_P2.54mm_Vertical' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
-    Local override; warning
-    @(18.0000 mm, 68.0000 mm): Footprint DS1
-[lib_footprint_mismatch]: O footprint 'PinHeader_1x05_P2.54mm_Vertical' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
-    Local override; warning
-    @(45.0000 mm, 67.0000 mm): Footprint JOY1
-[lib_footprint_mismatch]: O footprint 'PinHeader_1x08_P2.54mm_Vertical' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
-    Local override; warning
-    @(72.0000 mm, 60.0000 mm): Footprint U2
-[lib_footprint_mismatch]: O footprint 'PinHeader_1x03_P2.54mm_Vertical' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
-    Local override; warning
-    @(92.0000 mm, 55.0000 mm): Footprint J2
+    @(84.0000 mm, 38.0000 mm): Footprint J4
 
 ** Found 0 unconnected pads **
 

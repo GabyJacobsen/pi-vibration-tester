@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\gabyj\\VS Code\\pi-vibration-tester\\hardware\\boards\\04_esc_lcd_adxl345_buck_buttons\\04_esc_lcd_adxl345_buck_buttons.kicad_sch")
-		(date "2026-10-25T17:54:27")
+		(date "2026-10-27T16:16:16")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -56,13 +56,13 @@
 	(components
 		(comp
 			(ref "C1")
-			(value "470uF / 25V")
-			(footprint "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
+			(value "470uF / 50V")
+			(footprint "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm")
 			(datasheet "~")
 			(description "Capacitor Eletrolítico de Filtragem / Buffer da Malha 12V")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
+					(name "Footprint") "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm")
 				(field
 					(name "Datasheet") "~")
 				(field
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "00d8eb6c-eb97-405b-afda-3d6b60a3d1a7")
+			(tstamps "829856bf-2e9f-4574-a624-64232a731570")
 			(units
 				(unit
 					(name "A")
@@ -139,7 +139,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7aca4f5f-21a2-452d-bc15-713c2063ab55")
+			(tstamps "d041a1ed-58e8-4758-a82e-261429effdb4")
 			(units
 				(unit
 					(name "A")
@@ -199,7 +199,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "91e426b8-d498-470a-aef5-f6fe57639d17")
+			(tstamps "1892a8c1-56a0-4454-802a-35a3d28bb373")
 			(units
 				(unit
 					(name "A")
@@ -253,7 +253,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6ffbbe47-5078-4698-9002-f7ba90c799de")
+			(tstamps "d8aee662-0696-4db0-8576-b384ae0a74ed")
 			(units
 				(unit
 					(name "A")
@@ -310,7 +310,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a7b5ed31-2e97-4b60-99ca-c635ef21aae1")
+			(tstamps "401b978d-6bdf-4506-ba69-7b340aea25d1")
 			(units
 				(unit
 					(name "A")
@@ -364,7 +364,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f599cb11-b461-4cee-aa90-c87ba574c0fd")
+			(tstamps "48665364-9214-47a0-bffc-041fab799514")
 			(units
 				(unit
 					(name "A")
@@ -421,7 +421,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "faf7d239-3212-418d-87a7-19cc5291cfba")
+			(tstamps "60d47401-5049-488d-92f7-05d9fb2911d1")
 			(units
 				(unit
 					(name "A")
@@ -480,7 +480,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7cf070ad-e4fd-4c0a-96aa-4493ff0c74b3")
+			(tstamps "ed4c82eb-0956-487d-b681-542060f0240d")
 			(units
 				(unit
 					(name "A")
@@ -497,22 +497,22 @@
 		)
 		(comp
 			(ref "U1")
-			(value "ESP32 DevKit V1 (30P)")
-			(footprint "Module:DOIT_ESP32_DEVKIT_V1_30PIN")
+			(value "ESP32 DevKit V1 (38P)")
+			(footprint "Module:ESP32_DEVKIT_V1_38PIN")
 			(datasheet "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkit-v1.html")
-			(description "Placa de Desenvolvimento DOIT ESP32 DevKit V1 de 30 Pinos")
+			(description "Placa de Desenvolvimento ESP32 DevKit V1 de 38 Pinos")
 			(fields
 				(field
-					(name "Footprint") "Module:DOIT_ESP32_DEVKIT_V1_30PIN")
+					(name "Footprint") "Module:ESP32_DEVKIT_V1_38PIN")
 				(field
 					(name "Datasheet") "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkit-v1.html")
 				(field
-					(name "Description") "Placa de Desenvolvimento DOIT ESP32 DevKit V1 de 30 Pinos")
+					(name "Description") "Placa de Desenvolvimento ESP32 DevKit V1 de 38 Pinos")
 			)
 			(libsource
 				(lib "")
-				(part "ESP32_DevKit_V1_30P")
-				(description "DOIT ESP32 DevKit V1 (30-pin DIP layout)")
+				(part "ESP32_DevKit_V1_38P")
+				(description "ESP32 DevKit V1 (38-pin DIP layout)")
 			)
 			(property
 				(name "Sheetname")
@@ -526,7 +526,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c99ab827-5a41-47eb-8422-136c6ecf131c")
+			(tstamps "168f1d62-da91-4e8c-bea5-df46f9cb785d")
 			(units
 				(unit
 					(name "A")
@@ -621,6 +621,30 @@
 						(pin
 							(num "30")
 						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "38")
+						)
 					)
 				)
 			)
@@ -656,7 +680,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "80a1c28d-c7ee-4e9e-a7f9-c931b00f92be")
+			(tstamps "613181e8-e58e-4191-84f7-fa3eb43cd89c")
 			(units
 				(unit
 					(name "A")
@@ -720,7 +744,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c13a2e3e-5484-434c-b8f2-df36edbc5a5c")
+			(tstamps "5a2deabc-fd4f-475e-aacf-7f408cbd55c2")
 			(units
 				(unit
 					(name "A")
@@ -747,85 +771,85 @@
 	(libparts
 		(libpart
 			(lib "")
-			(part "ESP32_DevKit_V1_30P")
-			(description "DOIT ESP32 DevKit V1 (30-pin DIP layout)")
+			(part "ESP32_DevKit_V1_38P")
+			(description "ESP32 DevKit V1 (38-pin DIP layout)")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "ESP32 DevKit V1 (30P)")
+					(name "Value") "ESP32 DevKit V1 (38P)")
 				(field
-					(name "Footprint") "Module:DOIT_ESP32_DEVKIT_V1_30PIN")
+					(name "Footprint") "Module:ESP32_DEVKIT_V1_38PIN")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "DOIT ESP32 DevKit V1 (30-pin DIP layout)")
+					(name "Description") "ESP32 DevKit V1 (38-pin DIP layout)")
 			)
 			(pins
 				(pin
 					(num "1")
+					(name "3V3")
+					(type "power_out")
+				)
+				(pin
+					(num "2")
 					(name "EN")
 					(type "input")
 				)
 				(pin
-					(num "2")
+					(num "3")
 					(name "VP/GPIO36")
 					(type "input")
 				)
 				(pin
-					(num "3")
+					(num "4")
 					(name "VN/GPIO39")
 					(type "input")
 				)
 				(pin
-					(num "4")
+					(num "5")
 					(name "GPIO34")
 					(type "input")
 				)
 				(pin
-					(num "5")
+					(num "6")
 					(name "GPIO35")
 					(type "input")
 				)
 				(pin
-					(num "6")
+					(num "7")
 					(name "GPIO32")
 					(type "bidirectional")
 				)
 				(pin
-					(num "7")
+					(num "8")
 					(name "GPIO33")
 					(type "bidirectional")
 				)
 				(pin
-					(num "8")
+					(num "9")
 					(name "GPIO25")
 					(type "bidirectional")
 				)
 				(pin
-					(num "9")
+					(num "10")
 					(name "GPIO26")
 					(type "bidirectional")
 				)
 				(pin
-					(num "10")
+					(num "11")
 					(name "GPIO27")
 					(type "bidirectional")
 				)
 				(pin
-					(num "11")
+					(num "12")
 					(name "GPIO14")
 					(type "bidirectional")
 				)
 				(pin
-					(num "12")
-					(name "GPIO12")
-					(type "bidirectional")
-				)
-				(pin
 					(num "13")
-					(name "GPIO13")
+					(name "GPIO12")
 					(type "bidirectional")
 				)
 				(pin
@@ -835,83 +859,123 @@
 				)
 				(pin
 					(num "15")
-					(name "VIN")
-					(type "power_in")
+					(name "GPIO13")
+					(type "bidirectional")
 				)
 				(pin
 					(num "16")
-					(name "GPIO23")
+					(name "D2/GPIO9")
 					(type "bidirectional")
 				)
 				(pin
 					(num "17")
-					(name "GPIO22")
+					(name "D3/GPIO10")
 					(type "bidirectional")
 				)
 				(pin
 					(num "18")
-					(name "TX0/GPIO1")
+					(name "CMD/GPIO11")
 					(type "bidirectional")
 				)
 				(pin
 					(num "19")
-					(name "RX0/GPIO3")
-					(type "bidirectional")
+					(name "5V")
+					(type "power_in")
 				)
 				(pin
 					(num "20")
-					(name "GPIO21")
-					(type "bidirectional")
-				)
-				(pin
-					(num "21")
-					(name "GPIO19")
-					(type "bidirectional")
-				)
-				(pin
-					(num "22")
-					(name "GPIO18")
-					(type "bidirectional")
-				)
-				(pin
-					(num "23")
-					(name "GPIO5")
-					(type "bidirectional")
-				)
-				(pin
-					(num "24")
-					(name "TX2/GPIO17")
-					(type "bidirectional")
-				)
-				(pin
-					(num "25")
-					(name "RX2/GPIO16")
-					(type "bidirectional")
-				)
-				(pin
-					(num "26")
-					(name "GPIO4")
-					(type "bidirectional")
-				)
-				(pin
-					(num "27")
-					(name "GPIO2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "28")
-					(name "GPIO15")
-					(type "bidirectional")
-				)
-				(pin
-					(num "29")
 					(name "GND")
 					(type "power_in")
 				)
 				(pin
-					(num "30")
-					(name "3V3")
+					(num "21")
+					(name "GPIO23")
+					(type "bidirectional")
+				)
+				(pin
+					(num "22")
+					(name "GPIO22")
+					(type "bidirectional")
+				)
+				(pin
+					(num "23")
+					(name "TX0/GPIO1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "24")
+					(name "RX0/GPIO3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "25")
+					(name "GPIO21")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "GND")
 					(type "power_in")
+				)
+				(pin
+					(num "27")
+					(name "GPIO19")
+					(type "bidirectional")
+				)
+				(pin
+					(num "28")
+					(name "GPIO18")
+					(type "bidirectional")
+				)
+				(pin
+					(num "29")
+					(name "GPIO5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "30")
+					(name "GPIO17")
+					(type "bidirectional")
+				)
+				(pin
+					(num "31")
+					(name "GPIO16")
+					(type "bidirectional")
+				)
+				(pin
+					(num "32")
+					(name "GPIO4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "33")
+					(name "GPIO0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "34")
+					(name "GPIO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "GPIO15")
+					(type "bidirectional")
+				)
+				(pin
+					(num "36")
+					(name "SD1/GPIO8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "37")
+					(name "SD0/GPIO7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "38")
+					(name "CLK/GPIO6")
+					(type "bidirectional")
 				)
 			)
 		)
@@ -1274,9 +1338,9 @@
 			)
 			(node
 				(ref "U1")
-				(pin "30")
-				(pinfunction "3V3_30")
-				(pintype "power_in")
+				(pin "1")
+				(pinfunction "3V3_1")
+				(pintype "power_out")
 			)
 			(node
 				(ref "U2")
@@ -1303,8 +1367,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "15")
-				(pinfunction "VIN_15")
+				(pin "19")
+				(pinfunction "5V_19")
 				(pintype "power_in")
 			)
 			(node
@@ -1404,8 +1468,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "17")
-				(pinfunction "GPIO22_17")
+				(pin "22")
+				(pinfunction "GPIO22_22")
 				(pintype "bidirectional")
 			)
 			(node
@@ -1427,8 +1491,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "20")
-				(pinfunction "GPIO21_20")
+				(pin "25")
+				(pinfunction "GPIO21_25")
 				(pintype "bidirectional")
 			)
 			(node
@@ -1450,8 +1514,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "6")
-				(pinfunction "GPIO32_6")
+				(pin "7")
+				(pinfunction "GPIO32_7")
 				(pintype "bidirectional")
 			)
 		)
@@ -1467,8 +1531,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "4")
-				(pinfunction "GPIO34_4")
+				(pin "5")
+				(pinfunction "GPIO34_5")
 				(pintype "input")
 			)
 		)
@@ -1484,8 +1548,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "5")
-				(pinfunction "GPIO35_5")
+				(pin "6")
+				(pinfunction "GPIO35_6")
 				(pintype "input")
 			)
 		)
@@ -1501,8 +1565,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "22")
-				(pinfunction "GPIO18_22")
+				(pin "28")
+				(pinfunction "GPIO18_28")
 				(pintype "bidirectional")
 			)
 		)
@@ -1553,8 +1617,14 @@
 			)
 			(node
 				(ref "U1")
-				(pin "29")
-				(pinfunction "GND_29")
+				(pin "20")
+				(pinfunction "GND_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "26")
+				(pinfunction "GND_26")
 				(pintype "power_in")
 			)
 			(node
@@ -1595,226 +1665,303 @@
 		)
 		(net
 			(code "16")
-			(name "unconnected-(U1-EN-Pad1)")
+			(name "unconnected-(U1-CLK{slash}GPIO6-Pad38)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "1")
-				(pinfunction "EN_1")
-				(pintype "input+no_connect")
+				(pin "38")
+				(pinfunction "CLK/GPIO6_38")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "17")
-			(name "unconnected-(U1-GPIO2-Pad27)")
+			(name "unconnected-(U1-CMD{slash}GPIO11-Pad18)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "27")
-				(pinfunction "GPIO2_27")
+				(pin "18")
+				(pinfunction "CMD/GPIO11_18")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "18")
-			(name "unconnected-(U1-GPIO4-Pad26)")
+			(name "unconnected-(U1-D2{slash}GPIO9-Pad16)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "26")
-				(pinfunction "GPIO4_26")
+				(pin "16")
+				(pinfunction "D2/GPIO9_16")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "19")
-			(name "unconnected-(U1-GPIO5-Pad23)")
+			(name "unconnected-(U1-D3{slash}GPIO10-Pad17)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "23")
-				(pinfunction "GPIO5_23")
+				(pin "17")
+				(pinfunction "D3/GPIO10_17")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "20")
-			(name "unconnected-(U1-GPIO12-Pad12)")
+			(name "unconnected-(U1-EN-Pad2)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "12")
-				(pinfunction "GPIO12_12")
-				(pintype "bidirectional+no_connect")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input+no_connect")
 			)
 		)
 		(net
 			(code "21")
-			(name "unconnected-(U1-GPIO13-Pad13)")
+			(name "unconnected-(U1-GPIO0-Pad33)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "13")
-				(pinfunction "GPIO13_13")
+				(pin "33")
+				(pinfunction "GPIO0_33")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "22")
-			(name "unconnected-(U1-GPIO14-Pad11)")
+			(name "unconnected-(U1-GPIO2-Pad34)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "11")
-				(pinfunction "GPIO14_11")
+				(pin "34")
+				(pinfunction "GPIO2_34")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "23")
-			(name "unconnected-(U1-GPIO15-Pad28)")
+			(name "unconnected-(U1-GPIO4-Pad32)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "28")
-				(pinfunction "GPIO15_28")
+				(pin "32")
+				(pinfunction "GPIO4_32")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "24")
-			(name "unconnected-(U1-GPIO19-Pad21)")
+			(name "unconnected-(U1-GPIO5-Pad29)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "21")
-				(pinfunction "GPIO19_21")
+				(pin "29")
+				(pinfunction "GPIO5_29")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "25")
-			(name "unconnected-(U1-GPIO23-Pad16)")
+			(name "unconnected-(U1-GPIO12-Pad13)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "16")
-				(pinfunction "GPIO23_16")
+				(pin "13")
+				(pinfunction "GPIO12_13")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "26")
-			(name "unconnected-(U1-GPIO25-Pad8)")
+			(name "unconnected-(U1-GPIO13-Pad15)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "8")
-				(pinfunction "GPIO25_8")
+				(pin "15")
+				(pinfunction "GPIO13_15")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "27")
-			(name "unconnected-(U1-GPIO26-Pad9)")
+			(name "unconnected-(U1-GPIO14-Pad12)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "9")
-				(pinfunction "GPIO26_9")
+				(pin "12")
+				(pinfunction "GPIO14_12")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "28")
-			(name "unconnected-(U1-GPIO27-Pad10)")
+			(name "unconnected-(U1-GPIO15-Pad35)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "10")
-				(pinfunction "GPIO27_10")
+				(pin "35")
+				(pinfunction "GPIO15_35")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "29")
-			(name "unconnected-(U1-GPIO33-Pad7)")
+			(name "unconnected-(U1-GPIO16-Pad31)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "7")
-				(pinfunction "GPIO33_7")
+				(pin "31")
+				(pinfunction "GPIO16_31")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "30")
-			(name "unconnected-(U1-RX0{slash}GPIO3-Pad19)")
+			(name "unconnected-(U1-GPIO17-Pad30)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "19")
-				(pinfunction "RX0/GPIO3_19")
+				(pin "30")
+				(pinfunction "GPIO17_30")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "31")
-			(name "unconnected-(U1-RX2{slash}GPIO16-Pad25)")
+			(name "unconnected-(U1-GPIO19-Pad27)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "25")
-				(pinfunction "RX2/GPIO16_25")
+				(pin "27")
+				(pinfunction "GPIO19_27")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "32")
-			(name "unconnected-(U1-TX0{slash}GPIO1-Pad18)")
+			(name "unconnected-(U1-GPIO23-Pad21)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "18")
-				(pinfunction "TX0/GPIO1_18")
+				(pin "21")
+				(pinfunction "GPIO23_21")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "33")
-			(name "unconnected-(U1-TX2{slash}GPIO17-Pad24)")
+			(name "unconnected-(U1-GPIO25-Pad9)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "24")
-				(pinfunction "TX2/GPIO17_24")
+				(pin "9")
+				(pinfunction "GPIO25_9")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "34")
-			(name "unconnected-(U1-VN{slash}GPIO39-Pad3)")
+			(name "unconnected-(U1-GPIO26-Pad10)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "3")
-				(pinfunction "VN/GPIO39_3")
-				(pintype "input+no_connect")
+				(pin "10")
+				(pinfunction "GPIO26_10")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "35")
-			(name "unconnected-(U1-VP{slash}GPIO36-Pad2)")
+			(name "unconnected-(U1-GPIO27-Pad11)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "2")
-				(pinfunction "VP/GPIO36_2")
-				(pintype "input+no_connect")
+				(pin "11")
+				(pinfunction "GPIO27_11")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "36")
+			(name "unconnected-(U1-GPIO33-Pad8)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "GPIO33_8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "37")
+			(name "unconnected-(U1-RX0{slash}GPIO3-Pad24)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "24")
+				(pinfunction "RX0/GPIO3_24")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "38")
+			(name "unconnected-(U1-SD0{slash}GPIO7-Pad37)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "37")
+				(pinfunction "SD0/GPIO7_37")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "39")
+			(name "unconnected-(U1-SD1{slash}GPIO8-Pad36)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "36")
+				(pinfunction "SD1/GPIO8_36")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "40")
+			(name "unconnected-(U1-TX0{slash}GPIO1-Pad23)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "23")
+				(pinfunction "TX0/GPIO1_23")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "41")
+			(name "unconnected-(U1-VN{slash}GPIO39-Pad4)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "VN/GPIO39_4")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "42")
+			(name "unconnected-(U1-VP{slash}GPIO36-Pad3)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "VP/GPIO36_3")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "43")
 			(name "unconnected-(U2-INT1-Pad7)")
 			(class "Default")
 			(node
@@ -1825,7 +1972,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "44")
 			(name "unconnected-(U2-INT2-Pad8)")
 			(class "Default")
 			(node

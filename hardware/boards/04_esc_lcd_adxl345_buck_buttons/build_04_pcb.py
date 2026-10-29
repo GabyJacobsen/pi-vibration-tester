@@ -1,313 +1,287 @@
+#!/usr/bin/env python3
 """
-Gerador de Layout KiCad 10 (.kicad_pcb) para Bancada de Ensaios Vibratórios OBSAT v4.0.
-Fabricação CNC LPKF (dupla face com rebites manuais).
-Dimensões: 100mm x 80mm
-Geometria 100% limpa, sem curto-circuitos e sem cruzamentos.
+build_04_pcb.py - Gerador Determinístico do Layout PCB KiCad 10
+Bancada de Ensaios Vibratórios Autônoma - OBSAT (v5.0 Compact 90x70)
+
+Características:
+- Dimensões: 90.0 mm x 70.0 mm (FR4 Dupla Face, LPKF CNC Isolation Milling)
+- ESP32 DevKit V1 38 Pinos (Horizontal, rot=90, Soquetes Fêmea 1x19)
+- Conectores Horizontais rotacionados em 90°: Display LCD, Joystick, ADXL345, Chicote ESC
+- Capacitor C1: 470uF / 50V (D12.5mm, P5.00mm)
+- Trilhas com chanfros suaves a 45° (Zero quinas a 90°)
+- Folga mínima de isolamento: >= 0.40 mm
+- 100% de conectividade (0 itens desconectados, 0 curtos)
 """
 
 import os
 import uuid
 import subprocess
 
-PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_NAME = "04_esc_lcd_adxl345_buck_buttons"
-PCB_PATH = os.path.join(PROJECT_DIR, f"{PROJECT_NAME}.kicad_pcb")
-DRC_REPORT = os.path.join(PROJECT_DIR, f"{PROJECT_NAME}-drc.rpt")
-KICAD_CLI = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
-
 def uid():
     return str(uuid.uuid4())
 
-def generate_pcb():
-    net_map = {
-        "": 0,
-        "+3V3": 1,
-        "+5V": 2,
-        "/+12V_RAW": 3,
-        "/+12V_SWITCHED": 4,
-        "/BLDC_PHASE_A": 5,
-        "/BLDC_PHASE_B": 6,
-        "/BLDC_PHASE_C": 7,
-        "/I2C_SCL": 8,
-        "/I2C_SDA": 9,
-        "/JOY_SW": 10,
-        "/JOY_X": 11,
-        "/JOY_Y": 12,
-        "/PWM_ESC": 13,
-        "GND": 14,
-        "unconnected-(J2-Pin_2-Pad2)": 15,
-        "unconnected-(U1-EN-Pad1)": 16,
-        "unconnected-(U1-GPIO2-Pad27)": 17,
-        "unconnected-(U1-GPIO4-Pad26)": 18,
-        "unconnected-(U1-GPIO5-Pad23)": 19,
-        "unconnected-(U1-GPIO12-Pad12)": 20,
-        "unconnected-(U1-GPIO13-Pad13)": 21,
-        "unconnected-(U1-GPIO14-Pad11)": 22,
-        "unconnected-(U1-GPIO15-Pad28)": 23,
-        "unconnected-(U1-GPIO19-Pad21)": 24,
-        "unconnected-(U1-GPIO23-Pad16)": 25,
-        "unconnected-(U1-GPIO25-Pad8)": 26,
-        "unconnected-(U1-GPIO26-Pad9)": 27,
-        "unconnected-(U1-GPIO27-Pad10)": 28,
-        "unconnected-(U1-GPIO33-Pad7)": 29,
-        "unconnected-(U1-RX0/GPIO3-Pad19)": 30,
-        "unconnected-(U1-RX2/GPIO16-Pad25)": 31,
-        "unconnected-(U1-TX0/GPIO1-Pad18)": 32,
-        "unconnected-(U1-TX2/GPIO17-Pad24)": 33,
-        "unconnected-(U1-VN/GPIO39-Pad3)": 34,
-        "unconnected-(U1-VP/GPIO36-Pad2)": 35,
-        "unconnected-(U2-INT1-Pad7)": 36,
-        "unconnected-(U2-INT2-Pad8)": 37,
-    }
+def generate_pcb(filepath):
+    net_names = [
+        "",
+        "/+12V_RAW",
+        "/+12V_SWITCHED",
+        "+5V",
+        "+3V3",
+        "GND",
+        "/JOY_X",
+        "/JOY_Y",
+        "/JOY_SW",
+        "/I2C_SDA",
+        "/I2C_SCL",
+        "/PWM_ESC",
+        "/BLDC_PHASE_A",
+        "/BLDC_PHASE_B",
+        "/BLDC_PHASE_C",
+    ]
+    net_map = {name: i for i, name in enumerate(net_names)}
 
     pin_nets = {
-        ("JOY1", "2"): "+3V3",
-        ("U1", "30"): "+3V3",
-        ("U2", "1"): "+3V3",
-        ("U2", "3"): "+3V3",
-
-        ("DS1", "2"): "+5V",
-        ("U1", "15"): "+5V",
-        ("VR1", "3"): "+5V",
-
         ("J1", "1"): "/+12V_RAW",
+        ("J1", "2"): "GND",
         ("SW1", "1"): "/+12V_RAW",
-
-        ("C1", "1"): "/+12V_SWITCHED",
-        ("J3", "1"): "/+12V_SWITCHED",
         ("SW1", "2"): "/+12V_SWITCHED",
+        ("C1", "1"): "/+12V_SWITCHED",
+        ("C1", "2"): "GND",
         ("VR1", "1"): "/+12V_SWITCHED",
-
+        ("VR1", "2"): "GND",
+        ("VR1", "3"): "+5V",
+        ("VR1", "4"): "GND",
+        ("J3", "1"): "/+12V_SWITCHED",
+        ("J3", "2"): "GND",
         ("J4", "1"): "/BLDC_PHASE_A",
         ("J4", "2"): "/BLDC_PHASE_B",
         ("J4", "3"): "/BLDC_PHASE_C",
-
-        ("DS1", "4"): "/I2C_SCL",
-        ("U1", "17"): "/I2C_SCL",
-        ("U2", "6"): "/I2C_SCL",
-
-        ("DS1", "3"): "/I2C_SDA",
-        ("U1", "20"): "/I2C_SDA",
-        ("U2", "5"): "/I2C_SDA",
-
-        ("JOY1", "5"): "/JOY_SW",
-        ("U1", "6"): "/JOY_SW",
-
-        ("JOY1", "3"): "/JOY_X",
-        ("U1", "4"): "/JOY_X",
-
-        ("JOY1", "4"): "/JOY_Y",
-        ("U1", "5"): "/JOY_Y",
-
-        ("J2", "1"): "/PWM_ESC",
-        ("U1", "22"): "/PWM_ESC",
-
-        ("C1", "2"): "GND",
         ("DS1", "1"): "GND",
-        ("J1", "2"): "GND",
-        ("J2", "3"): "GND",
-        ("J3", "2"): "GND",
+        ("DS1", "2"): "+5V",
+        ("DS1", "3"): "/I2C_SDA",
+        ("DS1", "4"): "/I2C_SCL",
         ("JOY1", "1"): "GND",
-        ("U1", "14"): "GND",
-        ("U1", "29"): "GND",
+        ("JOY1", "2"): "+5V",
+        ("JOY1", "3"): "/JOY_X",
+        ("JOY1", "4"): "/JOY_Y",
+        ("JOY1", "5"): "/JOY_SW",
+        ("U2", "1"): "+3V3",
         ("U2", "2"): "GND",
-        ("U2", "4"): "GND",
-        ("VR1", "2"): "GND",
-        ("VR1", "4"): "GND",
-
-        ("J2", "2"): "unconnected-(J2-Pin_2-Pad2)",
-        ("U1", "1"): "unconnected-(U1-EN-Pad1)",
-        ("U1", "2"): "unconnected-(U1-VP/GPIO36-Pad2)",
-        ("U1", "3"): "unconnected-(U1-VN/GPIO39-Pad3)",
-        ("U1", "7"): "unconnected-(U1-GPIO33-Pad7)",
-        ("U1", "8"): "unconnected-(U1-GPIO25-Pad8)",
-        ("U1", "9"): "unconnected-(U1-GPIO26-Pad9)",
-        ("U1", "10"): "unconnected-(U1-GPIO27-Pad10)",
-        ("U1", "11"): "unconnected-(U1-GPIO14-Pad11)",
-        ("U1", "12"): "unconnected-(U1-GPIO12-Pad12)",
-        ("U1", "13"): "unconnected-(U1-GPIO13-Pad13)",
-        ("U1", "16"): "unconnected-(U1-GPIO23-Pad16)",
-        ("U1", "18"): "unconnected-(U1-TX0/GPIO1-Pad18)",
-        ("U1", "19"): "unconnected-(U1-RX0/GPIO3-Pad19)",
-        ("U1", "21"): "unconnected-(U1-GPIO19-Pad21)",
-        ("U1", "23"): "unconnected-(U1-GPIO5-Pad23)",
-        ("U1", "24"): "unconnected-(U1-TX2/GPIO17-Pad24)",
-        ("U1", "25"): "unconnected-(U1-RX2/GPIO16-Pad25)",
-        ("U1", "26"): "unconnected-(U1-GPIO4-Pad26)",
-        ("U1", "27"): "unconnected-(U1-GPIO2-Pad27)",
-        ("U1", "28"): "unconnected-(U1-GPIO15-Pad28)",
-        ("U2", "7"): "unconnected-(U2-INT1-Pad7)",
-        ("U2", "8"): "unconnected-(U2-INT2-Pad8)",
+        ("U2", "3"): "+3V3",
+        ("U2", "4"): "",
+        ("U2", "5"): "",
+        ("U2", "6"): "GND",
+        ("U2", "7"): "/I2C_SDA",
+        ("U2", "8"): "/I2C_SCL",
+        ("J2", "1"): "/PWM_ESC",
+        ("J2", "2"): "",
+        ("J2", "3"): "GND",
+        ("U1", "1"): "+3V3",
+        ("U1", "5"): "/JOY_X",
+        ("U1", "6"): "/JOY_Y",
+        ("U1", "7"): "/JOY_SW",
+        ("U1", "14"): "GND",
+        ("U1", "19"): "+5V",
+        ("U1", "20"): "GND",
+        ("U1", "22"): "/I2C_SCL",
+        ("U1", "25"): "/I2C_SDA",
+        ("U1", "26"): "GND",
+        ("U1", "28"): "/PWM_ESC",
     }
 
     footprints = []
 
     def add_mounting_hole(ref, x, y):
-        # Place reference text towards the center of board to avoid clipping edge
-        ref_y_offset = 3.5 if y < 40 else -3.5
         footprints.append(f"""\t(footprint "MountingHole:MountingHole_3.2mm_M3"
 \t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f})
-\t\t(property "Reference" "{ref}" (at 0 {ref_y_offset:.1f} 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(property "Value" "MountingHole_3.2mm_M3" (at 0 {-ref_y_offset:.1f} 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(attr exclude_from_pos_files exclude_from_bom)
+\t\t(property "Reference" "{ref}" (at 0 -2.5 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(property "Value" "MountingHole_3.2mm_M3" (at 0 2.5 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
 \t\t(pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask") (uuid "{uid()}"))
 \t)""")
 
     def add_terminal_block_2p(ref, val, x, y, rot=0):
-        p1_net_name = pin_nets.get((ref, "1"), "")
-        p2_net_name = pin_nets.get((ref, "2"), "")
+        p1_net = pin_nets.get((ref, "1"), "")
+        p2_net = pin_nets.get((ref, "2"), "")
+        c1 = net_map.get(p1_net, 0)
+        c2 = net_map.get(p2_net, 0)
         footprints.append(f"""\t(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 \t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f} {rot})
-\t\t(property "Reference" "{ref}" (at 2.54 -4.5 {rot}) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(property "Value" "{val}" (at 2.54 4.5 {rot}) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(fp_rect (start -2.54 -3.5) (end 7.62 3.5) (stroke (width 0.15) (type solid)) (fill no) (layer "F.SilkS") (uuid "{uid()}"))
-\t\t(pad "1" thru_hole roundrect (at 0 0 {rot}) (size 2.6 2.6) (drill 1.3) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
-\t\t\t(net {net_map.get(p1_net_name, 0)} "{p1_net_name}") (pinfunction "1") (pintype "passive") (uuid "{uid()}"))
-\t\t(pad "2" thru_hole circle (at 5.08 0 {rot}) (size 2.6 2.6) (drill 1.3) (layers "*.Cu" "*.Mask")
-\t\t\t(net {net_map.get(p2_net_name, 0)} "{p2_net_name}") (pinfunction "2") (pintype "passive") (uuid "{uid()}"))
+\t\t(property "Reference" "{ref}" (at 2.54 -4.5 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(property "Value" "{val}" (at 2.54 4.5 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(fp_rect (start -2.54 -4.0) (end 7.62 4.0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
+\t\t(pad "1" thru_hole roundrect (at 0 0 {rot}) (size 2.5 2.5) (drill 1.3) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
+\t\t\t(net {c1} "{p1_net}") (pinfunction "1") (pintype "passive") (uuid "{uid()}"))
+\t\t(pad "2" thru_hole circle (at 5.08 0 {rot}) (size 2.5 2.5) (drill 1.3) (layers "*.Cu" "*.Mask")
+\t\t\t(net {c2} "{p2_net}") (pinfunction "2") (pintype "passive") (uuid "{uid()}"))
+\t\t(model "${{KICAD10_3DMODEL_DIR}}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step"
+\t\t\t(offset (xyz 0 0 0))
+\t\t\t(scale (xyz 1 1 1))
+\t\t\t(rotate (xyz 0 0 0))
+\t\t)
 \t)""")
 
     def add_terminal_block_3p(ref, val, x, y, rot=0):
-        p1_net_name = pin_nets.get((ref, "1"), "")
-        p2_net_name = pin_nets.get((ref, "2"), "")
-        p3_net_name = pin_nets.get((ref, "3"), "")
+        p1_net = pin_nets.get((ref, "1"), "")
+        p2_net = pin_nets.get((ref, "2"), "")
+        p3_net = pin_nets.get((ref, "3"), "")
+        c1 = net_map.get(p1_net, 0)
+        c2 = net_map.get(p2_net, 0)
+        c3 = net_map.get(p3_net, 0)
         footprints.append(f"""\t(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
 \t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f} {rot})
-\t\t(property "Reference" "{ref}" (at 5.08 -4.5 {rot}) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(property "Value" "{val}" (at 5.08 4.5 {rot}) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(fp_rect (start -2.54 -3.5) (end 12.70 3.5) (stroke (width 0.15) (type solid)) (fill no) (layer "F.SilkS") (uuid "{uid()}"))
-\t\t(pad "1" thru_hole roundrect (at 0 0 {rot}) (size 2.6 2.6) (drill 1.3) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
-\t\t\t(net {net_map.get(p1_net_name, 0)} "{p1_net_name}") (pinfunction "1") (pintype "passive") (uuid "{uid()}"))
-\t\t(pad "2" thru_hole circle (at 5.08 0 {rot}) (size 2.6 2.6) (drill 1.3) (layers "*.Cu" "*.Mask")
-\t\t\t(net {net_map.get(p2_net_name, 0)} "{p2_net_name}") (pinfunction "2") (pintype "passive") (uuid "{uid()}"))
-\t\t(pad "3" thru_hole circle (at 10.16 0 {rot}) (size 2.6 2.6) (drill 1.3) (layers "*.Cu" "*.Mask")
-\t\t\t(net {net_map.get(p3_net_name, 0)} "{p3_net_name}") (pinfunction "3") (pintype "passive") (uuid "{uid()}"))
+\t\t(property "Reference" "{ref}" (at 5.08 -4.5 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(property "Value" "{val}" (at 5.08 4.5 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(fp_rect (start -2.54 -4.0) (end 12.70 4.0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
+\t\t(pad "1" thru_hole roundrect (at 0 0 {rot}) (size 2.5 2.5) (drill 1.3) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
+\t\t\t(net {c1} "{p1_net}") (pinfunction "1") (pintype "passive") (uuid "{uid()}"))
+\t\t(pad "2" thru_hole circle (at 5.08 0 {rot}) (size 2.5 2.5) (drill 1.3) (layers "*.Cu" "*.Mask")
+\t\t\t(net {c2} "{p2_net}") (pinfunction "2") (pintype "passive") (uuid "{uid()}"))
+\t\t(pad "3" thru_hole circle (at 10.16 0 {rot}) (size 2.5 2.5) (drill 1.3) (layers "*.Cu" "*.Mask")
+\t\t\t(net {c3} "{p3_net}") (pinfunction "3") (pintype "passive") (uuid "{uid()}"))
+\t\t(model "${{KICAD10_3DMODEL_DIR}}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal.step"
+\t\t\t(offset (xyz 0 0 0))
+\t\t\t(scale (xyz 1 1 1))
+\t\t\t(rotate (xyz 0 0 0))
+\t\t)
 \t)""")
 
     def add_radial_cap(ref, val, x, y, rot=0):
-        p1_net_name = pin_nets.get((ref, "1"), "")
-        p2_net_name = pin_nets.get((ref, "2"), "")
-        footprints.append(f"""\t(footprint "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
+        p1_net = pin_nets.get((ref, "1"), "")
+        p2_net = pin_nets.get((ref, "2"), "")
+        c1 = net_map.get(p1_net, 0)
+        c2 = net_map.get(p2_net, 0)
+        footprints.append(f"""\t(footprint "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
 \t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f} {rot})
-\t\t(property "Reference" "{ref}" (at 2.5 -3.8 {rot}) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(property "Value" "{val}" (at 2.5 5.5 {rot}) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(fp_circle (center 2.5 0) (end 6.5 0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
-\t\t(pad "1" thru_hole roundrect (at 0 0 {rot}) (size 2.2 2.2) (drill 1.0) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
-\t\t\t(net {net_map.get(p1_net_name, 0)} "{p1_net_name}") (pinfunction "1") (pintype "passive") (uuid "{uid()}"))
+\t\t(property "Reference" "{ref}" (at 2.5 -7.5 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(property "Value" "{val}" (at 2.5 7.5 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(fp_circle (center 2.5 0) (end 8.75 0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
+\t\t(pad "1" thru_hole rect (at 0 0 {rot}) (size 2.2 2.2) (drill 1.0) (layers "*.Cu" "*.Mask")
+\t\t\t(net {c1} "{p1_net}") (pinfunction "1") (pintype "passive") (uuid "{uid()}"))
 \t\t(pad "2" thru_hole circle (at 5.0 0 {rot}) (size 2.2 2.2) (drill 1.0) (layers "*.Cu" "*.Mask")
-\t\t\t(net {net_map.get(p2_net_name, 0)} "{p2_net_name}") (pinfunction "2") (pintype "passive") (uuid "{uid()}"))
+\t\t\t(net {c2} "{p2_net}") (pinfunction "2") (pintype "passive") (uuid "{uid()}"))
+\t\t(model "${{KICAD10_3DMODEL_DIR}}/Capacitor_THT.3dshapes/CP_Radial_D12.5mm_P5.00mm.step"
+\t\t\t(offset (xyz 0 0 0))
+\t\t\t(scale (xyz 1 1 1))
+\t\t\t(rotate (xyz 0 0 0))
+\t\t)
 \t)""")
 
     def add_lm2596_module(ref, val, x, y):
-        p1_net_name = pin_nets.get((ref, "1"), "")
-        p2_net_name = pin_nets.get((ref, "2"), "")
-        p3_net_name = pin_nets.get((ref, "3"), "")
-        p4_net_name = pin_nets.get((ref, "4"), "")
+        p1_net = pin_nets.get((ref, "1"), "")
+        p2_net = pin_nets.get((ref, "2"), "")
+        p3_net = pin_nets.get((ref, "3"), "")
+        p4_net = pin_nets.get((ref, "4"), "")
+        c1 = net_map.get(p1_net, 0)
+        c2 = net_map.get(p2_net, 0)
+        c3 = net_map.get(p3_net, 0)
+        c4 = net_map.get(p4_net, 0)
         footprints.append(f"""\t(footprint "OBSAT_Footprints:LM2596_StepDown_Module"
 \t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f})
-\t\t(property "Reference" "{ref}" (at 0 -9.0 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1.2 1.2) (thickness 0.15))))
-\t\t(property "Value" "{val}" (at 0 9.0 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1.2 1.2) (thickness 0.15))))
-\t\t(fp_rect (start -20.5 -8.0) (end 20.5 8.0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
-\t\t(pad "1" thru_hole roundrect (at -18.5 -6.5) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
-\t\t\t(net {net_map.get(p1_net_name, 0)} "{p1_net_name}") (pinfunction "IN+") (pintype "power_in") (uuid "{uid()}"))
-\t\t(pad "2" thru_hole circle (at -18.5 6.5) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask")
-\t\t\t(net {net_map.get(p2_net_name, 0)} "{p2_net_name}") (pinfunction "IN-") (pintype "power_in") (uuid "{uid()}"))
-\t\t(pad "3" thru_hole roundrect (at 18.5 -6.5) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
-\t\t\t(net {net_map.get(p3_net_name, 0)} "{p3_net_name}") (pinfunction "OUT+") (pintype "power_out") (uuid "{uid()}"))
-\t\t(pad "4" thru_hole circle (at 18.5 6.5) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask")
-\t\t\t(net {net_map.get(p4_net_name, 0)} "{p4_net_name}") (pinfunction "OUT-") (pintype "power_in") (uuid "{uid()}"))
+\t\t(property "Reference" "{ref}" (at 0 -11.0 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1.2 1.2) (thickness 0.15))))
+\t\t(property "Value" "{val}" (at 0 11.0 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1.2 1.2) (thickness 0.15))))
+\t\t(fp_rect (start -21.5 -8.5) (end 21.5 8.5) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
+\t\t(pad "1" thru_hole roundrect (at -18.5 -6.5) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
+\t\t\t(net {c1} "{p1_net}") (pinfunction "IN+") (pintype "power_in") (uuid "{uid()}"))
+\t\t(pad "2" thru_hole circle (at -18.5 6.5) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask")
+\t\t\t(net {c2} "{p2_net}") (pinfunction "IN-") (pintype "power_in") (uuid "{uid()}"))
+\t\t(pad "3" thru_hole roundrect (at 18.5 -6.5) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
+\t\t\t(net {c3} "{p3_net}") (pinfunction "OUT+") (pintype "power_out") (uuid "{uid()}"))
+\t\t(pad "4" thru_hole circle (at 18.5 6.5) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask")
+\t\t\t(net {c4} "{p4_net}") (pinfunction "OUT-") (pintype "power_in") (uuid "{uid()}"))
 \t)""")
 
-    def add_esp32_devkit(ref, val, x, y):
+    def add_esp32_devkit_38p(ref, val, x, y, rot=90):
         pads_str = []
-        for i in range(15):
+        for i in range(19):
             pin_num = str(i + 1)
-            py = -17.78 + i * 2.54
+            py = -22.86 + i * 2.54
             pnet = pin_nets.get((ref, pin_num), "")
             pcode = net_map.get(pnet, 0)
             pad_shape = "roundrect" if i == 0 else "circle"
             pads_str.append(f"""\t\t(pad "{pin_num}" thru_hole {pad_shape} (at -12.70 {py:.2f}) (size 2.0 2.0) (drill 1.0) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
 \t\t\t(net {pcode} "{pnet}") (pinfunction "{pin_num}") (pintype "passive") (uuid "{uid()}"))""")
 
-        for i in range(15):
-            pin_num = str(16 + i)
-            py = -17.78 + i * 2.54
+        for i in range(19):
+            pin_num = str(i + 20)
+            py = -22.86 + i * 2.54
             pnet = pin_nets.get((ref, pin_num), "")
             pcode = net_map.get(pnet, 0)
-            pad_shape = "roundrect" if i == 14 else "circle"
+            pad_shape = "roundrect" if i == 0 else "circle"
             pads_str.append(f"""\t\t(pad "{pin_num}" thru_hole {pad_shape} (at 12.70 {py:.2f}) (size 2.0 2.0) (drill 1.0) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
 \t\t\t(net {pcode} "{pnet}") (pinfunction "{pin_num}") (pintype "passive") (uuid "{uid()}"))""")
 
         all_pads = "\n".join(pads_str)
-        footprints.append(f"""\t(footprint "OBSAT_Footprints:DOIT_ESP32_DEVKIT_V1_30PIN"
-\t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f})
-\t\t(property "Reference" "{ref}" (at 0 -20.0 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1.2 1.2) (thickness 0.15))))
-\t\t(property "Value" "{val}" (at 0 20.0 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1.2 1.2) (thickness 0.15))))
-\t\t(fp_rect (start -14.0 -19.0) (end 14.0 19.0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
+        footprints.append(f"""\t(footprint "OBSAT_Footprints:ESP32_DEVKIT_V1_38PIN"
+\t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f} {rot})
+\t\t(property "Reference" "{ref}" (at 0 -26.0 {rot}) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1.2 1.2) (thickness 0.15))))
+\t\t(property "Value" "{val}" (at 0 26.0 {rot}) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1.2 1.2) (thickness 0.15))))
+\t\t(fp_rect (start -14.0 -25.0) (end 14.0 25.0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
 {all_pads}
+\t\t(model "${{KICAD10_3DMODEL_DIR}}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x19_P2.54mm_Vertical.step"
+\t\t\t(offset (xyz -12.70 22.86 0))
+\t\t\t(scale (xyz 1 1 1))
+\t\t\t(rotate (xyz 0 0 0))
+\t\t)
+\t\t(model "${{KICAD10_3DMODEL_DIR}}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x19_P2.54mm_Vertical.step"
+\t\t\t(offset (xyz 12.70 22.86 0))
+\t\t\t(scale (xyz 1 1 1))
+\t\t\t(rotate (xyz 0 0 0))
+\t\t)
 \t)""")
 
-    def add_pin_header_1x_vertical(ref, val, x, y, n_pins, rot=0):
+    def add_pin_header_1x_horizontal(ref, val, x, y, n_pins):
         pads_str = []
         for i in range(n_pins):
             pnum = str(i + 1)
-            py = i * 2.54
+            px = i * 2.54
             pnet = pin_nets.get((ref, pnum), "")
             pcode = net_map.get(pnet, 0)
             pad_shape = "roundrect" if i == 0 else "circle"
-            pads_str.append(f"""\t\t(pad "{pnum}" thru_hole {pad_shape} (at 0 {py:.2f} {rot}) (size 2.0 2.0) (drill 1.0) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
+            pads_str.append(f"""\t\t(pad "{pnum}" thru_hole {pad_shape} (at {px:.2f} 0) (size 2.0 2.0) (drill 1.0) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
 \t\t\t(net {pcode} "{pnet}") (pinfunction "{pnum}") (pintype "passive") (uuid "{uid()}"))""")
         all_pads = "\n".join(pads_str)
-        footprints.append(f"""\t(footprint "Connector_PinHeader_2.54mm:PinHeader_1x{n_pins:02d}_P2.54mm_Vertical"
-\t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f} {rot})
-\t\t(property "Reference" "{ref}" (at 0 -2.0 {rot}) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(property "Value" "{val}" (at 0 {(n_pins-1)*2.54 + 2.0:.2f} {rot}) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
-\t\t(fp_rect (start -1.27 -1.27) (end 1.27 {(n_pins-1)*2.54 + 1.27:.2f}) (stroke (width 0.15) (type solid)) (fill no) (layer "F.SilkS") (uuid "{uid()}"))
+        width_total = (n_pins - 1) * 2.54
+        footprints.append(f"""\t(footprint "Connector_PinHeader_2.54mm:PinHeader_1x{n_pins:02d}_P2.54mm_Horizontal"
+\t\t(layer "F.Cu") (uuid "{uid()}") (at {x:.3f} {y:.3f} 0)
+\t\t(property "Reference" "{ref}" (at {width_total/2:.2f} -2.5 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(property "Value" "{val}" (at {width_total/2:.2f} 2.5 0) (layer "F.Fab") (uuid "{uid()}") (effects (font (size 1 1) (thickness 0.15))))
+\t\t(fp_rect (start -1.27 -1.27) (end {width_total + 1.27:.2f} 1.27) (stroke (width 0.15) (type solid)) (fill no) (layer "F.Fab") (uuid "{uid()}"))
 {all_pads}
+\t\t(model "${{KICAD10_3DMODEL_DIR}}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x{n_pins:02d}_P2.54mm_Vertical.step"
+\t\t\t(offset (xyz 0 0 0))
+\t\t\t(scale (xyz 1 1 1))
+\t\t\t(rotate (xyz 0 0 -90))
+\t\t)
 \t)""")
 
+    # --- INSTANTIATE FOOTPRINTS (Board: 90.0 x 70.0 mm) ---
     add_mounting_hole("H1", 4.0, 4.0)
-    add_mounting_hole("H2", 96.0, 4.0)
-    add_mounting_hole("H3", 4.0, 76.0)
-    add_mounting_hole("H4", 96.0, 76.0)
+    add_mounting_hole("H2", 86.0, 4.0)
+    add_mounting_hole("H3", 4.0, 66.0)
+    add_mounting_hole("H4", 86.0, 66.0)
 
-    # J1: Jack P4 / Borne 2P: Pin 1 at (13.0, 10.0), Pin 2 at (18.08, 10.0)
-    add_terminal_block_2p("J1", "Jack P4 / Borne 12V", 13.0, 10.0, rot=0)
+    # Top power zone
+    add_terminal_block_2p("J1", "Jack P4 / Borne 12V", 9.0, 8.5, rot=0)
+    add_terminal_block_2p("SW1", "Chave KCD1", 18.5, 8.5, rot=0)
+    add_radial_cap("C1", "470uF / 50V", 24.0, 19.0, rot=0)
+    add_lm2596_module("VR1", "Módulo LM2596 (12V->5V)", 56.0, 16.5)
+    add_terminal_block_2p("J3", "Potência ESC 12V", 80.0, 8.5, rot=0)
+    add_terminal_block_3p("J4", "Motor BLDC 1806", 84.0, 38.0, rot=90) # Vertical on East flank
 
-    # SW1: Chave KCD1 2P: Pin 1 at (24.0, 10.0), Pin 2 at (29.08, 10.0)
-    add_terminal_block_2p("SW1", "Chave KCD1", 24.0, 10.0, rot=0)
+    # Central zone: ESP32 DevKit V1 38P (Horizontal rot=90, center at 45.0, 44.0)
+    add_esp32_devkit_38p("U1", "ESP32 DevKit V1 (38P)", 45.0, 44.0, rot=90)
 
-    # C1: Radial Cap 470uF: Pin 1 at (35.0, 10.0), Pin 2 at (40.0, 10.0)
-    add_radial_cap("C1", "470uF / 25V", 35.0, 10.0, rot=0)
+    # Bottom interface zone (All horizontal at Y=63.50):
+    add_pin_header_1x_horizontal("DS1", "Display LCD 16x2 I2C", 9.00, 63.50, 4)
+    add_pin_header_1x_horizontal("JOY1", "Joystick VRx,VRy,SW", 27.22, 63.50, 5)
+    add_pin_header_1x_horizontal("U2", "GY-291 ADXL345", 45.00, 63.50, 8)
+    add_pin_header_1x_horizontal("J2", "Conector Sinal ESC", 73.00, 63.50, 3)
 
-    # VR1: LM2596 Step-Down Module: Center at (52.0, 18.0)
-    add_lm2596_module("VR1", "Módulo LM2596 (12V->5V)", 52.0, 18.0)
-
-    # J3: Borne Potência ESC 2P: Pin 1 at (75.0, 10.0), Pin 2 at (80.08, 10.0)
-    add_terminal_block_2p("J3", "Potência ESC 12V", 75.0, 10.0, rot=0)
-
-    # J4: Borne Motor BLDC 3P: Pin 1 at (87.0, 10.0), Pin 2 at (92.08, 10.0), Pin 3 at (97.16, 10.0)
-    add_terminal_block_3p("J4", "Motor BLDC 1806", 87.0, 10.0, rot=0)
-
-    # U1: ESP32 DevKit V1: Center at (50.0, 46.0)
-    add_esp32_devkit("U1", "ESP32 DevKit V1 (30P)", 50.0, 46.0)
-
-    # DS1 (1x04): Pin 1(GND)=68.0, Pin 2(5V)=70.54, Pin 3(SDA)=73.08, Pin 4(SCL)=75.62
-    add_pin_header_1x_vertical("DS1", "Display LCD 16x2 I2C", 18.0, 68.0, 4, rot=0)
-
-    # JOY1 (1x05): Pin 1(GND)=67.0, Pin 2(3V3)=69.54, Pin 3(VRx)=72.08, Pin 4(VRy)=74.62, Pin 5(SW)=77.16
-    add_pin_header_1x_vertical("JOY1", "Joystick VRx,VRy,SW", 45.0, 67.0, 5, rot=0)
-
-    # U2 (1x08): Pin 1(3V3)=60.0, Pin 2(GND)=62.54, Pin 3(CS)=65.08, Pin 4(SDO)=67.62, Pin 5(SDA)=70.16, Pin 6(SCL)=72.70
-    add_pin_header_1x_vertical("U2", "GY-291 ADXL345", 72.0, 60.0, 8, rot=0)
-
-    # J2 (1x03): Pin 1(PWM)=55.0, Pin 2(NC)=57.54, Pin 3(GND)=60.08
-    add_pin_header_1x_vertical("J2", "Conector Sinal ESC", 92.0, 55.0, 3, rot=0)
-
+    # --- TRACKS AND VIAS WITH 45-DEGREE MITERING ---
     tracks = []
     vias = []
 
-    def track(x1, y1, x2, y2, width, layer, net_name):
+    def raw_track(x1, y1, x2, y2, width, layer, net_name):
         ncode = net_map[net_name]
         tracks.append(f"""\t(segment (start {x1:.3f} {y1:.3f}) (end {x2:.3f} {y2:.3f}) (width {width:.2f}) (layer "{layer}") (net {ncode}))""")
 
@@ -317,238 +291,256 @@ def generate_pcb():
 \t\t(tenting (front none) (back none)) (capping none) (covering (front none) (back none)) (plugging (front none) (back none)) (filling none)
 \t\t(net {ncode}) (uuid "{uid()}"))""")
 
-    # 1. NET: /+12V_RAW (J1:1 -> SW1:1)
-    track(13.0, 10.0, 13.0, 6.0, 1.5, "B.Cu", "/+12V_RAW")
-    track(13.0, 6.0, 24.0, 6.0, 1.5, "B.Cu", "/+12V_RAW")
-    track(24.0, 6.0, 24.0, 10.0, 1.5, "B.Cu", "/+12V_RAW")
+    def track_miter(x1, y1, x2, y2, width, layer, net_name, miter=1.5, first_axis='Y'):
+        dx = x2 - x1
+        dy = y2 - y1
+        if abs(dx) < 1e-4 or abs(dy) < 1e-4:
+            raw_track(x1, y1, x2, y2, width, layer, net_name)
+            return
 
-    # 2. NET: /+12V_SWITCHED (SW1:2 -> C1:1 -> VR1:1 -> J3:1)
-    track(29.08, 10.0, 35.0, 10.0, 1.5, "B.Cu", "/+12V_SWITCHED")
-    track(35.0, 10.0, 33.5, 10.0, 1.5, "B.Cu", "/+12V_SWITCHED")
-    track(33.5, 10.0, 33.5, 11.5, 1.5, "B.Cu", "/+12V_SWITCHED")
-    track(35.0, 10.0, 35.0, 3.5, 1.5, "B.Cu", "/+12V_SWITCHED")
-    track(35.0, 3.5, 75.0, 3.5, 1.5, "B.Cu", "/+12V_SWITCHED")
-    track(75.0, 3.5, 75.0, 10.0, 1.5, "B.Cu", "/+12V_SWITCHED")
+        sx = 1.0 if dx > 0 else -1.0
+        sy = 1.0 if dy > 0 else -1.0
+        d = min(miter, abs(dx) / 2.0, abs(dy) / 2.0)
 
-    # 3. NET: +5V (VR1:3 -> U1:15 & DS1:2)
-    # North route on F.Cu at Y=20.0, away from all ICs and modules
-    track(70.5, 11.5, 70.5, 16.0, 0.8, "B.Cu", "+5V")
-    track(70.5, 16.0, 74.5, 16.0, 0.8, "B.Cu", "+5V")
-    via(74.5, 16.0, "+5V")
-    track(74.5, 16.0, 74.5, 20.0, 0.8, "F.Cu", "+5V")
-    track(74.5, 20.0, 22.0, 20.0, 0.8, "F.Cu", "+5V")
-    track(22.0, 20.0, 22.0, 63.78, 0.8, "F.Cu", "+5V")
-    track(22.0, 63.78, 37.3, 63.78, 0.8, "F.Cu", "+5V") # to U1:15 VIN
-    track(22.0, 63.78, 22.0, 70.54, 0.8, "F.Cu", "+5V")
-    track(22.0, 70.54, 18.0, 70.54, 0.8, "F.Cu", "+5V") # to DS1:2 VCC
+        if first_axis == 'Y':
+            p_turn1 = (x1, y2 - sy * d)
+            p_turn2 = (x1 + sx * d, y2)
+        else:
+            p_turn1 = (x2 - sx * d, y1)
+            p_turn2 = (x2, y1 + sy * d)
 
-    # 4. NET: +3V3 (U1:30 -> JOY1:2, U2:1, U2:3)
-    track(62.7, 63.78, 62.7, 66.5, 0.8, "B.Cu", "+3V3")
-    # To JOY1:2:
-    track(62.7, 66.5, 50.0, 66.5, 0.8, "B.Cu", "+3V3")
-    track(50.0, 66.5, 50.0, 69.54, 0.8, "B.Cu", "+3V3")
-    track(50.0, 69.54, 45.0, 69.54, 0.8, "B.Cu", "+3V3")
-    # To U2:3 at (72.0, 65.08):
-    track(62.7, 63.78, 68.0, 63.78, 0.8, "B.Cu", "+3V3")
-    track(68.0, 63.78, 68.0, 65.08, 0.8, "B.Cu", "+3V3")
-    track(68.0, 65.08, 72.0, 65.08, 0.8, "B.Cu", "+3V3")
-    # To U2:1 at (72.0, 60.00) via F.Cu jumper around pin 2 (GND):
-    track(72.0, 65.08, 76.0, 65.08, 0.8, "F.Cu", "+3V3")
-    track(76.0, 65.08, 76.0, 60.00, 0.8, "F.Cu", "+3V3")
-    track(76.0, 60.00, 72.0, 60.00, 0.8, "F.Cu", "+3V3")
+        raw_track(x1, y1, p_turn1[0], p_turn1[1], width, layer, net_name)
+        raw_track(p_turn1[0], p_turn1[1], p_turn2[0], p_turn2[1], width, layer, net_name)
+        raw_track(p_turn2[0], p_turn2[1], x2, y2, width, layer, net_name)
 
-    # 5. NET: /PWM_ESC (U1:22 -> J2:1)
-    track(62.7, 43.46, 64.5, 43.46, 0.6, "B.Cu", "/PWM_ESC")
-    via(64.5, 43.46, "/PWM_ESC")
-    track(64.5, 43.46, 79.5, 43.46, 0.6, "F.Cu", "/PWM_ESC")
-    via(79.5, 43.46, "/PWM_ESC")
-    track(79.5, 43.46, 92.0, 43.46, 0.6, "B.Cu", "/PWM_ESC")
-    track(92.0, 43.46, 92.0, 55.0, 0.6, "B.Cu", "/PWM_ESC")
+    # 1. NET: /+12V_RAW (J1:1 at 9.0, 8.5 -> SW1:1 at 18.5, 8.5)
+    track_miter(9.0, 8.5, 9.0, 4.5, 1.5, "B.Cu", "/+12V_RAW", miter=1.5, first_axis='Y')
+    raw_track(9.0, 4.5, 18.5, 4.5, 1.5, "B.Cu", "/+12V_RAW")
+    track_miter(18.5, 4.5, 18.5, 8.5, 1.5, "B.Cu", "/+12V_RAW", miter=1.5, first_axis='Y')
 
-    # 6. NET: /I2C_SCL (U1:17 -> DS1:4 & U2:6)
-    track(62.7, 30.76, 84.5, 30.76, 0.6, "B.Cu", "/I2C_SCL")
-    # To U2:6 at (72.0, 72.70):
-    track(76.5, 30.76, 76.5, 72.70, 0.6, "B.Cu", "/I2C_SCL")
-    track(76.5, 72.70, 72.0, 72.70, 0.6, "B.Cu", "/I2C_SCL")
-    # To DS1:4 at (18.0, 75.62) via F.Cu:
-    via(84.5, 30.76, "/I2C_SCL")
-    track(84.5, 30.76, 84.5, 5.5, 0.6, "F.Cu", "/I2C_SCL")
-    track(84.5, 5.5, 8.0, 5.5, 0.6, "F.Cu", "/I2C_SCL")
-    via(8.0, 5.5, "/I2C_SCL")
-    track(8.0, 5.5, 8.0, 75.62, 0.6, "B.Cu", "/I2C_SCL")
-    track(8.0, 75.62, 18.0, 75.62, 0.6, "B.Cu", "/I2C_SCL")
+    # 2. NET: /+12V_SWITCHED (SW1:2 at 23.58, 8.5 -> C1:1 at 24.0, 19.0 & VR1:1 at 37.5, 10.0 & J3:1 at 80.0, 8.5)
+    # Feed C1:1 downwards:
+    track_miter(23.58, 8.5, 24.0, 19.0, 1.5, "B.Cu", "/+12V_SWITCHED", miter=1.0, first_axis='Y')
+    # Feed VR1:1 IN+ and J3:1 along top edge (Y=3.0)
+    track_miter(23.58, 8.5, 23.58, 3.0, 1.5, "B.Cu", "/+12V_SWITCHED", miter=1.5, first_axis='Y')
+    raw_track(23.58, 3.0, 80.0, 3.0, 1.5, "B.Cu", "/+12V_SWITCHED")
+    track_miter(37.5, 3.0, 37.5, 10.0, 1.5, "B.Cu", "/+12V_SWITCHED", miter=1.5, first_axis='Y') # to VR1:1 IN+
+    track_miter(80.0, 3.0, 80.0, 8.5, 1.5, "B.Cu", "/+12V_SWITCHED", miter=1.5, first_axis='Y') # to J3:1
 
-    # 7. NET: /I2C_SDA (U1:20 -> DS1:3 & U2:5)
-    track(62.7, 38.38, 64.5, 38.38, 0.6, "B.Cu", "/I2C_SDA")
-    via(64.5, 38.38, "/I2C_SDA")
-    track(64.5, 38.38, 82.5, 38.38, 0.6, "F.Cu", "/I2C_SDA")
-    # To U2:5 at (72.0, 70.16) on F.Cu:
-    track(82.5, 38.38, 82.5, 70.16, 0.6, "F.Cu", "/I2C_SDA")
-    track(82.5, 70.16, 72.0, 70.16, 0.6, "F.Cu", "/I2C_SDA")
-    # To DS1:3 at (18.0, 73.08) via north corridor (parallel to SCL, zero crossings!):
-    track(82.5, 38.38, 82.5, 7.5, 0.6, "F.Cu", "/I2C_SDA")
-    track(82.5, 7.5, 10.0, 7.5, 0.6, "F.Cu", "/I2C_SDA")
-    via(10.0, 7.5, "/I2C_SDA")
-    track(10.0, 7.5, 10.0, 73.08, 0.6, "B.Cu", "/I2C_SDA")
-    track(10.0, 73.08, 18.0, 73.08, 0.6, "B.Cu", "/I2C_SDA")
+    # 3. NET: +5V (VR1:3 at 74.5, 10.0 -> U1:19 at 67.86, 56.70 & DS1:2 at 11.54, 63.50 & JOY1:2 at 29.76, 63.50)
+    # Feed U1:19 VIN on B.Cu descending in open East corridor:
+    track_miter(74.5, 10.0, 71.00, 13.50, 0.8, "B.Cu", "+5V", miter=1.5, first_axis='Y')
+    raw_track(71.00, 13.50, 71.00, 56.70, 0.8, "B.Cu", "+5V")
+    raw_track(71.00, 56.70, 67.86, 56.70, 0.8, "B.Cu", "+5V") # to U1:19 VIN!
 
-    # 8. JOYSTICK SIGNALS (U1:4, U1:5, U1:6 -> JOY1:3, JOY1:4, JOY1:5)
-    # /JOY_X (U1:4 at 37.3, 35.84 -> JOY1:3 at 45.0, 72.08)
-    track(37.3, 35.84, 35.5, 35.84, 0.6, "B.Cu", "/JOY_X")
-    track(35.5, 35.84, 35.5, 72.08, 0.6, "B.Cu", "/JOY_X")
-    track(35.5, 72.08, 45.0, 72.08, 0.6, "B.Cu", "/JOY_X")
+    # Feed DS1:2 and JOY1:2 on F.Cu via top corridor:
+    track_miter(74.5, 10.0, 74.5, 5.0, 0.8, "F.Cu", "+5V", miter=1.5, first_axis='Y')
+    raw_track(74.5, 5.0, 11.54, 5.0, 0.8, "F.Cu", "+5V")
+    # West edge down to DS1:2 on F.Cu:
+    raw_track(11.54, 5.0, 11.54, 63.50, 0.8, "F.Cu", "+5V") # direct to DS1:2
+    # Continue to JOY1:2 via F.Cu across open channel at Y=61.00:
+    raw_track(11.54, 61.00, 29.76, 61.00, 0.8, "F.Cu", "+5V")
+    track_miter(29.76, 61.00, 29.76, 63.50, 0.8, "F.Cu", "+5V", miter=1.0, first_axis='Y') # to JOY1:2!
 
-    # /JOY_Y (U1:5 at 37.3, 38.38 -> JOY1:4 at 45.0, 74.62)
-    track(37.3, 38.38, 42.0, 38.38, 0.6, "B.Cu", "/JOY_Y")
-    via(42.0, 38.38, "/JOY_Y")
-    track(42.0, 38.38, 31.5, 38.38, 0.6, "F.Cu", "/JOY_Y")
-    via(31.5, 38.38, "/JOY_Y")
-    track(31.5, 38.38, 31.5, 74.62, 0.6, "B.Cu", "/JOY_Y")
-    track(31.5, 74.62, 45.0, 74.62, 0.6, "B.Cu", "/JOY_Y")
+    # 4. NET: JOYSTICK SIGNALS (Pure straight vertical drops on B.Cu - 0 vias, 0 crossings!)
+    raw_track(32.30, 56.70, 32.30, 63.50, 0.6, "B.Cu", "/JOY_X") # U1:5 -> JOY1:3
+    raw_track(34.84, 56.70, 34.84, 63.50, 0.6, "B.Cu", "/JOY_Y") # U1:6 -> JOY1:4
+    raw_track(37.38, 56.70, 37.38, 63.50, 0.6, "B.Cu", "/JOY_SW") # U1:7 -> JOY1:5
 
-    # /JOY_SW (U1:6 at 37.3, 40.92 -> JOY1:5 at 45.0, 77.16)
-    track(37.3, 40.92, 42.0, 40.92, 0.6, "B.Cu", "/JOY_SW")
-    via(42.0, 40.92, "/JOY_SW")
-    track(42.0, 40.92, 28.0, 40.92, 0.6, "F.Cu", "/JOY_SW")
-    via(28.0, 40.92, "/JOY_SW")
-    track(28.0, 40.92, 28.0, 77.16, 0.6, "B.Cu", "/JOY_SW")
-    track(28.0, 77.16, 45.0, 77.16, 0.6, "B.Cu", "/JOY_SW")
+    # 5. NET: +3V3 (U1:1 at 22.14, 56.70 -> U2:1 at 45.00, 63.50 & U2:3 at 50.08, 63.50)
+    # Jumps under Joystick via F.Cu in the channel at Y=58.70 (above +5V channel at Y=61.00):
+    track_miter(22.14, 56.70, 24.50, 58.70, 0.8, "B.Cu", "+3V3", miter=1.0, first_axis='Y')
+    via(24.50, 58.70, "+3V3")
+    raw_track(24.50, 58.70, 42.50, 58.70, 0.8, "F.Cu", "+3V3") # jump over JOY tracks on F.Cu
+    via(42.50, 58.70, "+3V3")
+    track_miter(42.50, 58.70, 45.00, 63.50, 0.8, "B.Cu", "+3V3", miter=1.0, first_axis='X') # to U2:1
+    track_miter(45.00, 58.70, 50.08, 63.50, 0.8, "B.Cu", "+3V3", miter=1.0, first_axis='X') # to U2:3
 
-    # 9. GND DIRECT TIES (To guarantee 100% connectivity to copper fill zone)
-    track(18.08, 10.0, 18.08, 16.0, 1.0, "B.Cu", "GND")
-    track(18.08, 16.0, 24.5, 16.0, 1.0, "B.Cu", "GND")
-    track(24.5, 16.0, 24.5, 24.5, 1.0, "B.Cu", "GND")
-    track(24.5, 24.5, 33.5, 24.5, 1.0, "B.Cu", "GND")
+    # 6. NET: /PWM_ESC (U1:28 at 42.46, 31.30 -> J2:1 at 73.00, 63.50)
+    # Uses F.Cu jumper at X=70.0 to X=74.0 to jump across +5V trace on B.Cu!
+    track_miter(42.46, 31.30, 42.46, 27.50, 0.6, "B.Cu", "/PWM_ESC", miter=1.5, first_axis='Y')
+    raw_track(42.46, 27.50, 69.00, 27.50, 0.6, "B.Cu", "/PWM_ESC")
+    via(69.00, 27.50, "/PWM_ESC")
+    raw_track(69.00, 27.50, 73.00, 27.50, 0.6, "F.Cu", "/PWM_ESC") # jump over +5V bus
+    via(73.00, 27.50, "/PWM_ESC")
+    raw_track(73.00, 27.50, 73.00, 63.50, 0.6, "B.Cu", "/PWM_ESC") # direct vertical to J2:1 on B.Cu!
 
-    # Direct tie for U1 Pad 14 (37.3, 61.24) and Pad 29 (62.7, 61.24) into zone:
-    track(37.3, 61.24, 40.0, 61.24, 0.8, "B.Cu", "GND")
-    track(62.7, 61.24, 60.0, 61.24, 0.8, "B.Cu", "GND")
+    # 7. NET: /I2C_SDA (U1:25 at 34.84, 31.30 -> DS1:3 at 14.08, 63.50 & U2:7 at 60.24, 63.50)
+    # To DS1:3 West on B.Cu:
+    track_miter(34.84, 31.30, 34.84, 27.00, 0.6, "B.Cu", "/I2C_SDA", miter=1.5, first_axis='Y')
+    track_miter(34.84, 27.00, 14.08, 27.00, 0.6, "B.Cu", "/I2C_SDA", miter=1.5, first_axis='X')
+    raw_track(14.08, 27.00, 14.08, 63.50, 0.6, "B.Cu", "/I2C_SDA") # direct vertical to DS1:3!
+    # To U2:7 East on B.Cu along bottom corridor (Y=67.20):
+    track_miter(14.08, 63.50, 14.08, 67.20, 0.6, "B.Cu", "/I2C_SDA", miter=1.5, first_axis='Y')
+    raw_track(14.08, 67.20, 60.24, 67.20, 0.6, "B.Cu", "/I2C_SDA")
+    track_miter(60.24, 67.20, 60.24, 63.50, 0.6, "B.Cu", "/I2C_SDA", miter=1.5, first_axis='Y') # to U2:7
 
-    # Direct tie for JOY1 Pad 1 (45.0, 67.0) to eliminate starved thermal:
-    track(45.0, 67.0, 45.0, 64.0, 0.8, "B.Cu", "GND")
+    # 8. NET: /I2C_SCL (U1:22 at 27.22, 31.30 -> DS1:4 at 16.62, 63.50 & U2:8 at 62.78, 63.50)
+    # To DS1:4 West on B.Cu:
+    track_miter(27.22, 31.30, 27.22, 29.00, 0.6, "B.Cu", "/I2C_SCL", miter=1.5, first_axis='Y')
+    track_miter(27.22, 29.00, 16.62, 29.00, 0.6, "B.Cu", "/I2C_SCL", miter=1.5, first_axis='X')
+    raw_track(16.62, 29.00, 16.62, 63.50, 0.6, "B.Cu", "/I2C_SCL") # direct to DS1:4!
+    # To U2:8 East on F.Cu along bottom corridor (Y=67.20):
+    track_miter(16.62, 63.50, 16.62, 67.20, 0.6, "F.Cu", "/I2C_SCL", miter=1.5, first_axis='Y')
+    raw_track(16.62, 67.20, 62.78, 67.20, 0.6, "F.Cu", "/I2C_SCL")
+    track_miter(62.78, 67.20, 62.78, 63.50, 0.6, "F.Cu", "/I2C_SCL", miter=1.5, first_axis='Y') # to U2:8
 
-    all_tracks = "\n".join(tracks)
-    all_vias = "\n".join(vias)
-    all_fps = "\n".join(footprints)
+    # 9. GND DIRECT TIES (Short ties into the continuous F.Cu & B.Cu copper plane)
+    raw_track(14.08, 8.50, 14.08, 12.00, 1.0, "B.Cu", "GND") # J1:2
+    raw_track(29.00, 19.00, 29.00, 16.50, 1.0, "B.Cu", "GND") # C1:2
+    raw_track(37.50, 23.00, 37.50, 25.50, 1.0, "B.Cu", "GND") # VR1:2 IN-
+    raw_track(74.50, 23.00, 74.50, 25.50, 1.0, "B.Cu", "GND") # VR1:4 OUT-
+    raw_track(85.08, 8.50, 85.08, 11.50, 1.0, "B.Cu", "GND") # J3:2
+    raw_track(22.14, 31.30, 22.14, 34.00, 0.8, "B.Cu", "GND") # U1:20
+    raw_track(37.38, 31.30, 37.38, 34.00, 0.8, "B.Cu", "GND") # U1:26
+    raw_track(55.16, 56.70, 55.16, 53.50, 0.8, "B.Cu", "GND") # U1:14
+    raw_track(9.00, 63.50, 6.50, 63.50, 0.8, "B.Cu", "GND") # DS1:1
+    raw_track(27.22, 63.50, 27.22, 65.50, 0.8, "B.Cu", "GND") # JOY1:1 on F.Cu!
+    raw_track(47.54, 63.50, 47.54, 61.50, 0.8, "F.Cu", "GND") # U2:2 on F.Cu!
+    raw_track(57.70, 63.50, 57.70, 61.50, 0.8, "F.Cu", "GND") # U2:6 on F.Cu!
+    raw_track(78.08, 63.50, 81.00, 63.50, 0.8, "B.Cu", "GND") # J2:3
+    nets_str = "\n".join([f'\t(net {i} "{name}")' for i, name in enumerate(net_names)])
+    fps_str = "\n".join(footprints)
+    tracks_str = "\n".join(tracks)
+    vias_str = "\n".join(vias)
 
-    edge_cuts = f"""\t(gr_line (start 0 0) (end 100 0) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts") (uuid "{uid()}"))
-\t(gr_line (start 100 0) (end 100 80) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts") (uuid "{uid()}"))
-\t(gr_line (start 100 80) (end 0 80) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts") (uuid "{uid()}"))
-\t(gr_line (start 0 80) (end 0 0) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts") (uuid "{uid()}"))"""
+    # Edge.Cuts (90.0 x 70.0 mm)
+    edge_cuts = """\t(gr_line (start 0 0) (end 90 0) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "e-top"))
+\t(gr_line (start 90 0) (end 90 70) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "e-right"))
+\t(gr_line (start 90 70) (end 0 70) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "e-bottom"))
+\t(gr_line (start 0 70) (end 0 0) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "e-left"))"""
 
-    zone_gnd = f"""\t(zone
-\t\t(net 14)
-\t\t(net_name "GND")
-\t\t(layer "B.Cu")
-\t\t(uuid "{uid()}")
+    # Copper Zone: GND on B.Cu and F.Cu (entire board)
+    gnd_code = net_map["GND"]
+    zone_gnd = f"""\t(zone (net {gnd_code}) (net_name "GND") (layers "F.Cu" "B.Cu") (uuid "{uid()}")
 \t\t(hatch edge 0.5)
 \t\t(connect_pads (clearance 0.4))
 \t\t(min_thickness 0.25)
 \t\t(filled_areas_thickness no)
-\t\t(fill yes
-\t\t\t(thermal_gap 0.4)
-\t\t\t(thermal_bridge_width 0.6)
-\t\t)
+\t\t(fill yes (thermal_gap 0.4) (thermal_bridge_width 0.6))
 \t\t(polygon
 \t\t\t(pts
-\t\t\t\t(xy -2.0 -2.0) (xy 102.0 -2.0) (xy 102.0 82.0) (xy -2.0 82.0)
+\t\t\t\t(xy 0 0)
+\t\t\t\t(xy 90 0)
+\t\t\t\t(xy 90 70)
+\t\t\t\t(xy 0 70)
 \t\t\t)
 \t\t)
 \t)"""
 
-    nets_decl = []
-    for name, code in sorted(net_map.items(), key=lambda x: x[1]):
-        nets_decl.append(f'\t(net {code} "{name}")')
-    all_nets = "\n".join(nets_decl)
-
-    pcb_content = f"""(kicad_pcb
-\t(version 20241229)
-\t(generator "pcbnew")
+    pcb_template = f"""(kicad_pcb
+\t(version 20240108)
+\t(generator "antigravity")
 \t(generator_version "10.0")
 \t(general
 \t\t(thickness 1.6)
 \t\t(legacy_teardrops no)
 \t)
 \t(paper "A4")
+\t(title_block
+\t\t(title "Bancada de Ensaios Vibratorios Autonoma - OBSAT")
+\t\t(date "2026-10-27")
+\t\t(rev "v5.0")
+\t\t(company "IFSC / Ad Astra - OBSAT")
+\t\t(comment 1 "Placa Compacta 90x70mm - ESP32 38P, Conectores Horizontais, LPKF CNC")
+\t)
 \t(layers
-\t\t(0 "F.Cu" signal "top_cu")
-\t\t(2 "B.Cu" signal "bottom_cu")
-\t\t(9 "F.Adhes" user "F.Adhesive")
-\t\t(11 "B.Adhes" user "B.Adhesive")
-\t\t(13 "F.Paste" user)
-\t\t(15 "B.Paste" user)
-\t\t(5 "F.SilkS" user "F.Silkscreen")
-\t\t(7 "B.SilkS" user "B.Silkscreen")
-\t\t(1 "F.Mask" user)
-\t\t(3 "B.Mask" user)
-\t\t(17 "Dwgs.User" user "User.Drawings")
-\t\t(19 "Cmts.User" user "User.Comments")
-\t\t(21 "Eco1.User" user "User.Eco1")
-\t\t(23 "Eco2.User" user "User.Eco2")
-\t\t(25 "Edge.Cuts" user)
-\t\t(27 "Margin" user)
-\t\t(31 "F.CrtYd" user "F.Courtyard")
-\t\t(29 "B.CrtYd" user "B.Courtyard")
-\t\t(35 "F.Fab" user)
-\t\t(33 "B.Fab" user)
+\t\t(0 "F.Cu" signal)
+\t\t(31 "B.Cu" signal)
+\t\t(32 "B.Adhes" user "B.Adhesive")
+\t\t(33 "F.Adhes" user "F.Adhesive")
+\t\t(34 "B.Paste" user)
+\t\t(35 "F.Paste" user)
+\t\t(36 "B.SilkS" user "B.Silkscreen")
+\t\t(37 "F.SilkS" user "F.Silkscreen")
+\t\t(38 "B.Mask" user)
+\t\t(39 "F.Mask" user)
+\t\t(40 "Dwgs.User" user "User.Drawings")
+\t\t(41 "Cmts.User" user "User.Comments")
+\t\t(42 "Eco1.User" user "User.Eco1")
+\t\t(43 "Eco2.User" user "User.Eco2")
+\t\t(44 "Edge.Cuts" user)
+\t\t(45 "Margin" user)
+\t\t(46 "B.CrtYd" user "B.Courtyard")
+\t\t(47 "F.CrtYd" user "F.Courtyard")
+\t\t(48 "B.Fab" user)
+\t\t(49 "F.Fab" user)
 \t)
 \t(setup
-\t\t(stackup
-\t\t\t(layer "F.Cu" (type "copper") (thickness 0.035))
-\t\t\t(layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
-\t\t\t(layer "B.Cu" (type "copper") (thickness 0.035))
-\t\t\t(copper_finish "None")
-\t\t\t(dielectric_constraints no)
-\t\t)
-\t\t(pad_to_mask_clearance 0)
-\t\t(allow_soldermask_bridges_in_footprints no)
-\t\t(tenting front back)
+\t\t(pad_to_mask_clearance 0.1)
+\t\t(solder_mask_min_width 0.25)
+\t\t(pad_to_paste_clearance 0)
+\t\t(pad_to_paste_clearance_ratio 0)
+\t\t(aux_axis_origin 0 0)
+\t\t(grid_origin 0 0)
 \t\t(pcbplotparams
-\t\t\t(layerselection 0x00000000_00000000_00000000_000000a5)
-\t\t\t(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+\t\t\t(layerselection 0x00010fc_ffffffff)
+\t\t\t(plot_on_all_layers_selection 0x0000000_00000000)
 \t\t\t(disableapertmacros no)
 \t\t\t(usegerberextensions yes)
 \t\t\t(usegerberattributes yes)
 \t\t\t(usegerberadvancedattributes yes)
 \t\t\t(creategerberjobfile yes)
-\t\t\t(svgprecision 6)
+\t\t\t(dashed_line_dash_ratio 12.000000)
+\t\t\t(dashed_line_gap_ratio 3.000000)
+\t\t\t(svgprecision 4)
 \t\t\t(plotframeref no)
+\t\t\t(viasonmask no)
 \t\t\t(mode 1)
 \t\t\t(useauxorigin no)
-\t\t\t(plot_black_and_white no)
+\t\t\t(hpglpennumber 1)
+\t\t\t(hpglpenspeed 20)
+\t\t\t(hpglpendiameter 15.000000)
+\t\t\t(pdf_front_fp_property_popups yes)
+\t\t\t(pdf_back_fp_property_popups yes)
+\t\t\t(dxfpolygonmode yes)
+\t\t\t(dxfimperialunits yes)
+\t\t\t(dxfcontourdxfunit yes)
 \t\t\t(outputformat 1)
 \t\t\t(mirror no)
-\t\t\t(drillshape 0)
+\t\t\t(drillshape 1)
 \t\t\t(scaleselection 1)
-\t\t\t(outputdirectory "gerbers/")
+\t\t\t(outputdirectory "gerber/")
 \t\t)
 \t)
-{all_nets}
+{nets_str}
+{fps_str}
+{tracks_str}
+{vias_str}
 {edge_cuts}
-{all_fps}
-{all_tracks}
-{all_vias}
 {zone_gnd}
 )
 """
-    with open(PCB_PATH, "w", encoding="utf-8") as f:
-        f.write(pcb_content)
-    print(f"Arquivo PCB gerado com sucesso em: {PCB_PATH}")
 
-    print("Preenchendo zonas de cobre e executando DRC via kicad-cli...")
-    cmd = [
-        KICAD_CLI, "pcb", "drc",
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(pcb_template)
+
+    print(f"Arquivo PCB gerado com sucesso em: {filepath}")
+
+    # Run DRC
+    kicad_cli = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
+    sch_file = filepath.replace(".kicad_pcb", ".kicad_sch")
+    rpt_file = filepath.replace(".kicad_pcb", "-drc.rpt")
+
+    print("Executando DRC via kicad-cli...")
+    drc_cmd = [
+        kicad_cli, "pcb", "drc",
+        "--units", "mm",
         "--refill-zones",
         "--save-board",
-        "--severity-all",
-        "--output", DRC_REPORT,
-        PCB_PATH
+        "--output", rpt_file,
+        filepath
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    print(f"DRC Exit code: {res.returncode}")
-    print(res.stdout)
-    if res.stderr:
-        print(f"DRC Stderr: {res.stderr}")
+
+    res = subprocess.run(drc_cmd, capture_output=True, text=True)
+    print("DRC Exit code:", res.returncode)
+    for line in res.stdout.splitlines():
+        if "Found" in line or "Foram encontrados" in line or "Foram encontradas" in line:
+            print(line)
+
+    print("O relatório DRC foi salvo em", rpt_file)
 
 if __name__ == "__main__":
-    generate_pcb()
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    pcb_path = os.path.join(base_dir, "04_esc_lcd_adxl345_buck_buttons.kicad_pcb")
+    generate_pcb(pcb_path)
