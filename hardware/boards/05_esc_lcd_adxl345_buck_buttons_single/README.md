@@ -46,7 +46,7 @@ Esta versão foi desenvolvida sob medida para simplificar e acelerar a **fabrica
 | **JMP2** | `+3V3` | $(26.14, 59.20)$ | $(31.50, 59.20)$ | $5.36\text{ mm}$ | Conecta 3V3 da ESP32 (Pino 1) ao Joystick analógico |
 | **JMP3** | `+3V3` | $(33.76, 59.20)$ | $(43.50, 59.20)$ | $9.74\text{ mm}$ | Pula as 3 linhas verticais do Joystick para levar 3V3 ao ADXL345 |
 | **JMP4** | `/PWM_ESC` | $(74.00, 28.50)$ | $(80.00, 28.50)$ | $6.00\text{ mm}$ | Pula a descida de +5V no corredor leste para alimentar o sinal PWM do ESC |
-| **JMP5** | `/I2C_SDA`| $(74.00, 68.20)$ | $(74.00, 60.10)$ | $8.10\text{ mm}$ | Pula a linha de SCL no corredor leste para conectar SDA no pino 5 do ADXL345 |
+| **JMP5** | `/I2C_SDA`| $(74.00, 67.30)$ | $(74.00, 60.10)$ | $7.20\text{ mm}$ | Pula a linha de SCL no corredor leste para conectar SDA no pino 5 do ADXL345 (recuado para afastar de Edge.Cuts) |
 
 *Nota de montagem:* Os jumpers são instalados pelo lado dos componentes (`F.SilkS`), usando fios rígidos isolados ou resistores 0R, garantindo acabamento limpo e isolação total.
 

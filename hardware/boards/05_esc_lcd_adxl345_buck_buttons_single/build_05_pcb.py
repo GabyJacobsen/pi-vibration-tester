@@ -299,9 +299,9 @@ def generate_pcb():
     # Pad 1 em (74.00, 28.50), Pad 2 em (80.00, 28.50)
     add_wire_jumper("JMP4", "Wire Jumper PWM", 74.00, 28.50, 80.00, 28.50, "/PWM_ESC")
 
-    # JMP5: /I2C_SDA vertical no corredor livre a leste do ADXL345 em X=74.00 (folga de 4.7mm para U2:8)
-    # Pad 1 em (74.00, 68.20), Pad 2 em (74.00, 60.10)
-    add_wire_jumper("JMP5", "Wire Jumper SDA", 74.00, 68.20, 74.00, 60.10, "/I2C_SDA")
+    # JMP5: /I2C_SDA vertical no corredor livre a leste do ADXL345 em X=74.00 (folga segura de 2.7mm para Edge.Cuts)
+    # Pad 1 em (74.00, 67.30), Pad 2 em (74.00, 60.10)
+    add_wire_jumper("JMP5", "Wire Jumper SDA", 74.00, 67.30, 74.00, 60.10, "/I2C_SDA")
 
     # ==================== SERIGRAFIA DE PINAGEM (PINOUT LABELS) ====================
     # Bornes de Potência Topo (borda norte externa, 100% visíveis na entrada dos fios)
@@ -401,17 +401,17 @@ def generate_pcb():
     raw_track(22.00, 14.00, 36.00, 14.00, 1.5, "/+12V_SWITCHED")
     raw_track(36.00, 14.00, 36.00, 7.25, 1.5, "/+12V_SWITCHED")
     raw_track(36.00, 7.25, 42.50, 7.25, 1.5, "/+12V_SWITCHED")
-    # De VR1:1 (42.50, 7.25), segue por Y=4.80 até X=90.00 e desce até J3:1 (94.50, 16.58) com folga contornando J3:2 (94.50, 11.50)
-    raw_track(42.50, 7.25, 42.50, 4.80, 1.5, "/+12V_SWITCHED")
-    raw_track(42.50, 4.80, 90.00, 4.80, 1.5, "/+12V_SWITCHED")
-    raw_track(90.00, 4.80, 90.00, 16.58, 1.5, "/+12V_SWITCHED")
+    # De VR1:1 (42.50, 7.25), segue por Y=2.50 até X=90.00 e desce até J3:1 (94.50, 16.58) com folga contornando J3:2 (94.50, 11.50) e folga ampla de 2.75mm para VR1:3
+    raw_track(42.50, 7.25, 42.50, 2.50, 1.5, "/+12V_SWITCHED")
+    raw_track(42.50, 2.50, 90.00, 2.50, 1.5, "/+12V_SWITCHED")
+    raw_track(90.00, 2.50, 90.00, 16.58, 1.5, "/+12V_SWITCHED")
     raw_track(90.00, 16.58, 94.50, 16.58, 1.5, "/+12V_SWITCHED")
 
     # 3. NET: +5V
-    # VR1:3 (83.50, 7.25) desce pela lateral leste até U1:19 (71.86, 56.70)
-    track_miter(83.50, 7.25, 75.50, 15.00, 0.8, "+5V", miter=1.5, first_axis='Y')
-    raw_track(75.50, 15.00, 75.50, 56.70, 0.8, "+5V")
-    raw_track(75.50, 56.70, 71.86, 56.70, 0.8, "+5V") # U1:19 VIN
+    # VR1:3 (83.50, 7.25) desce pela lateral leste em X=77.00 (centralizada entre pads de JMP4 com folga de 1.70mm) até U1:19 (71.86, 56.70)
+    track_miter(83.50, 7.25, 77.00, 15.00, 0.8, "+5V", miter=1.5, first_axis='Y')
+    raw_track(77.00, 15.00, 77.00, 56.70, 0.8, "+5V")
+    raw_track(77.00, 56.70, 71.86, 56.70, 0.8, "+5V") # U1:19 VIN
     # Conexão U1:19 para JMP1:1 em (71.86, 51.00)
     raw_track(71.86, 56.70, 71.86, 51.00, 0.8, "+5V")
     # De JMP1:2 (14.04, 51.00) desce direto para DS1:2 (14.04, 63.50)
@@ -444,9 +444,9 @@ def generate_pcb():
     track_miter(38.84, 31.30, 38.84, 26.50, 0.6, "/I2C_SDA", miter=1.5, first_axis='Y')
     track_miter(38.84, 26.50, 16.58, 26.50, 0.6, "/I2C_SDA", miter=1.5, first_axis='X')
     raw_track(16.58, 26.50, 16.58, 63.50, 0.6, "/I2C_SDA") # DS1:3
-    # Contorno inferior mais externo em Y=68.20 até JMP5:1 em (74.00, 68.20)
-    track_miter(16.58, 63.50, 16.58, 68.20, 0.6, "/I2C_SDA", miter=1.0, first_axis='Y')
-    raw_track(16.58, 68.20, 74.00, 68.20, 0.6, "/I2C_SDA")
+    # Contorno inferior mais externo em Y=67.30 até JMP5:1 em (74.00, 67.30) com folga segura para Edge.Cuts
+    track_miter(16.58, 63.50, 16.58, 67.30, 0.6, "/I2C_SDA", miter=1.0, first_axis='Y')
+    raw_track(16.58, 67.30, 74.00, 67.30, 0.6, "/I2C_SDA")
     # De JMP5:2 (74.00, 60.10), corre para a esquerda em Y=60.10 até X=61.66 e desce para U2:5 (61.66, 63.50)
     raw_track(74.00, 60.10, 61.66, 60.10, 0.6, "/I2C_SDA")
     track_miter(61.66, 60.10, 61.66, 63.50, 0.6, "/I2C_SDA", miter=0.8, first_axis='Y') # U2:5!
