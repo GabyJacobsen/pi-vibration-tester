@@ -530,7 +530,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "05_esc_lcd_adxl345_buck_buttons_single.step",
+      "step": "../../../../../Downloads/05_esc_lcd_adxl345_buck_buttons_single.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
