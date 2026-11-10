@@ -55,7 +55,7 @@ flowchart TD
         MESA["Mesa Móvel com Suspensão por Lâminas"]
         SAT["Carga Útil / Nanossatélite CubeSat"]
         
-        ESP32 -->|Sinal PWM 50 Hz (GPIO 18)| ESC
+        ESP32 -->|Sinal PWM 50 Hz (GPIO 13)| ESC
         ESC -->|Fases A, B, C| MOTOR
         MOTOR -->|Vibração Forçada| MESA
         MESA -->|Aceleração Inercial| ADXL
@@ -71,7 +71,7 @@ flowchart TD
 
 | Periférico / Módulo | Pino do Módulo | Pino ESP32 | Função / Modo | Detalhes Elétricos |
 | :--- | :--- | :--- | :--- | :--- |
-| **Driver ESC** | Sinal PWM (Branco/Amarelo) | **GPIO 18** | Saída PWM 50 Hz | Pulso de $1000\ \mu\text{s}$ a $1750\ \mu\text{s}$ (Trava de 75%) |
+| **Driver ESC** | Sinal PWM (Branco/Amarelo) | **GPIO 13** | Saída PWM 50 Hz | Pulso de $1000\ \mu\text{s}$ a $1750\ \mu\text{s}$ (Trava de 75%) |
 | **Driver ESC** | GND Sinal (Marrom/Preto) | **GND** | Referência Comum | Unificado ao GND da ESP32 e da fonte |
 | **Driver ESC** | 5V BEC (Fio Vermelho) | **NÃO CONECTAR** | Isolado (*NC*) | Evita conflito com o regulador de 5V |
 | **Joystick** | VRx (Eixo X) | **GPIO 34** | Entrada Analógica | Canal ADC1_CH6 (0 a 4095) |
@@ -98,7 +98,7 @@ flowchart TD
  │  [GPIO 21] ──────────────┼───────► SDA (ADXL345 pino 5) e SDA (Display LCD pino 3)
  │  [GPIO 22] ──────────────┼───────► SCL (ADXL345 pino 6) e SCL (Display LCD pino 4)
  │                          │
- │  [GPIO 18] ──────────────┼───────► Sinal PWM da ESC (Fio fino amarelo/branco)
+ │  [GPIO 13] ──────────────┼───────► Sinal PWM da ESC (Fio fino amarelo/branco)
  │                          │
  │  [GPIO 34] ◄─────────────┼───────  VRx do Joystick (Leitura horizontal)
  │  [GPIO 35] ◄─────────────┼───────  VRy do Joystick (Leitura vertical)

@@ -74,7 +74,7 @@ Como o projeto agora utiliza C++ padrão via PlatformIO (ao invés do preprocess
 #include <ESP32Servo.h>
 
 // Definição dos pinos e limites do pulso PWM
-const int ESC_PIN = 18;       // GPIO conectado aos fios de sinal dos 2x ESCs
+const int ESC_PIN = 13;       // GPIO conectado aos fios de sinal dos ESCs (GPIO 13 / Pino 15 na placa)
 const int MIN_PULSE = 1000;   // 1000 us = Motor em repouso / 0%
 const int MAX_PULSE = 2000;   // 2000 us = Rotação máxima (~14.000 RPM)
 

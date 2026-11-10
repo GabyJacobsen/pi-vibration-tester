@@ -33,7 +33,7 @@ flowchart TD
 
     T1 --> T2
     T2 --> T3
-    T3 -->|Ajuste PWM| ESC["Driver ESC (GPIO 18)"]
+    T3 -->|Ajuste PWM| ESC["Driver ESC (GPIO 13)"]
     T4 --> T3
     T5 -->|Comandos IHM| FSM["Máquina de Estados Finita"]
     FSM -->|Sinaliza Atualização| T6

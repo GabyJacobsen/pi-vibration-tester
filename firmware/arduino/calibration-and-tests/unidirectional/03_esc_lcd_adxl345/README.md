@@ -38,7 +38,7 @@ O módulo expansor I2C do display LCD é conectado em **paralelo** no mesmo barr
      SCL          ─────────┼───────┘
                            │
  [ ESC Unidirecional ]     │
-     GPIO 18      ─────────┼────────────────►  Fio FINO Branco/Amarelo (Sinal PWM)
+     GPIO 13      ─────────┼────────────────►  Fio FINO Branco/Amarelo (Sinal PWM)
      GND          ─────────┘                   Fio FINO Preto/Marrom (GND comum de sinal)
     (Isolado)                                  Fio FINO Vermelho (BEC 5V cortado/isolado)
      Fonte 12V    ──────────────────────────►  Fios GROSSOS da ESC (Vermelho no +, Preto no -)
@@ -60,7 +60,7 @@ O módulo expansor I2C do display LCD é conectado em **paralelo** no mesmo barr
 | | `SDO` | `GND` da ESP32 | 0 V (Nível Baixo) | Seleciona o endereço I2C físico padrão como **`0x53`**. |
 | | `SDA` | `GPIO 21` da ESP32 | 3,3 V | Linha de dados I2C em paralelo com o display. |
 | | `SCL` | `GPIO 22` da ESP32 | 3,3 V | Linha de clock I2C em paralelo com o display. |
-| **Chicote do ESC (Sinal)** | Sinal (Branco/Amarelo) | `GPIO 18` da ESP32 | 3,3 V (PWM) | Trem de pulsos de 50 Hz (1000 µs a 2000 µs). |
+| **Chicote do ESC (Sinal)** | Sinal (Branco/Amarelo) | `GPIO 13` da ESP32 | 3,3 V (PWM) | Trem de pulsos de 50 Hz (1000 µs a 2000 µs). |
 | | GND (Preto/Marrom) | `GND` da ESP32 | 0 V (Terra) | **Obrigatório:** Terra comum para fechar a malha do sinal PWM. |
 | | 5V BEC (Vermelho) | **NÃO CONECTAR** | Isolado | Isolar com espaguete termorretrátil ou fita isolante para evitar conflito com a USB. |
 | **Potência da ESC** | Cabos grossos | Fonte DC 12 V / Bateria 3S | 11,1 V – 12,6 V | Alimentação de alta corrente para o motor BLDC 1806. |

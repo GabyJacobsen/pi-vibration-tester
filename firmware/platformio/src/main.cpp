@@ -20,7 +20,7 @@
 
 // Definição dos pinos e limites do pulso PWM (padrão ESC)
 
-const int ESC_PIN = 18;       // GPIO conectado ao fio de sinal do ESC
+const int ESC_PIN = 13;       // GPIO conectado ao sinal PWM do ESC (GPIO 13 / Pino 15 na placa)
 const int MIN_PULSE = 1000;   // 1000 us = Motor parado (repouso)
 const int MAX_PULSE = 2000;   // 2000 us = Rotação máxima
 
