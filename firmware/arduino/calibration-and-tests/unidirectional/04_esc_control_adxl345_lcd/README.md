@@ -201,7 +201,41 @@ ENSAIO CONCLUIDO
 
 ---
 
-## 📂 Arquivos Deste Ensaio
+## 📦 6. Bibliotecas Necessárias e Configuração do Ambiente
+
+### 6.1 Bibliotecas Externas (Instalação via Arduino IDE)
+
+Abra o **Gerenciador de Bibliotecas** na Arduino IDE através do menu **Ferramentas > Gerenciar Bibliotecas...** ou pelo atalho `Ctrl + Shift + I`:
+
+1. **`ESP32Servo`** (por *Kevin Harrington*):
+   - **Finalidade:** Aloca os timers de hardware de alta resolução do ESP32 para gerar o trem de pulsos PWM com precisão de microssegundos a 50 Hz (1000 µs a 2000 µs), garantindo armamento seguro e controle estável da ESC sem jitter.
+   - **Como instalar:** Pesquise por `ESP32Servo` e instale a versão mais recente.
+
+2. **`LiquidCrystal_I2C`** (por *Frank de Brabander* / *Marco Schwartz*):
+   - **Finalidade:** Gerencia a comunicação I2C de 4 bits com o chip expansor PCF8574 do display LCD 16x2.
+   - **Como instalar:** Pesquise por `LiquidCrystal_I2C` e instale a versão oficial de *Frank de Brabander*.
+
+### 6.2 Bibliotecas Nativas (Já Inclusas no Core ESP32)
+
+* **`Wire.h`:**
+  - Biblioteca padrão de comunicação I2C nativa do Arduino Core para ESP32.
+  - **Acelerômetro ADXL345:** O firmware **não** depende de bibliotecas externas de terceiros (como Adafruit). Toda a comunicação com o sensor GY-291 é executada via chamadas diretas de baixo nível aos registradores (`0x32` a `0x37`) em `Wire.h`, viabilizando a taxa de amostragem ininterrupta de **1 kHz (1000 µs)** sem latências de processamento.
+
+### 6.3 Configuração da Placa ESP32 na Arduino IDE
+
+1. Acesse **Arquivo > Preferências** (`Ctrl + ,`).
+2. No campo **URLs do Gerenciador de Placas Adicionais**, adicione:
+   ```text
+   https://espressif.github.io/arduino-esp32/package_esp32_index.json
+   ```
+3. Abra o **Gerenciador de Placas** (`Ctrl + Shift + B`), busque por `esp32` (*Espressif Systems*) e clique em **Instalar**.
+4. No menu **Ferramentas > Placa > esp32**, selecione:
+   - **`DOIT ESP32 DEVKIT V1`** (ou `ESP32 Dev Module`).
+5. Configure a velocidade do **Monitor Serial** em **`115200 baud`**.
+
+---
+
+## 📂 7. Arquivos Deste Ensaio
 
 * [`04_esc_control_adxl345_lcd.ino`](./04_esc_control_adxl345_lcd.ino): Código-fonte completo com agendador cooperativo de 6 tarefas e FSM de 11 estados.
 * [`DOCUMENTATION.md`](./DOCUMENTATION.md): Documentação aprofundada de engenharia, equações de controle, filtragem digital e tabela de parâmetros.
