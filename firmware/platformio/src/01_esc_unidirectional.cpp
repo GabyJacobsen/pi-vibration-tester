@@ -1,8 +1,8 @@
 /**
  * ==============================================================================
- * @file    main.cpp
- * @brief   Firmware de Controle de Bancada Vibratória - Versão PlatformIO
- * @version 1.0.0 (Equivalente ao Ensaio 01: ESC Unidirecional)
+ * @file    01_esc_unidirectional.cpp
+ * @brief   Firmware de Controle de Bancada Vibratória - Ensaio 01 (PlatformIO)
+ * @version 1.0.0 (Ensaio 01: ESC Unidirecional)
  * @target  ESP32-WROOM-32 (ESP32 Dev Module)
  * 
  * NOTA DE VERSÃO:
@@ -11,7 +11,7 @@
  * - Faixa de Pulso: 1000 us (0% / Repouso) a 2000 us (100% / ~14.000 RPM a 233 Hz)
  * - Rotina de Armamento: Sinal em 1000 us durante 3,5 segundos
  * - Código equivalente na Arduino IDE:
- *   firmware/arduino/calibration-and-tests/01_esc_unidirectional/01_esc_unidirectional.ino
+ *   firmware/arduino/calibration-and-tests/unidirectional/01_esc_unidirectional/01_esc_unidirectional.ino
  * ==============================================================================
  */
 
@@ -19,14 +19,14 @@
 #include <ESP32Servo.h>
 
 // Definição dos pinos e limites do pulso PWM (padrão ESC)
-
-const int ESC_PIN = 18;       // GPIO conectado ao fio de sinal do ESC
+const int ESC_PIN = 13;       // GPIO conectado ao sinal PWM do ESC (GPIO 13 / Pino 15 na placa)
 const int MIN_PULSE = 1000;   // 1000 us = Motor parado (repouso)
 const int MAX_PULSE = 2000;   // 2000 us = Rotação máxima
 
 Servo esc;
 int pulsoAtual = MIN_PULSE;
 
+// Protótipos de funções
 void ajustarPulso(int alvo);
 void paradaEmergencia();
 void exibirAjuda();

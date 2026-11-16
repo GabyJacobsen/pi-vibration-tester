@@ -21,10 +21,12 @@ firmware/
 │   └── main_controller/               # Firmware integrado final (PWM + varredura 0-233 Hz + ADXL345)
 │
 └── platformio/                        # 🔵 AMBIENTE ALTERNATIVO (PlatformIO / VS Code)
-    ├── platformio.ini                 # Configuração de build interna
+    ├── platformio.ini                 # Configuração de build interna (multi-ambiente)
     ├── include/                       # Headers C++ (.h)
     ├── lib/                           # Bibliotecas locais
-    ├── src/main.cpp                   # Código-fonte em C++ padrão
+    ├── src/
+    │   ├── 01_esc_unidirectional.cpp  # Ensaio 01: ESC Unidirecional simples
+    │   └── 02_esc_unidirectional_adxl345.cpp # Ensaio 02: ESC Unidirecional + ADXL345 I2C
     └── test/                          # Testes unitários
 ```
 
@@ -54,7 +56,9 @@ A Arduino IDE é o ambiente preferencial para a maioria dos desenvolvedores. Par
 
 Para desenvolvedores que preferem compilar via linha de comando ou utilizar a barra de ferramentas do PlatformIO no VS Code:
 
-* O arquivo **`platformio.ini` localizado na raiz do repositório** já está configurado para apontar diretamente para `firmware/platformio/src/main.cpp`.
-* **Versão atual em `firmware/platformio/src/main.cpp`:** Corresponde ao **Ensaio 01 (ESC Unidirecional)**, adaptado para C++ padrão com inclusão de `<Arduino.h>` e protótipos de função.
-* Isso permite compilar (`pio run`) e gravar (`pio run --target upload`) **diretamente da pasta raiz do projeto**, sem necessidade de navegar para subdiretórios.
+* O arquivo **`platformio.ini` localizado na raiz do repositório** está configurado com suporte a múltiplos ambientes (`01_esc_unidirectional` e `02_esc_unidirectional_adxl345`).
+* **Versões disponíveis em `firmware/platformio/src/`:**
+  * `01_esc_unidirectional.cpp`: Ensaio 01 (ESC Unidirecional simples).
+  * `02_esc_unidirectional_adxl345.cpp`: Ensaio 02 (ESC Unidirecional + ADXL345 I2C em tempo real).
+* Permite compilar (`pio run`) e gravar (`pio run -t upload`) com facilidade selecionando o ambiente desejado.
 * Consulte o guia detalhado em [`firmware/platformio/README.md`](platformio/README.md).
