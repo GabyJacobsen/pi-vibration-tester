@@ -83,3 +83,6 @@ Testing/
 # --- VS Code Local History & KiCad Locks ---
 .history/
 *.lck
+
+# --- Pasta temporária de planejamento web ---
+software/PLANEJAMENTO WEB/
