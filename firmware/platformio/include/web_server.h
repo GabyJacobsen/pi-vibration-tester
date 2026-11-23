@@ -31,6 +31,9 @@ extern volatile int   pulsoAtualPWM;
 extern volatile int   remainingTimeSec;
 extern volatile int   targetFreq;
 extern volatile int   targetTimeSec;
+extern volatile bool  joystickHabilitado;
+extern volatile bool  watchdogSensorHabilitado;
+extern volatile bool  sensorWatchdogFalha;
 extern VibrationDataRecorder dataRecorder;
 
 extern bool estaExecutandoEnsaio();
@@ -38,6 +41,7 @@ extern String obterEstadoFsmString();
 extern String obterModoAtivoString();
 extern void iniciarEnsaioViaWeb(const String &modo, int freq, int duracao);
 extern void acionarParadaEmergencia(bool falhaSensor);
+extern void resetarEmergenciaViaWeb();
 
 static WebServer webServer(80);
 static DNSServer dnsServer;
@@ -69,11 +73,12 @@ static void configurarRotasWeb() {
     bool running = estaExecutandoEnsaio();
     String staIpStr = (WiFi.status() == WL_CONNECTED) ? WiFi.localIP().toString() : "Desconectado";
 
-    char json[360];
+    char json[440];
     snprintf(json, sizeof(json),
       "{\"freq\":%.1f,\"setpoint\":%.1f,\"gx\":%.2f,\"gy\":%.2f,\"gz\":%.2f,"
       "\"pwm\":%d,\"remaining\":%d,\"targetTime\":%d,\"targetFreq\":%d,"
-      "\"mode\":\"%s\",\"running\":%s,\"stateStr\":\"%s\",\"heap\":%u,\"staIp\":\"%s\"}",
+      "\"mode\":\"%s\",\"running\":%s,\"stateStr\":\"%s\",\"heap\":%u,\"staIp\":\"%s\","
+      "\"joyEnabled\":%s,\"wdEnabled\":%s,\"wdFault\":%s}",
       freqMedidaHz,
       setpointDinamicoHz,
       curGX,
@@ -87,9 +92,35 @@ static void configurarRotasWeb() {
       running ? "true" : "false",
       obterEstadoFsmString().c_str(),
       ESP.getFreeHeap(),
-      staIpStr.c_str()
+      staIpStr.c_str(),
+      joystickHabilitado ? "true" : "false",
+      watchdogSensorHabilitado ? "true" : "false",
+      sensorWatchdogFalha ? "true" : "false"
     );
     webServer.send(200, "application/json", json);
+  });
+
+  // Rearme da Bancada / Sair de Parada de Emergência (E-STOP -> PRONTA)
+  webServer.on("/api/reset", HTTP_GET, []() {
+    resetarEmergenciaViaWeb();
+    webServer.send(200, "application/json", "{\"status\":\"ok\",\"msg\":\"Bancada rearmada e pronta para operacao.\"}");
+  });
+
+  // Configuração em tempo real do Joystick Físico e do Watchdog do Sensor
+  webServer.on("/api/hw-config", HTTP_GET, []() {
+    if (webServer.hasArg("joy")) {
+      joystickHabilitado = (webServer.arg("joy").toInt() != 0);
+    }
+    if (webServer.hasArg("wd")) {
+      watchdogSensorHabilitado = (webServer.arg("wd").toInt() != 0);
+    }
+    char resp[140];
+    snprintf(resp, sizeof(resp),
+      "{\"status\":\"ok\",\"joyEnabled\":%s,\"wdEnabled\":%s}",
+      joystickHabilitado ? "true" : "false",
+      watchdogSensorHabilitado ? "true" : "false"
+    );
+    webServer.send(200, "application/json", resp);
   });
 
   // Disparo de Ensaio Remoto

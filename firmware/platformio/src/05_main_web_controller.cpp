@@ -97,6 +97,8 @@ volatile FsmState currentState = STATE_BOOT_SPLASH;
 volatile CustomMode currentCustomMode = MODE_FIXA;
 volatile bool modoObsatAtivo = true;
 volatile bool disparadoViaWeb = false;
+volatile bool joystickHabilitado = false;       // Inicia desativado para operar pelo celular com jumpers desconectados
+volatile bool watchdogSensorHabilitado = true;  // Pode ser desativado via Web para testes a seco (sem motor 12V)
 
 // Instâncias de Periféricos e Gravador de Buffers
 Servo esc;
@@ -163,9 +165,18 @@ bool estaExecutandoEnsaio() {
 
 String obterEstadoFsmString() {
   if (currentState == STATE_TEST_RUNNING) return "EXECUTANDO";
-  if (currentState == STATE_EMERGENCY_STOP) return "E-STOP";
+  if (currentState == STATE_EMERGENCY_STOP) return sensorWatchdogFalha ? "E-STOP (SENSOR)" : "E-STOP";
   if (currentState == STATE_TEST_FINISHED) return "CONCLUIDO";
   return "PRONTA";
+}
+
+void resetarEmergenciaViaWeb() {
+  esc.writeMicroseconds(MIN_PULSE);
+  pulsoAtualPWM = MIN_PULSE;
+  sensorWatchdogFalha = false;
+  currentState = STATE_MENU_MAIN;
+  precisaAtualizarLCD = true;
+  Serial.println("\n[SISTEMA] Bancada rearmada via Plataforma Web (STATE_MENU_MAIN).");
 }
 
 String obterModoAtivoString() {
@@ -261,13 +272,19 @@ void processarAmostragemInercial() {
 // 4. CAMADA DE ENTRADA DO JOYSTICK COM FILTRO DE ZONA MORTA
 // =====================================================================================
 JoyAction lerJoystick() {
+  if (!joystickHabilitado) {
+    return ACT_NONE;
+  }
+
   int x = analogRead(PIN_JOY_X);
   int y = analogRead(PIN_JOY_Y);
   bool click = (digitalRead(PIN_JOY_SW) == LOW);
 
   if (click) {
-    delay(20);
-    return ACT_CLICK;
+    delay(25);
+    if (digitalRead(PIN_JOY_SW) == LOW) {
+      return ACT_CLICK;
+    }
   }
 
   if (joyLocked) {
@@ -509,7 +526,7 @@ void processarMalhaControle() {
   }
 
   // 2. Watchdog de Segurança Ativo
-  if (pulsoAtualPWM > (START_PULSE + 30) && freqMedidaHz <= 3.0f) {
+  if (watchdogSensorHabilitado && pulsoAtualPWM > (START_PULSE + 30) && freqMedidaHz <= 3.0f) {
     if (millis() - timerSemSinalSensor > 1500) {
       acionarParadaEmergencia(true);
       return;
