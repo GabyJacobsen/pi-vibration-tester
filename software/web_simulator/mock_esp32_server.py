@@ -45,6 +45,9 @@ class BenchSimulator:
         self.sta_ssid = "IFSC-Academico"
         self.sta_ip = "Desconectado"
         self.webhook_url = ""
+        self.joy_enabled = False
+        self.wd_enabled = True
+        self.wd_fault = False
         self.last_dataset = self._generate_dataset("OBSAT", 230.0, 60)
 
     def start_test(self, mode: str, freq: float, duration: int):
@@ -54,12 +57,24 @@ class BenchSimulator:
         self.remaining = self.target_time
         self.start_epoch = time.time()
         self.running = True
+        self.wd_fault = False
         self.state_str = "EXECUTANDO"
         self.pwm = 1080
 
-    def trigger_estop(self):
+    def trigger_estop(self, sensor_fault: bool = False):
         self.running = False
-        self.state_str = "E-STOP"
+        self.wd_fault = sensor_fault
+        self.state_str = "E-STOP (SENSOR)" if sensor_fault else "E-STOP"
+        self.pwm = 1000
+        self.freq_medida = 0.0
+        self.gx = 0.0
+        self.gy = 0.0
+        self.gz = 0.0
+
+    def reset_estop(self):
+        self.running = False
+        self.wd_fault = False
+        self.state_str = "PRONTA"
         self.pwm = 1000
         self.freq_medida = 0.0
         self.gx = 0.0
@@ -270,7 +285,27 @@ class ESP32MockHandler(BaseHTTPRequestHandler):
                 "running": SIM.running,
                 "stateStr": SIM.state_str,
                 "heap": 274432,
-                "staIp": SIM.sta_ip
+                "staIp": SIM.sta_ip,
+                "joyEnabled": SIM.joy_enabled,
+                "wdEnabled": SIM.wd_enabled,
+                "wdFault": SIM.wd_fault
+            })
+            return
+
+        if path == "/api/reset":
+            SIM.reset_estop()
+            self._send_json({"status": "ok", "msg": "Bancada rearmada e pronta para operacao."})
+            return
+
+        if path == "/api/hw-config":
+            if "joy" in query:
+                SIM.joy_enabled = (int(query["joy"][0]) != 0)
+            if "wd" in query:
+                SIM.wd_enabled = (int(query["wd"][0]) != 0)
+            self._send_json({
+                "status": "ok",
+                "joyEnabled": SIM.joy_enabled,
+                "wdEnabled": SIM.wd_enabled
             })
             return
 

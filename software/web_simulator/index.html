@@ -21,7 +21,7 @@
       --bg-surface: #0A2144;
       --bg-surface-alt: #071936;
       --bg-sidebar: #030E21;
-      --bg-header: rgba(3, 14, 33, 0.88);
+      --bg-header: rgba(3, 14, 33, 0.92);
       --bg-input: #05152E;
       --bg-canvas: #041126;
       --border: #1A3A6E;
@@ -38,11 +38,11 @@
       --ifsc-green-bg: rgba(50, 160, 65, 0.16);
       --warning: #F59E0B;
       --warning-bg: rgba(245, 158, 11, 0.16);
-      --danger: #ED1C24;
-      --danger-bg: rgba(237, 28, 36, 0.18);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      --danger: #D92323;
+      --danger-bg: rgba(217, 35, 35, 0.16);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       --grid-line: #152E57;
-      --sidebar-width: 270px;
+      --sidebar-width: 256px;
     }
 
     :root[data-theme="light"] {
@@ -51,7 +51,7 @@
       --bg-surface: #FFFFFF;
       --bg-surface-alt: #F7FAFC;
       --bg-sidebar: #082352;
-      --bg-header: rgba(255, 255, 255, 0.92);
+      --bg-header: rgba(255, 255, 255, 0.94);
       --bg-input: #F8FAFC;
       --bg-canvas: #F8FAFD;
       --border: #D0DCEB;
@@ -68,11 +68,11 @@
       --ifsc-green-bg: rgba(40, 138, 54, 0.14);
       --warning: #D97706;
       --warning-bg: rgba(217, 119, 6, 0.14);
-      --danger: #D91B22;
-      --danger-bg: rgba(217, 27, 34, 0.14);
-      --shadow: 0 6px 18px rgba(12, 60, 136, 0.08);
+      --danger: #C8191E;
+      --danger-bg: rgba(200, 25, 30, 0.12);
+      --shadow: 0 6px 18px rgba(12, 60, 136, 0.07);
       --grid-line: #DCE5F2;
-      --sidebar-width: 270px;
+      --sidebar-width: 256px;
     }
 
     * {
@@ -92,7 +92,6 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Fonte Institucional Ad Astra (Biondi Sans Rg com fallback geométrico) */
     .font-adastra {
       font-family: 'Biondi Sans Rg', 'Biondi Sans', 'Orbitron', 'Montserrat', 'Segoe UI', sans-serif;
       text-transform: uppercase;
@@ -100,9 +99,8 @@
       font-weight: 800;
     }
 
-    /* Barra Tricolor Ad Astra (Inspirada no Instagram da Equipe) */
     .tricolor-bar {
-      height: 4px;
+      height: 3px;
       width: 100%;
       display: flex;
     }
@@ -117,7 +115,7 @@
       width: var(--sidebar-width);
       background-color: var(--bg-sidebar);
       color: #F8FAFC;
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       position: fixed;
@@ -126,61 +124,53 @@
       left: 0;
       z-index: 1000;
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.28);
     }
 
     .sidebar-header {
-      padding: 18px 18px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 14px;
     }
 
+    /* Fundo na cor gelo para o logo da Ad Astra */
     .logo-adastra-wrap {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      background: radial-gradient(circle, rgba(123, 180, 227, 0.22) 0%, rgba(255, 255, 255, 0.05) 100%);
-      border: 1px solid rgba(123, 180, 227, 0.35);
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background-color: #F0F4F8;
+      border: 1px solid #D8E2EE;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 4px;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     .logo-adastra-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
     }
 
     .brand-title {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       color: #FFFFFF;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
-    .brand-sub {
-      font-size: 0.72rem;
-      color: #7BB4E3;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-top: 2px;
-    }
-
-    /* Aviso de Bloqueio na Sidebar durante o Ensaio */
     .nav-lock-banner {
       display: none;
-      margin: 12px 12px 0;
+      margin: 12px 14px 0;
       padding: 10px 12px;
-      border-radius: 8px;
-      background: rgba(237, 28, 36, 0.22);
-      border: 1px solid #ED1C24;
+      border-radius: 6px;
+      background: rgba(217, 35, 35, 0.16);
+      border: 1px solid rgba(217, 35, 35, 0.45);
       color: #FCA5A5;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       line-height: 1.35;
       text-align: center;
@@ -191,35 +181,35 @@
       padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       flex-grow: 1;
     }
 
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 9px;
+      padding: 11px 16px;
+      border-radius: 7px;
       color: #B6C8E2;
       cursor: pointer;
       font-size: 0.9rem;
       font-weight: 500;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       border: 1px solid transparent;
       user-select: none;
+      letter-spacing: 0.01em;
     }
 
     .nav-item:hover {
-      background-color: rgba(255, 255, 255, 0.07);
+      background-color: rgba(255, 255, 255, 0.06);
       color: #FFFFFF;
     }
 
     .nav-item.active {
-      background: linear-gradient(90deg, rgba(29, 99, 184, 0.35) 0%, rgba(29, 99, 184, 0.12) 100%);
+      background: rgba(29, 99, 184, 0.25);
       color: #FFFFFF;
-      border-color: rgba(123, 180, 227, 0.4);
-      border-left: 4px solid var(--adastra-red);
+      border-color: rgba(123, 180, 227, 0.28);
+      border-left: 3px solid var(--adastra-red);
       font-weight: 600;
     }
 
@@ -229,43 +219,31 @@
     }
 
     .sidebar-footer {
-      padding: 14px 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       background: rgba(0, 0, 0, 0.18);
-    }
-
-    .ifsc-logo-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .ifsc-logo-box img {
-      height: 32px;
-      width: auto;
-      object-fit: contain;
     }
 
     .status-pill-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #B6C8E2;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    .status-pill-row:last-child {
+      margin-bottom: 0;
     }
 
     .status-dot {
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #32A041;
-      margin-right: 6px;
-      box-shadow: 0 0 8px #32A041;
+      margin-right: 7px;
     }
 
     /* ==========================================================================
@@ -281,10 +259,11 @@
     }
 
     .captive-banner {
-      background: linear-gradient(90deg, #0C3C88, #1D63B8);
-      color: #FFFFFF;
-      font-size: 0.78rem;
-      padding: 7px 16px;
+      background: #0A2654;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      font-size: 0.76rem;
+      padding: 6px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -296,7 +275,7 @@
       background: var(--bg-header);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 13px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -310,11 +289,10 @@
       display: none;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       color: var(--text);
-      font-size: 1.35rem;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       align-items: center;
       justify-content: center;
       cursor: pointer;
@@ -323,12 +301,50 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 16px;
+    }
+
+    .header-ifsc-logo {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .btn-theme {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #0B254E;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    :root[data-theme="light"] .btn-theme {
+      background: #0C3C88;
+      border-color: #082352;
+      color: #FFFFFF;
+    }
+    .btn-theme:hover {
+      border-color: var(--adastra-sky);
+    }
+    .btn-theme svg {
+      width: 18px;
+      height: 18px;
+      stroke: #FFFFFF;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .content-container {
       padding: 24px;
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
       width: 100%;
       flex-grow: 1;
@@ -347,7 +363,7 @@
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 20px;
       box-shadow: var(--shadow);
       margin-bottom: 22px;
@@ -364,10 +380,10 @@
     }
 
     .card-title {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -376,7 +392,7 @@
     }
 
     .kpi-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -385,8 +401,8 @@
     }
 
     .kpi-val {
-      font-size: 1.75rem;
-      font-weight: 800;
+      font-size: 1.7rem;
+      font-weight: 700;
       color: var(--primary-bright);
       line-height: 1.15;
     }
@@ -395,16 +411,16 @@
     }
 
     .kpi-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 5px;
     }
 
     /* Botões */
     .btn {
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
@@ -412,7 +428,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       user-select: none;
       text-decoration: none;
     }
@@ -420,17 +436,14 @@
     .btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
-      transform: none !important;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #1D63B8, #0077E6);
+      background: var(--adastra-blue);
       color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(0, 119, 230, 0.28);
     }
     .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
+      background: #15529C;
     }
 
     .btn-ifsc {
@@ -439,7 +452,6 @@
     }
     .btn-ifsc:hover:not(:disabled) {
       filter: brightness(1.08);
-      transform: translateY(-1px);
     }
 
     .btn-outline {
@@ -449,20 +461,6 @@
     }
     .btn-outline:hover:not(:disabled) {
       border-color: var(--primary-bright);
-    }
-
-    .btn-theme {
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     /* Seleção de Modos de Ensaio */
@@ -475,11 +473,11 @@
 
     .mode-card {
       background: var(--bg-surface-alt);
-      border: 2px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 16px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .mode-card:hover {
@@ -489,67 +487,59 @@
     .mode-card.selected {
       border-color: var(--primary-bright);
       background: rgba(29, 99, 184, 0.12);
-      box-shadow: 0 0 0 3px rgba(29, 99, 184, 0.15);
     }
 
     .mode-tag {
       display: inline-block;
-      font-size: 0.68rem;
-      padding: 3px 8px;
+      font-size: 0.66rem;
+      padding: 2px 7px;
       border-radius: 4px;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       margin-bottom: 8px;
     }
 
     /* ==========================================================================
-       5. PAINEL DE EXECUÇÃO ATIVA & E-STOP (COM TRAVA DE SEGURANÇA)
+       5. PAINEL DE EXECUÇÃO ATIVA & E-STOP (SÓBRIO E PROFISSIONAL)
        ========================================================================== */
     .running-panel {
       display: none;
       background: var(--bg-surface);
-      border: 2px solid var(--adastra-red);
-      border-radius: 16px;
-      padding: 28px 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 0 35px rgba(217, 35, 35, 0.22);
+      box-shadow: var(--shadow);
       margin-bottom: 24px;
-      position: relative;
     }
 
-    .running-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid var(--danger);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+    .running-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
     .timer-giant {
-      font-size: 4.2rem;
-      font-weight: 900;
+      font-size: 3.8rem;
+      font-weight: 800;
       color: var(--text);
       font-family: 'Courier New', Consolas, monospace;
       letter-spacing: 2px;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .progress-track {
       width: 100%;
-      max-width: 520px;
-      height: 10px;
+      max-width: 500px;
+      height: 8px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 99px;
-      margin: 14px auto 20px;
+      margin: 14px auto 22px;
       overflow: hidden;
     }
 
@@ -564,37 +554,33 @@
       background: var(--bg-surface-alt);
       border: 1px solid var(--border);
       padding: 14px;
-      border-radius: 10px;
+      border-radius: 8px;
     }
 
     .estop-bar {
-      margin-top: 24px;
+      margin-top: 22px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      justify-content: center;
     }
 
     .btn-estop {
-      background: linear-gradient(135deg, #ED1C24, #B91C1C);
+      background-color: #C8191E;
       color: #FFFFFF;
-      font-size: 1.2rem;
-      font-weight: 900;
-      padding: 18px 38px;
-      border-radius: 14px;
-      border: 3px solid #FCA5A5;
-      box-shadow: 0 0 28px rgba(237, 28, 36, 0.55);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: 1px solid #E12D39;
       cursor: pointer;
-      letter-spacing: 0.05em;
-      animation: pulseEstop 1.4s infinite;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background-color 0.18s ease;
       width: 100%;
-      max-width: 460px;
+      max-width: 380px;
     }
 
-    @keyframes pulseEstop {
-      0% { transform: scale(1); box-shadow: 0 0 20px rgba(237, 28, 36, 0.5); }
-      50% { transform: scale(1.025); box-shadow: 0 0 34px rgba(237, 28, 36, 0.85); }
-      100% { transform: scale(1); box-shadow: 0 0 20px rgba(237, 28, 36, 0.5); }
+    .btn-estop:hover {
+      background-color: #A81217;
     }
 
     /* ==========================================================================
@@ -605,7 +591,7 @@
     }
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 6px;
@@ -614,10 +600,10 @@
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 10px 13px;
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -629,7 +615,7 @@
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     th, td {
       border: 1px solid var(--border);
@@ -645,11 +631,12 @@
     .badge-status {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
     .badge-aprovado {
       background: var(--ifsc-green-bg);
@@ -687,10 +674,10 @@
       background: #082352;
       color: #FFFFFF;
       border-left: 4px solid var(--ifsc-green);
-      padding: 13px 18px;
-      border-radius: 10px;
+      padding: 12px 18px;
+      border-radius: 8px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       z-index: 2000;
       display: none;
@@ -712,9 +699,9 @@
       .backdrop.open { display: block; }
       .main-wrapper { margin-left: 0; width: 100%; }
       .mobile-menu-btn { display: inline-flex; }
-      .timer-giant { font-size: 3.1rem; }
+      .timer-giant { font-size: 2.9rem; }
       .content-container { padding: 16px; }
-      .top-header { padding: 12px 16px; }
+      .top-header { padding: 10px 16px; }
       .hide-mobile { display: none; }
     }
   </style>
@@ -724,7 +711,7 @@
 <div class="backdrop" id="backdrop" onclick="closeSidebar()"></div>
 <div class="toast-box" id="toastBox"></div>
 
-<!-- ================= BARRA LATERAL (AD ASTRA + IFSC) ================= -->
+<!-- ================= BARRA LATERAL ================= -->
 <aside class="sidebar" id="sidebar">
   <div class="tricolor-bar">
     <div class="seg-red"></div><div class="seg-blue"></div><div class="seg-sky"></div>
@@ -736,38 +723,33 @@
     </div>
     <div>
       <div class="brand-title font-adastra">AD ASTRA</div>
-      <div class="brand-sub">BANCADA INERCIAL OBSAT</div>
     </div>
   </div>
 
   <div class="nav-lock-banner" id="navLockBanner">
-    🔒 <b>ENSAIO EM EXECUÇÃO</b><br>
+    <b>ENSAIO EM EXECUÇÃO</b><br>
     Troca de abas bloqueada para manter o E-STOP acessível.
   </div>
 
   <ul class="nav-list" id="navList">
     <li class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
-      <span>📊</span> Dashboard Geral
+      Dashboard
     </li>
     <li class="nav-item" data-tab="controle" onclick="switchTab('controle')">
-      <span>🎮</span> Controle de Ensaio
+      Controle de Ensaio
     </li>
     <li class="nav-item" data-tab="analise" onclick="switchTab('analise')">
-      <span>📈</span> Análise, FFT & Laudo
+      Relatórios
     </li>
     <li class="nav-item" data-tab="historico" onclick="switchTab('historico')">
-      <span>📋</span> Histórico & Nuvem
+      Histórico
     </li>
     <li class="nav-item" data-tab="rede" onclick="switchTab('rede')">
-      <span>⚙️</span> Rede Wi-Fi & ESP32
+      Rede
     </li>
   </ul>
 
   <div class="sidebar-footer">
-    <div class="ifsc-logo-box">
-      <img src="data:image/png;base64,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" alt="Logo IFSC">
-      <span style="font-size:0.68rem; color:#7BB4E3; font-weight:700;">6ª FASE MECATRÔNICA</span>
-    </div>
     <div class="status-pill-row">
       <span><span class="status-dot" id="connDot"></span><b id="connText">ESP32: Conectada</b></span>
       <span id="sidebarStateBadge" style="color:#32A041; font-weight:700;">STANDBY</span>
@@ -781,39 +763,52 @@
 
 <!-- ================= ÁREA PRINCIPAL ================= -->
 <div class="main-wrapper">
-  <!-- Faixa superior tricolor Ad Astra -->
   <div class="tricolor-bar">
     <div class="seg-red"></div><div class="seg-blue"></div><div class="seg-sky"></div>
   </div>
 
-  <!-- Dica de Captive Portal / Acesso Direto -->
   <div class="captive-banner" id="captiveBanner">
-    <span>📡 <b>Rede Local Bancada-OBSAT:</b> Acesse pelo navegador em <b>http://bancada.local</b> ou <b>http://192.168.4.1</b></span>
-    <button onclick="document.getElementById('captiveBanner').style.display='none'" style="background:rgba(255,255,255,0.18); border:none; color:#fff; padding:2px 8px; border-radius:4px; cursor:pointer; font-size:0.75rem;">✕ Fechar</button>
+    <span><b>Rede Local Bancada-OBSAT:</b> Acesse pelo navegador em <b>http://bancada.local</b> ou <b>http://192.168.4.1</b></span>
+    <button onclick="document.getElementById('captiveBanner').style.display='none'" style="background:rgba(255,255,255,0.14); border:none; color:#fff; padding:2px 8px; border-radius:4px; cursor:pointer; font-size:0.74rem;">Fechar</button>
   </div>
 
   <header class="top-header">
     <div style="display:flex; align-items:center; gap:12px;">
-      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()" title="Menu">☰</button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()" title="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
       <div>
-        <h2 style="font-size:1.12rem; font-weight:700;" id="pageTitle">Dashboard Geral</h2>
-        <div style="font-size:0.73rem; color:var(--text-muted);" class="hide-mobile">Qualificação Estrutural de CubeSats 1U • 0 a 233 Hz</div>
+        <h2 style="font-size:1.08rem; font-weight:700;" id="pageTitle">Dashboard</h2>
+        <div style="font-size:0.72rem; color:var(--text-muted);" class="hide-mobile">Qualificação Estrutural de CubeSats 1U • 0 a 233 Hz</div>
       </div>
     </div>
 
     <div class="header-actions">
-      <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Alternar Tema Claro/Escuro">
-        <span id="themeIcon">☀️</span> <span id="themeLabel" class="hide-mobile">Tema Claro</span>
-      </button>
-      <button class="btn btn-primary" id="btnQuickObsat" onclick="dispararObsatRapido()">
-        🚀 <span class="hide-mobile">Disparo</span> OBSAT (230 Hz)
+      <img id="headerIfscLogo" class="header-ifsc-logo" src="data:image/png;base64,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" alt="Logo IFSC">
+      <button class="btn-theme" onclick="toggleTheme()" id="themeBtn" title="Alternar Tema Claro/Escuro" aria-label="Alternar Tema">
+        <span id="themeIconWrap" style="display:inline-flex; align-items:center; justify-content:center;"></span>
       </button>
     </div>
   </header>
 
   <div class="content-container">
 
-    <!-- ================= 1. ABA DASHBOARD GERAL ================= -->
+    <!-- BANNER DE RECUPERAÇÃO DE PARADA DE EMERGÊNCIA (VISÍVEL QUANDO EM E-STOP) -->
+    <div id="estopRecoveryBanner" class="card" style="display:none; border-color:var(--danger); background:var(--danger-bg); margin-bottom:20px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div>
+          <div style="font-size:0.98rem; font-weight:700; color:var(--text);" id="estopBannerTitle">PARADA DE EMERGÊNCIA ATIVA (E-STOP)</div>
+          <div style="font-size:0.83rem; color:var(--text-muted); margin-top:3px;" id="estopBannerReason">
+            O sinal PWM da ESC foi cortado para 1000 µs (repouso). Clique ao lado para rearmar a bancada e retornar ao estado PRONTA.
+          </div>
+        </div>
+        <button class="btn btn-ifsc" onclick="resetarEmergenciaWeb()">
+          Rearmar Bancada (Sair de Emergência)
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= 1. ABA DASHBOARD ================= -->
     <section id="tab-dashboard" class="tab-section active">
       <div class="grid-kpi">
         <div class="card card-accent-top">
@@ -833,40 +828,39 @@
         </div>
         <div class="card card-accent-top">
           <div class="kpi-title">Último Parecer Técnico</div>
-          <div class="kpi-val" id="dashLastStatus" style="color:var(--ifsc-green); font-size:1.4rem;">APROVADO</div>
+          <div class="kpi-val" id="dashLastStatus" style="color:var(--ifsc-green); font-size:1.35rem;">APROVADO</div>
           <div class="kpi-sub" id="dashLastNotes">Sem anomalias estruturais registradas</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>🛰️ Painel de Operação & Qualificação OBSAT — Equipe Ad Astra</span>
-          <img id="dashIfscLogo" src="data:image/png;base64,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" alt="IFSC" style="height:30px;">
+          <span>Painel de Operação & Qualificação OBSAT — Equipe Ad Astra</span>
         </div>
-        <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.55; margin-bottom:18px;">
-          Esta plataforma embarcada permite o comando remoto da bancada vibratória, monitoramento triaxial em tempo real ($A_X, A_Y, A_Z$), processamento espectral via <b>Transformada Rápida de Fourier (FFT)</b> calculada diretamente no seu dispositivo e emissão de laudos estruturais com persistência local (<code>.CSV</code>) e em nuvem (<b>Google Planilhas</b>).
+        <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.55; margin-bottom:18px;">
+          Esta plataforma embarcada permite o comando remoto da bancada vibratória, monitoramento triaxial em tempo real (eixos X, Y e Z), processamento espectral via <b>Transformada Rápida de Fourier (FFT)</b> calculada diretamente no dispositivo e emissão de laudos estruturais com persistência local (<code>.CSV</code>) e em nuvem (<b>Google Planilhas</b>).
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <button class="btn btn-primary" onclick="dispararObsatRapido()">▶ Executar Ensaio Normativo OBSAT (230 Hz / 60s)</button>
-          <button class="btn btn-outline" onclick="switchTab('controle')">🎛️ Configurar Ensaio Customizado</button>
-          <button class="btn btn-outline" onclick="switchTab('analise')">📈 Ver Última Análise & FFT</button>
+          <button class="btn btn-primary" onclick="dispararObsatRapido()">Executar Ensaio Normativo OBSAT (230 Hz / 60s)</button>
+          <button class="btn btn-outline" onclick="switchTab('controle')">Configurar Ensaio Customizado</button>
+          <button class="btn btn-outline" onclick="switchTab('analise')">Ver Última Análise & FFT</button>
         </div>
       </div>
 
       <div class="grid-kpi">
         <div class="card">
           <div class="kpi-title">Pulso PWM da ESC</div>
-          <div class="kpi-val" id="dashPWM" style="font-size:1.45rem;">1000 µs</div>
+          <div class="kpi-val" id="dashPWM" style="font-size:1.4rem;">1000 µs</div>
           <div class="kpi-sub">Faixa segura: 1000 a 1750 µs (GPIO 13)</div>
         </div>
         <div class="card">
           <div class="kpi-title">Decomposição Lateral (X / Y)</div>
-          <div class="kpi-val" id="dashXY" style="font-size:1.35rem;">X: 0.00g | Y: 0.00g</div>
+          <div class="kpi-val" id="dashXY" style="font-size:1.3rem;">X: 0.00g | Y: 0.00g</div>
           <div class="kpi-sub">Monitoramento de vibração transversal</div>
         </div>
         <div class="card">
           <div class="kpi-title">Ensaios Arquivados</div>
-          <div class="kpi-val" id="dashHistCount" style="font-size:1.45rem;">0</div>
+          <div class="kpi-val" id="dashHistCount" style="font-size:1.4rem;">0</div>
           <div class="kpi-sub">Armazenados no banco do navegador</div>
         </div>
       </div>
@@ -874,12 +868,12 @@
 
     <!-- ================= 2. ABA CONTROLE DE ENSAIO ================= -->
     <section id="tab-controle" class="tab-section">
-      <!-- PAINEL DE EXECUÇÃO ATIVA (BLOQUEIA TROCA DE ABAS) -->
+      <!-- PAINEL DE EXECUÇÃO ATIVA (SÓBRIO E BLOQUEIA TROCA DE ABAS) -->
       <div class="running-panel" id="runningPanel">
-        <div class="running-badge">
-          <span>⚡ ENSAIO VIBRATÓRIO EM ANDAMENTO • MALHA FECHADA ATIVA</span>
+        <div class="running-title">
+          ENSAIO VIBRATÓRIO EM ANDAMENTO
         </div>
-        <div style="font-size:0.88rem; color:var(--text-muted); margin-bottom:4px;">
+        <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:6px;">
           Modo: <b id="liveModeName" style="color:var(--text);">OBSAT</b> • Setpoint Dinâmico: <b id="liveSetpoint" style="color:var(--primary-bright);">230.0 Hz</b>
         </div>
 
@@ -893,33 +887,30 @@
         <div class="grid-kpi" style="margin-bottom: 8px;">
           <div class="live-telemetry-box">
             <div class="kpi-title">Frequência Medida</div>
-            <div style="font-size:1.65rem; font-weight:800; color:var(--text);" id="liveFreq">0.0 Hz</div>
+            <div style="font-size:1.55rem; font-weight:700; color:var(--text);" id="liveFreq">0.0 Hz</div>
             <div class="kpi-sub" id="livePWM">PWM: 1000 µs</div>
           </div>
           <div class="live-telemetry-box">
             <div class="kpi-title">Eixo X (Lateral)</div>
-            <div style="font-size:1.65rem; font-weight:800; color:var(--adastra-red);" id="liveGX">0.00 g</div>
+            <div style="font-size:1.55rem; font-weight:700; color:var(--adastra-red);" id="liveGX">0.00 g</div>
             <div class="kpi-sub">Cisalhamento X</div>
           </div>
           <div class="live-telemetry-box">
             <div class="kpi-title">Eixo Y (Longitudinal)</div>
-            <div style="font-size:1.65rem; font-weight:800; color:var(--primary-bright);" id="liveGY">0.00 g</div>
+            <div style="font-size:1.55rem; font-weight:700; color:var(--primary-bright);" id="liveGY">0.00 g</div>
             <div class="kpi-sub">Cisalhamento Y</div>
           </div>
           <div class="live-telemetry-box">
             <div class="kpi-title">Eixo Z (Vertical Mesa)</div>
-            <div style="font-size:1.65rem; font-weight:800; color:var(--ifsc-green);" id="liveGZ">0.00 g</div>
+            <div style="font-size:1.55rem; font-weight:700; color:var(--ifsc-green);" id="liveGZ">0.00 g</div>
             <div class="kpi-sub">Excitação Principal</div>
           </div>
         </div>
 
         <div class="estop-bar">
           <button class="btn-estop" onclick="acionarEstopWeb()">
-            🛑 PARADA DE EMERGÊNCIA (E-STOP)
+            PARADA DE EMERGÊNCIA (E-STOP)
           </button>
-          <span style="font-size:0.78rem; color:var(--text-muted);">
-            Corta imediatamente o pulso PWM da ESC para 1000 µs (0%) • Navegação travada por segurança
-          </span>
         </div>
       </div>
 
@@ -928,46 +919,46 @@
         <div class="card card-accent-top">
           <div class="card-title">
             <span>Selecione o Perfil de Excitação da Bancada</span>
-            <span style="font-size:0.78rem; color:var(--text-muted);">Sincronizado com a FSM do Display LCD 16x2</span>
+            <span style="font-size:0.76rem; color:var(--text-muted); font-weight:500;">Sincronizado com a FSM do Display LCD 16x2</span>
           </div>
 
           <div class="modes-grid">
             <div class="mode-card selected" id="modeCardOBSAT" onclick="selectMode('OBSAT')">
               <span class="mode-tag" style="background:var(--ifsc-green-bg); color:var(--ifsc-green);">NORMATIVO</span>
-              <h3 style="font-size:1.05rem; margin-bottom:4px;">OBSAT Padrão</h3>
-              <p style="color:var(--text-muted); font-size:0.82rem;">Patamar fixo em <b>230 Hz</b> durante <b>60 segundos</b> conforme edital da competição.</p>
+              <h3 style="font-size:1.02rem; margin-bottom:4px;">OBSAT Padrão</h3>
+              <p style="color:var(--text-muted); font-size:0.81rem;">Patamar fixo em <b>230 Hz</b> durante <b>60 segundos</b> conforme edital da competição.</p>
             </div>
 
             <div class="mode-card" id="modeCardFIXA" onclick="selectMode('FIXA')">
               <span class="mode-tag" style="background:rgba(29,99,184,0.18); color:var(--primary-bright);">CUSTOM</span>
-              <h3 style="font-size:1.05rem; margin-bottom:4px;">Frequência Fixa</h3>
-              <p style="color:var(--text-muted); font-size:0.82rem;">Permite parametrizar a frequência alvo (10–250 Hz) e o tempo de exposição.</p>
+              <h3 style="font-size:1.02rem; margin-bottom:4px;">Frequência Fixa</h3>
+              <p style="color:var(--text-muted); font-size:0.81rem;">Permite parametrizar a frequência alvo (10–250 Hz) e o tempo de exposição.</p>
             </div>
 
             <div class="mode-card" id="modeCardRAMPA" onclick="selectMode('RAMPA')">
               <span class="mode-tag" style="background:var(--warning-bg); color:var(--warning);">VARREDURA</span>
-              <h3 style="font-size:1.05rem; margin-bottom:4px;">Rampa Progressiva</h3>
-              <p style="color:var(--text-muted); font-size:0.82rem;">Varredura 70% subida (20 Hz até Fmáx) e 30% desaceleração controlada.</p>
+              <h3 style="font-size:1.02rem; margin-bottom:4px;">Rampa Progressiva</h3>
+              <p style="color:var(--text-muted); font-size:0.81rem;">Varredura 70% subida (20 Hz até Fmáx) e 30% desaceleração controlada.</p>
             </div>
 
             <div class="mode-card" id="modeCardRANDOM" onclick="selectMode('RANDOM')">
               <span class="mode-tag" style="background:var(--danger-bg); color:var(--adastra-red);">MULTIPATAMAR</span>
-              <h3 style="font-size:1.05rem; margin-bottom:4px;">Degraus (Random)</h3>
-              <p style="color:var(--text-muted); font-size:0.82rem;">Saltos automáticos a cada 5s entre 7 patamares (40 a 230 Hz).</p>
+              <h3 style="font-size:1.02rem; margin-bottom:4px;">Degraus (Random)</h3>
+              <p style="color:var(--text-muted); font-size:0.81rem;">Saltos automáticos a cada 5s entre 7 patamares (40 a 230 Hz).</p>
             </div>
           </div>
 
           <div id="customParamsArea" style="display:none; border-top:1px solid var(--border); padding-top:18px; margin-top:8px;">
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px;">
               <div class="form-group">
-                <label>Frequência Alvo: <b id="valFreqSlider" style="color:var(--primary-bright); font-size:1rem;">230</b> Hz</label>
+                <label>Frequência Alvo: <b id="valFreqSlider" style="color:var(--primary-bright); font-size:0.95rem;">230</b> Hz</label>
                 <input type="range" min="10" max="250" step="5" value="230" id="sliderFreq" oninput="document.getElementById('valFreqSlider').innerText = this.value">
                 <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:4px;">
                   <span>10 Hz</span><span>130 Hz</span><span>230 Hz (OBSAT)</span><span>250 Hz</span>
                 </div>
               </div>
               <div class="form-group">
-                <label>Duração do Ensaio: <b id="valTimeSlider" style="color:var(--primary-bright); font-size:1rem;">60</b> segundos</label>
+                <label>Duração do Ensaio: <b id="valTimeSlider" style="color:var(--primary-bright); font-size:0.95rem;">60</b> segundos</label>
                 <input type="range" min="15" max="300" step="15" value="60" id="sliderTime" oninput="document.getElementById('valTimeSlider').innerText = this.value">
                 <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:4px;">
                   <span>15 s</span><span>60 s (1 min)</span><span>180 s</span><span>300 s (5 min)</span>
@@ -976,20 +967,30 @@
             </div>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.86rem; color:var(--text);">
-              <input type="checkbox" id="chkFastSim" style="width:18px; height:18px;">
-              <span>⚡ Ensaio Rápido de Demonstração (6 segundos)</span>
-            </label>
-            <button class="btn btn-primary" style="padding:12px 24px; font-size:0.96rem;" onclick="iniciarEnsaioWeb()">
-              ▶ Iniciar Ensaio na Bancada
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+            <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.84rem; color:var(--text);">
+                <input type="checkbox" id="chkFastSim" style="width:16px; height:16px;">
+                <span>Ensaio Rápido (6s)</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.84rem; color:var(--text);" title="Mantenha desmarcado se o joystick físico estiver desconectado ou com mau contato">
+                <input type="checkbox" id="chkJoyEnabled" style="width:16px; height:16px;" onchange="atualizarConfigHardware()">
+                <span>Joystick Físico Ativo</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.84rem; color:var(--text);" title="Desmarque caso queira testar a interface com a fonte 12V do motor desligada">
+                <input type="checkbox" id="chkWdEnabled" style="width:16px; height:16px;" checked onchange="atualizarConfigHardware()">
+                <span>Watchdog do Sensor ADXL345</span>
+              </label>
+            </div>
+            <button class="btn btn-primary" style="padding:11px 24px; font-size:0.92rem;" onclick="iniciarEnsaioWeb()">
+              Iniciar Ensaio na Bancada
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 3. ABA ANÁLISE, FFT & RELATÓRIOS ================= -->
+    <!-- ================= 3. ABA RELATÓRIOS (ANÁLISE & FFT) ================= -->
     <section id="tab-analise" class="tab-section">
       <div class="grid-kpi">
         <div class="card card-accent-top">
@@ -999,7 +1000,7 @@
         </div>
         <div class="card card-accent-top">
           <div class="kpi-title">Picos Triaxiais (X, Y, Z)</div>
-          <div class="kpi-val" style="font-size:1.12rem;" id="postTriaxial">
+          <div class="kpi-val" style="font-size:1.1rem;" id="postTriaxial">
             X: 0.48g | Y: 0.39g | Z: 4.52g
           </div>
           <div class="kpi-sub">Resultante: <b id="postResG" style="color:var(--ifsc-green);">4.56 g</b></div>
@@ -1011,7 +1012,7 @@
         </div>
         <div class="card card-accent-top">
           <div class="kpi-title">Diagnóstico Dinâmico</div>
-          <div class="kpi-val" style="font-size:1.1rem; color:var(--ifsc-green);" id="postDiagnostic">🟢 ESTABILIDADE ALTA</div>
+          <div class="kpi-val" style="font-size:1.08rem; color:var(--ifsc-green);" id="postDiagnostic">ESTABILIDADE ALTA</div>
           <div class="kpi-sub" id="postDiagSub">Harmônicos dentro da tolerância</div>
         </div>
       </div>
@@ -1019,11 +1020,11 @@
       <!-- GRÁFICO 1: SÉRIE TEMPORAL TRIAXIAL -->
       <div class="card">
         <div class="card-title">
-          <span>1. Série Temporal de Aceleração ($A_X, A_Y, A_Z$ ao longo do ensaio)</span>
-          <span style="font-size:0.78rem; color:var(--text-muted);" id="timeChartMeta">Amostragem consolidada (10 Hz)</span>
+          <span>1. Série Temporal de Aceleração (Eixos X, Y e Z ao longo do ensaio)</span>
+          <span style="font-size:0.76rem; color:var(--text-muted); font-weight:500;" id="timeChartMeta">Amostragem consolidada (10 Hz)</span>
         </div>
         <canvas id="chartTime" width="960" height="240" class="chart-canvas"></canvas>
-        <div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin-top:10px; font-size:0.8rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin-top:10px; font-size:0.78rem;">
           <span style="color:#32A041; font-weight:700;">■ Eixo Z (Vertical Principal - Mesa)</span>
           <span style="color:#D92323; font-weight:600;">■ Eixo X (Lateral)</span>
           <span style="color:#38BDF8; font-weight:600;">■ Eixo Y (Longitudinal)</span>
@@ -1034,10 +1035,10 @@
       <div class="card">
         <div class="card-title">
           <span>2. Espectro de Frequências — FFT Radix-2 (Janela de Hann • 0 a 300 Hz)</span>
-          <button class="btn btn-outline" style="padding:5px 10px; font-size:0.76rem;" onclick="carregarDadosPosEnsaio()">🔄 Recalcular FFT</button>
+          <button class="btn btn-outline" style="padding:5px 12px; font-size:0.76rem;" onclick="carregarDadosPosEnsaio()">Recalcular FFT</button>
         </div>
         <canvas id="chartFFT" width="960" height="230" class="chart-canvas"></canvas>
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.76rem; color:var(--text-muted); margin-top:8px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.75rem; color:var(--text-muted); margin-top:8px;">
           <span>Processado no navegador (Cooley-Tukey Radix-2 + Remoção DC + Janela de Hann)</span>
           <span id="fftCalcTime">Tempo de cálculo JS: 1.4 ms</span>
         </div>
@@ -1046,8 +1047,8 @@
       <!-- FORMULÁRIO DE EMISSÃO DE LAUDO TÉCNICO -->
       <div class="card card-accent-top">
         <div class="card-title">
-          <span>📝 Emissão de Laudo Técnico de Qualificação (CubeSat / OBSAT)</span>
-          <span class="badge-status badge-aprovado" id="previewBadgeVerdict">🟢 APROVADO (IFSC)</span>
+          <span>Emissão de Laudo Técnico de Qualificação (CubeSat / OBSAT)</span>
+          <span class="badge-status badge-aprovado" id="previewBadgeVerdict">APROVADO</span>
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:15px;">
@@ -1071,9 +1072,9 @@
           <div class="form-group">
             <label>Parecer Técnico Pós-Vibração</label>
             <select id="reportStatus" onchange="atualizarPreviewBadge(this.value)">
-              <option value="Aprovado">🟢 Aprovado (Integridade Total)</option>
-              <option value="Ressalvas">🟡 Aprovado com Ressalvas</option>
-              <option value="Reprovado">🔴 Reprovado (Falha Estrutural)</option>
+              <option value="Aprovado">Aprovado (Integridade Total)</option>
+              <option value="Ressalvas">Aprovado com Ressalvas</option>
+              <option value="Reprovado">Reprovado (Falha Estrutural)</option>
             </select>
           </div>
         </div>
@@ -1084,21 +1085,21 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-end; margin-top:10px;">
-          <button class="btn btn-outline" onclick="exportarCSVAtual()">📥 Baixar Relatório + FFT (.CSV)</button>
-          <button class="btn btn-outline" onclick="sincronizarPlanilhaNuvem()">☁️ Enviar para Google Planilhas</button>
-          <button class="btn btn-ifsc" onclick="salvarEnsaioNoHistorico()">💾 Arquivar Laudo no Histórico</button>
+          <button class="btn btn-outline" onclick="exportarCSVAtual()">Baixar Relatório + FFT (.CSV)</button>
+          <button class="btn btn-outline" onclick="sincronizarPlanilhaNuvem()">Enviar para Google Planilhas</button>
+          <button class="btn btn-ifsc" onclick="salvarEnsaioNoHistorico()">Arquivar Laudo no Histórico</button>
         </div>
       </div>
     </section>
 
-    <!-- ================= 4. ABA HISTÓRICO & NUVEM ================= -->
+    <!-- ================= 4. ABA HISTÓRICO ================= -->
     <section id="tab-historico" class="tab-section">
       <div class="card card-accent-top">
         <div class="card-title">
-          <span>📋 Histórico de Ensaios Realizados (Local & Google Planilhas)</span>
+          <span>Histórico de Ensaios Realizados (Local & Google Planilhas)</span>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn btn-outline" onclick="carregarHistoricoNuvem()">☁️ Buscar Testes do Google Planilhas</button>
-            <button class="btn btn-outline" onclick="exportarTudoCSV()">📥 Exportar Tabela (.CSV)</button>
+            <button class="btn btn-outline" onclick="carregarHistoricoNuvem()">Buscar Testes do Google Planilhas</button>
+            <button class="btn btn-outline" onclick="exportarTudoCSV()">Exportar Tabela (.CSV)</button>
           </div>
         </div>
 
@@ -1125,11 +1126,11 @@
       </div>
     </section>
 
-    <!-- ================= 5. ABA REDE WI-FI & ESP32 ================= -->
+    <!-- ================= 5. ABA REDE ================= -->
     <section id="tab-rede" class="tab-section">
       <div class="card card-accent-top">
         <div class="card-title">
-          <span>🌐 Conexão Wi-Fi da ESP32 (Modo Híbrido AP + STA) & Google Planilhas</span>
+          <span>Conexão Wi-Fi da ESP32 (Modo Híbrido AP + STA) & Google Planilhas</span>
           <span class="badge-status badge-aprovado" id="wifiStaBadge">AP Ativo: Bancada-OBSAT</span>
         </div>
         <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.5; margin-bottom:18px;">
@@ -1140,7 +1141,7 @@
           <div class="form-group">
             <label style="display:flex; justify-content:space-between;">
               <span>Rede Wi-Fi (SSID)</span>
-              <a href="javascript:void(0)" onclick="escanearRedesWifi()" style="color:var(--primary-bright); text-decoration:none; font-size:0.78rem;">🔍 Escanear Redes</a>
+              <a href="javascript:void(0)" onclick="escanearRedesWifi()" style="color:var(--primary-bright); text-decoration:none; font-size:0.78rem;">Escanear Redes</a>
             </label>
             <select id="wifiList" onchange="if(this.value==='_custom'){document.getElementById('customSsidGroup').style.display='block';}else{document.getElementById('customSsidGroup').style.display='none';}">
               <option value="IFSC-Academico">IFSC-Academico (-54 dBm)</option>
@@ -1171,33 +1172,33 @@
 
         <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
           <button class="btn btn-primary" onclick="conectarWifiESP32()">
-            📡 Conectar ESP32 ao Wi-Fi & Salvar Nuvem
+            Conectar ESP32 ao Wi-Fi & Salvar Nuvem
           </button>
           <span id="wifiConnectFeedback" style="font-size:0.84rem; color:var(--text-muted);"></span>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">🔧 Diagnóstico em Tempo Real do Microcontrolador (ESP32 Dual-Core)</div>
+        <div class="card-title">Diagnóstico em Tempo Real do Microcontrolador (ESP32 Dual-Core)</div>
         <div class="grid-kpi" style="margin-bottom:0;">
           <div>
             <div class="kpi-title">Memória RAM (Heap Livre)</div>
-            <div style="font-size:1.35rem; font-weight:700;" id="diagHeap">268 KB</div>
+            <div style="font-size:1.3rem; font-weight:700;" id="diagHeap">268 KB</div>
             <div class="kpi-sub">Buffers FFT + Temporal: ~11 KB</div>
           </div>
           <div>
             <div class="kpi-title">IP na Rede Externa (STA)</div>
-            <div style="font-size:1.35rem; font-weight:700; color:var(--primary-bright);" id="diagStaIp">Desconectado</div>
+            <div style="font-size:1.3rem; font-weight:700; color:var(--primary-bright);" id="diagStaIp">Desconectado</div>
             <div class="kpi-sub">IP do Ponto de Acesso: 192.168.4.1</div>
           </div>
           <div>
             <div class="kpi-title">Barramento Inercial I2C</div>
-            <div style="font-size:1.35rem; font-weight:700; color:var(--ifsc-green);">400 kHz OK</div>
+            <div style="font-size:1.3rem; font-weight:700; color:var(--ifsc-green);">400 kHz OK</div>
             <div class="kpi-sub">ADXL345 (0x53) + LCD 16x2 (0x27)</div>
           </div>
           <div>
             <div class="kpi-title">Arquitetura de Núcleos</div>
-            <div style="font-size:1.35rem; font-weight:700;">Core 0: Web | Core 1: RT</div>
+            <div style="font-size:1.3rem; font-weight:700;">Core 0: Web | Core 1: RT</div>
             <div class="kpi-sub">Laço de 1 kHz isolado do Wi-Fi</div>
           </div>
         </div>
@@ -1211,18 +1212,19 @@
      SCRIPT PRINCIPAL DA PLATAFORMA (CONTROLE, FFT RADIX-2, CANVAS & NUVEM)
      ========================================================================== -->
 <script>
-  // Logos do IFSC em Base64 para alternância automática entre Tema Escuro e Tema Claro
   const LOGO_IFSC_WHITE = "data:image/png;base64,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";
   const LOGO_IFSC_DARK  = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAABACAMAAACa2Z28AAAAwFBMVEUAAAA0mC8AAAA4ojMAAAAAAAAAAAAAAAAAAAAAAADMDA81mC8zlS4zly9VqlUzli4A/wA3ljA9fz0AfwC2AQE4jRw1mTD/AADHDA/IDA4zly/JDQ8zfxkyoy0zoDLDCg1/AADLCg8zjCx//39/f3+9FRJmZjPBERGiIhdItiRFoi5VVVU/vz+qOBw5oTTODg7JCw9/fwDJEBAzZjMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8QtolAAAAQHRSTlMA+vb+0rFxL49R/LFsTgMuAQ4EAgQJzgJuzo6wCg1xGAI5DgICRgU6FgcLAwQJMVqFAo8FAAAAAAAAAAAAAAAAwN/U1QAABEVJREFUeNrtmQtz2zYMgGGaAEjHiqLEs/NY27Rr92r3/v//bXiQlu04Xbpzz1JPuItFQRD1EYJAEgGYZJJJJpnk87JZrVYba10VOWwPVVb2+yjwRzEHzL6BN3/c3r7VBnTvOpVXou6KvBuyz28XKg+rK1jOZy4X0K1Lc9bAx2GTLxZ3v8FFRZ9BW5vzJVwPNVoWVW730GdDR++dLm4fG/qfW/TFeL0+OvS3W/KHcaHD5vGuov80NvTNm7uaYBR9bqLJsbSGiw6P8PPfAv/wAX6E5qLIErr72m7hZtALsFEuG39ZirzWnw7apcvrBv66rDLU5dclNPMqjcR6jfBu+D4X9J1U0meY7yb0CX1CHyJ6Mzr0+TGvfz989B/6dZZsQu8L+nx9fQUjqGW0VQBeldbv3U4J4wpGJ796XeOfofLdQFurFuv2aDFD1O/VMkYA1B/gmAAohoCMIcgxcA4EwduQYnbzJArREIhKmuRP1HaIcr8Zsxwi6g17CjZL6VgvBPqCz3R+pJih/UjnQs0BIQt4DIzGEZlEH70NGLKZC6QSCzKacSGwAaEAySFKXza8VPSu0CFYF6qXC/RFyfHpLkm7Mw8buvWnPslyop7pH1LRWQcZzUTb5DyVxO9wCzHIe4qoNjnIC3oh+vIF6ClEQ6cQ7aX+F7o/26Ci6Xt0ZOYyuGQ99grrIgVOfjwNugEorYX6y9DRn10OMniUj0VegoV2eS/2ZQTziwZX9Aeqk06HLk/hQmt0/wNdxF5bSlTQaVdhI7Dh5Kz3nwxdCJLRFpYXBQx6B/mZWNc+dxUWWmivRVqn+kwNRzMMlxh+im6k/lE6GAcP2YPPFLfopOPcQbcRS0YiwpoRnkuO26pFKWbMjhUzPDmW7Ga5pgRM3IL498juLoLqdY+R4vQevcR6NU5bhXVE1q/l2J2bYe9fFt3F2moWa6la1GLG+l7UB8UM1C8GvZUgy+xknymj4mZUHrK5BVgSurfALoJZJ89I1SijinaGSNwrvD95hJslZL+Q4ZuST02pYDQ7xQzx9OWNy4CLGe3RYsY1jHaDd2SrkTN/rqdMxy/T+Td4ETE+DyULPixLA9gfIp59W03OnZMuu5jIFqOSjZN/+iX3ZjnlKOlGLGQ9wpkg60HTC1Pis6CzZVZGkvWHTH6oi47Eek42a7uRnso6gSClFHW6kjOdbGQppapwnmJGjraFUPdr6tVNgU8x2L8TPy3ZPfiAol1En6H4TMWMLLuhqNOGckRWdLJVoI6rRBXKLkLfg5gF1wo6Grqq+DwZRiiyOF69vkXXOPC1lXnaT8VIlQfo5OZfI68Xr3tz3R1ORIQa3zJBR0cXCon1iGUfIYsYDRXUtVeKJOFdvR4KOquKT5tk2qbIJXS12T4tYRDZMoV0J6PLLk0Z7OcW2kS5XJZfzfJcdoBmLn+5mk6iMVNF1pG1eTO5ZZJJJplkXPIvI+A7mFb+PlsAAAAASUVORK5CYII=";
 
-  // Estado Global da Aplicação
+  // Ícones SVG monocromáticos brancos sóbrios para Sol e Lua
+  const SVG_SUN = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.07" y2="4.93"/></svg>`;
+  const SVG_MOON = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
   let activeTab = 'dashboard';
   let activeMode = 'OBSAT';
   let isRunning = false;
   let totalDurationSec = 60;
   let pollTimer = null;
 
-  // Dados brutos e processados do último ensaio (Série Temporal + Espectro FFT)
   let currentEnsaioData = {
     id: 'ENS-01',
     timestamp: new Date().toLocaleString('pt-BR'),
@@ -1246,7 +1248,6 @@
     fftMags: []
   };
 
-  // Histórico Local (LocalStorage)
   let historicoEnsaios = JSON.parse(localStorage.getItem('adastra_obsat_history') || 'null') || [
     {
       id: 'ENS-00',
@@ -1276,18 +1277,15 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('adastra_theme', theme);
-    const icon = document.getElementById('themeIcon');
-    const label = document.getElementById('themeLabel');
-    const dashLogo = document.getElementById('dashIfscLogo');
+    const iconWrap = document.getElementById('themeIconWrap');
+    const headerLogo = document.getElementById('headerIfscLogo');
 
     if (theme === 'light') {
-      icon.innerText = '🌙';
-      label.innerText = 'Tema Escuro';
-      if (dashLogo) dashLogo.src = LOGO_IFSC_DARK;
+      iconWrap.innerHTML = SVG_MOON;
+      if (headerLogo) headerLogo.src = LOGO_IFSC_DARK;
     } else {
-      icon.innerText = '☀️';
-      label.innerText = 'Tema Claro';
-      if (dashLogo) dashLogo.src = LOGO_IFSC_WHITE;
+      iconWrap.innerHTML = SVG_SUN;
+      if (headerLogo) headerLogo.src = LOGO_IFSC_WHITE;
     }
 
     if (activeTab === 'analise') {
@@ -1306,7 +1304,7 @@
   // ==========================================================================
   function showToast(msg, isAlert = false) {
     const box = document.getElementById('toastBox');
-    box.style.borderLeftColor = isAlert ? '#ED1C24' : '#32A041';
+    box.style.borderLeftColor = isAlert ? '#D92323' : '#32A041';
     box.innerText = msg;
     box.style.display = 'block';
     clearTimeout(box._t);
@@ -1316,22 +1314,19 @@
   function setSecurityLock(locked) {
     const navList = document.getElementById('navList');
     const lockBanner = document.getElementById('navLockBanner');
-    const btnQuick = document.getElementById('btnQuickObsat');
 
     if (locked) {
       navList.classList.add('locked');
       lockBanner.style.display = 'block';
-      btnQuick.disabled = true;
     } else {
       navList.classList.remove('locked');
       lockBanner.style.display = 'none';
-      btnQuick.disabled = false;
     }
   }
 
   function switchTab(tabId, force = false) {
     if (isRunning && !force && tabId !== 'controle') {
-      showToast('🔒 Navegação bloqueada durante o ensaio! Mantenha o botão E-STOP visível.', true);
+      showToast('Navegação bloqueada durante o ensaio para manter o botão E-STOP visível.', true);
       return;
     }
 
@@ -1345,13 +1340,13 @@
     if (target) target.classList.add('active');
 
     const titles = {
-      'dashboard': 'Dashboard Geral',
-      'controle': 'Controle & Execução de Ensaio',
-      'analise': 'Análise Espectral (FFT) & Relatório Técnico',
-      'historico': 'Histórico de Ensaios (Local & Nuvem)',
-      'rede': 'Provisionamento Wi-Fi & Diagnóstico ESP32'
+      'dashboard': 'Dashboard',
+      'controle': 'Controle de Ensaio',
+      'analise': 'Relatórios',
+      'historico': 'Histórico',
+      'rede': 'Rede'
     };
-    document.getElementById('pageTitle').innerText = titles[tabId] || 'Bancada OBSAT';
+    document.getElementById('pageTitle').innerText = titles[tabId] || 'Dashboard';
 
     if (window.innerWidth <= 900) closeSidebar();
 
@@ -1367,7 +1362,7 @@
 
   function toggleSidebar() {
     if (isRunning) {
-      showToast('🔒 Menu bloqueado durante a vibração da bancada.', true);
+      showToast('Menu bloqueado durante a vibração da bancada.', true);
       return;
     }
     document.getElementById('sidebar').classList.toggle('open');
@@ -1416,12 +1411,11 @@
 
     fetch(`/api/start?mode=${activeMode}&freq=${freq}&time=${dur}`)
       .then(r => r.json())
-      .then(d => {
+      .then(() => {
         ativarModoExecucaoUI(activeMode, freq, dur);
-        showToast(`🚀 Ensaio ${activeMode} (${freq} Hz / ${dur}s) iniciado!`);
+        showToast(`Ensaio ${activeMode} (${freq} Hz / ${dur}s) iniciado.`);
       })
       .catch(() => {
-        // Fallback caso testado sem servidor
         ativarModoExecucaoUI(activeMode, freq, dur);
       });
   }
@@ -1450,21 +1444,48 @@
     document.getElementById('setupEnsaioCard').style.display = 'block';
     document.getElementById('dashState').innerText = 'E-STOP';
     document.getElementById('dashState').style.color = 'var(--danger)';
-    showToast('🛑 PARADA DE EMERGÊNCIA ACIONADA! Pulso PWM cortado para 1000 µs.', true);
+    document.getElementById('estopRecoveryBanner').style.display = 'block';
+    showToast('PARADA DE EMERGÊNCIA ACIONADA. Pulso PWM cortado para 1000 µs.', true);
+  }
+
+  function resetarEmergenciaWeb() {
+    fetch('/api/reset')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('estopRecoveryBanner').style.display = 'none';
+        document.getElementById('dashState').innerText = 'PRONTA';
+        document.getElementById('dashState').style.color = 'var(--ifsc-green)';
+        document.getElementById('sidebarStateBadge').innerText = 'PRONTA';
+        showToast(d.msg || 'Bancada rearmada e pronta para operação.');
+      })
+      .catch(() => {
+        document.getElementById('estopRecoveryBanner').style.display = 'none';
+        document.getElementById('dashState').innerText = 'PRONTA';
+        document.getElementById('dashState').style.color = 'var(--ifsc-green)';
+        showToast('Bancada rearmada localmente.');
+      });
+  }
+
+  function atualizarConfigHardware() {
+    const joy = document.getElementById('chkJoyEnabled').checked ? 1 : 0;
+    const wd = document.getElementById('chkWdEnabled').checked ? 1 : 0;
+    fetch(`/api/hw-config?joy=${joy}&wd=${wd}`)
+      .then(r => r.json())
+      .then(d => {
+        showToast(`Hardware atualizado: Joystick ${d.joyEnabled ? 'Ativo' : 'Desativado'} | Watchdog ${d.wdEnabled ? 'Ativo' : 'Desativado'}`);
+      })
+      .catch(() => {});
   }
 
   // ==========================================================================
   // 4. MOTOR MATEMÁTICO DE FFT EM JAVASCRIPT (COOLEY-TUKEY RADIX-2 + HANN)
-  //    Equivalente direto a: numpy.hanning(N) + numpy.fft.rfft(signal)
   // ==========================================================================
   function calcularFFT_JS(rawSignal, fs) {
     const t0 = performance.now();
-    // Garante potência de 2 (ex: N = 1024)
     let N = 1;
     while (N * 2 <= rawSignal.length) N *= 2;
     if (N < 64) return { freqs: [], mags: [], peakFreq: 0, peakAmp: 0, rms: 0, calcMs: 0 };
 
-    // 1. Remoção da Componente DC (média estática) e cálculo do RMS temporal
     let sum = 0;
     for (let i = 0; i < N; i++) sum += rawSignal[i];
     const mean = sum / N;
@@ -1474,7 +1495,6 @@
     const im = new Float64Array(N);
     let windowSum = 0;
 
-    // 2. Aplicação da Janela de Hann: w[n] = 0.5 * (1 - cos(2*pi*n / (N-1)))
     for (let n = 0; n < N; n++) {
       const ac = rawSignal[n] - mean;
       sumSq += ac * ac;
@@ -1485,7 +1505,6 @@
     }
     const rms = Math.sqrt(sumSq / N);
 
-    // 3. Permutação Bit-Reversal In-Place
     let j = 0;
     for (let i = 0; i < N; i++) {
       if (i < j) {
@@ -1500,7 +1519,6 @@
       j += m;
     }
 
-    // 4. Borboletas de Cooley-Tukey Radix-2
     for (let len = 2; len <= N; len <<= 1) {
       const half = len >> 1;
       const angle = (-2.0 * Math.PI) / len;
@@ -1531,7 +1549,6 @@
       }
     }
 
-    // 5. Extração do Espectro Unilateral Normalizado (0 a 300 Hz)
     const freqs = [];
     const mags = [];
     let peakFreq = 0;
@@ -1549,7 +1566,6 @@
       }
     }
 
-    // Interpolação Parabólica nos 3 bins do pico para precisão submétrica de frequência
     const peakBin = Math.round((peakFreq * N) / fs) - 1;
     if (peakBin > 0 && peakBin < mags.length - 1) {
       const a = mags[peakBin - 1];
@@ -1574,7 +1590,6 @@
       .then(r => r.json())
       .then(dados => processarPacotePosEnsaio(dados))
       .catch(() => {
-        // Caso offline sem backend, gera vetor sintético de 1024 amostras para demonstração
         processarPacotePosEnsaio(gerarPacoteSinteticoFallback(230, 60));
       });
   }
@@ -1584,10 +1599,8 @@
     const rawZ = dados.rawZ || [];
     const ts = dados.timeSeries || [];
 
-    // Calcula a FFT em JavaScript a partir das 1024 leituras brutas do ADXL345
     const fftResult = calcularFFT_JS(rawZ, fs);
 
-    // Calcula estatísticas da série temporal
     let sumF = 0, maxX = 0, maxY = 0, maxZ = 0;
     ts.forEach(pt => {
       sumF += pt.freq;
@@ -1625,7 +1638,6 @@
       fftMags: fftResult.mags
     };
 
-    // Atualiza Cartões de KPI na aba Análise
     document.getElementById('postFreq').innerText = currentEnsaioData.fftPeakFreq.toFixed(1) + ' Hz';
     document.getElementById('postFreqMedia').innerText = currentEnsaioData.freqMedia.toFixed(1) + ' Hz';
     document.getElementById('postTriaxial').innerText = `X: ${currentEnsaioData.gxPico}g | Y: ${currentEnsaioData.gyPico}g | Z: ${currentEnsaioData.gzPico}g`;
@@ -1635,16 +1647,15 @@
     document.getElementById('fftCalcTime').innerText = `Tempo de cálculo FFT no navegador: ${fftResult.calcMs} ms (${fftResult.N} amostras @ ${fs} Hz)`;
     document.getElementById('reportId').value = nextId;
 
-    // Diagnóstico automático de estabilidade transversal
     const ratioTransversal = currentEnsaioData.gzPico > 0 ? (Math.max(currentEnsaioData.gxPico, currentEnsaioData.gyPico) / currentEnsaioData.gzPico) : 0;
     const diagEl = document.getElementById('postDiagnostic');
     const diagSub = document.getElementById('postDiagSub');
     if (ratioTransversal < 0.25) {
-      diagEl.innerText = '🟢 ESTABILIDADE ALTA';
+      diagEl.innerText = 'ESTABILIDADE ALTA';
       diagEl.style.color = 'var(--ifsc-green)';
       diagSub.innerText = `Vibração transversal controlada (${(ratioTransversal * 100).toFixed(0)}% do eixo Z)`;
     } else {
-      diagEl.innerText = '🟡 ATENÇÃO TRANSVERSAL';
+      diagEl.innerText = 'ATENÇÃO TRANSVERSAL';
       diagEl.style.color = 'var(--warning)';
       diagSub.innerText = `Acoplamento lateral elevado (${(ratioTransversal * 100).toFixed(0)}% do eixo Z)`;
     }
@@ -1675,7 +1686,6 @@
     const ts = currentEnsaioData.timeSeries || [];
     const maxG = Math.max(6.0, Math.ceil((currentEnsaioData.gzPico || 4.5) * 1.25));
 
-    // Grade Horizontal e Rótulos de Aceleração (g)
     ctx.strokeStyle = gridColor;
     ctx.fillStyle = textColor;
     ctx.font = '11px system-ui, sans-serif';
@@ -1693,7 +1703,6 @@
 
     if (ts.length < 2) return;
 
-    // Rótulos de Tempo (eixo X)
     const totalT = ts[ts.length - 1].t || currentEnsaioData.duration || 60;
     for (let i = 0; i <= 6; i++) {
       const x = padL + (plotW * i) / 6;
@@ -1715,7 +1724,6 @@
       ctx.stroke();
     }
 
-    // Desenha curvas Y (Azul), X (Vermelho Ad Astra) e Z (Verde IFSC)
     plotCurve('gy', '#38BDF8', 1.6);
     plotCurve('gx', '#D92323', 1.8);
     plotCurve('gz', '#32A041', 2.6);
@@ -1742,7 +1750,6 @@
     const mags = currentEnsaioData.fftMags || [];
     const maxAmp = Math.max(5.0, Math.ceil((currentEnsaioData.fftPeakAmp || 4.5) * 1.25));
 
-    // Grade Horizontal
     ctx.strokeStyle = gridColor;
     ctx.fillStyle = textColor;
     ctx.font = '11px system-ui, sans-serif';
@@ -1758,7 +1765,6 @@
       ctx.fillText(valG + 'g', 8, y + 4);
     }
 
-    // Grade Vertical de Frequências (0 a 300 Hz)
     for (let f = 0; f <= 300; f += 50) {
       const x = padL + (f / 300.0) * plotW;
       ctx.beginPath();
@@ -1770,7 +1776,6 @@
 
     if (freqs.length < 2) return;
 
-    // Preenchimento sob a curva FFT
     ctx.beginPath();
     ctx.moveTo(padL, padT + plotH);
     for (let i = 0; i < freqs.length; i++) {
@@ -1783,7 +1788,6 @@
     ctx.fillStyle = isLight ? 'rgba(12, 60, 136, 0.14)' : 'rgba(56, 189, 248, 0.16)';
     ctx.fill();
 
-    // Linha do Espectro FFT
     ctx.beginPath();
     ctx.strokeStyle = spectrumColor;
     ctx.lineWidth = 2.2;
@@ -1795,7 +1799,6 @@
     }
     ctx.stroke();
 
-    // Marcador do Pico Fundamental
     const pf = currentEnsaioData.fftPeakFreq || 230;
     const pa = currentEnsaioData.fftPeakAmp || 4.52;
     const px = padL + (pf / 300.0) * plotW;
@@ -1843,13 +1846,35 @@
     }
 
     const dashStateEl = document.getElementById('dashState');
-    dashStateEl.innerText = d.stateStr || 'PRONTA';
-    if (d.stateStr === 'E-STOP') {
+    const st = d.stateStr || 'PRONTA';
+    dashStateEl.innerText = st;
+
+    const estopBanner = document.getElementById('estopRecoveryBanner');
+    if (st.startsWith('E-STOP')) {
       dashStateEl.style.color = 'var(--danger)';
+      estopBanner.style.display = 'block';
+      if (d.wdFault || st.includes('SENSOR')) {
+        document.getElementById('estopBannerTitle').innerText = 'PARADA DE EMERGÊNCIA — WATCHDOG DO SENSOR ADXL345';
+        document.getElementById('estopBannerReason').innerText =
+          'O acelerômetro não detectou vibração (> 3 Hz) após 1,5s de acionamento (motor desligado ou falha I2C). Rearme abaixo ou desative o Watchdog para testes a seco.';
+      } else {
+        document.getElementById('estopBannerTitle').innerText = 'PARADA DE EMERGÊNCIA ATIVA (E-STOP)';
+        document.getElementById('estopBannerReason').innerText =
+          'O sinal PWM da ESC foi cortado para 1000 µs (repouso). Clique ao lado para rearmar a bancada e retornar ao estado PRONTA.';
+      }
     } else if (d.running) {
       dashStateEl.style.color = 'var(--warning)';
+      estopBanner.style.display = 'none';
     } else {
       dashStateEl.style.color = 'var(--ifsc-green)';
+      estopBanner.style.display = 'none';
+    }
+
+    if (typeof d.joyEnabled === 'boolean') {
+      document.getElementById('chkJoyEnabled').checked = d.joyEnabled;
+    }
+    if (typeof d.wdEnabled === 'boolean') {
+      document.getElementById('chkWdEnabled').checked = d.wdEnabled;
     }
 
     if (d.running) {
@@ -1872,16 +1897,15 @@
       const pct = Math.min(100, Math.max(0, ((total - rem) / total) * 100));
       document.getElementById('liveProgress').style.width = pct + '%';
     } else if (isRunning) {
-      // O ensaio acabou de terminar na ESP32!
       isRunning = false;
       setSecurityLock(false);
       document.getElementById('runningPanel').style.display = 'none';
       document.getElementById('setupEnsaioCard').style.display = 'block';
 
-      if (d.stateStr === 'E-STOP') {
-        showToast('🛑 Ensaio interrompido por Parada de Emergência!', true);
+      if ((d.stateStr || '').startsWith('E-STOP')) {
+        showToast('Ensaio interrompido por Parada de Emergência.', true);
       } else {
-        showToast('✅ Ensaio finalizado! Calculando FFT das leituras do acelerômetro...');
+        showToast('Ensaio finalizado. Calculando FFT das leituras do acelerômetro...');
         carregarDadosPosEnsaio();
         switchTab('analise', true);
       }
@@ -1896,13 +1920,13 @@
     b.className = 'badge-status';
     if (val === 'Aprovado') {
       b.classList.add('badge-aprovado');
-      b.innerText = '🟢 APROVADO (IFSC)';
+      b.innerText = 'APROVADO';
     } else if (val === 'Ressalvas') {
       b.classList.add('badge-ressalvas');
-      b.innerText = '🟡 COM RESSALVAS';
+      b.innerText = 'COM RESSALVAS';
     } else {
       b.classList.add('badge-reprovado');
-      b.innerText = '🔴 REPROVADO';
+      b.innerText = 'REPROVADO';
     }
   }
 
@@ -1946,7 +1970,7 @@
     document.getElementById('dashLastNotes').innerText = item.notes;
     document.getElementById('dashHistCount').innerText = historicoEnsaios.length;
 
-    showToast(`💾 Laudo ${item.id} salvo no histórico local!`);
+    showToast(`Laudo ${item.id} salvo no histórico local.`);
     switchTab('historico');
   }
 
@@ -1962,7 +1986,7 @@
       if (item.status === 'Reprovado') badgeClass = 'badge-reprovado';
       else if (item.status === 'Ressalvas') badgeClass = 'badge-ressalvas';
 
-      const origemTag = item.source === 'cloud' ? '☁️ Planilha' : '💻 Local';
+      const origemTag = item.source === 'cloud' ? 'Planilha' : 'Local';
 
       tr.innerHTML = `
         <td><b>${item.id}</b></td>
@@ -2000,7 +2024,7 @@
     }
 
     baixarArquivoTexto(csv, `laudo_obsat_${d.id}.csv`);
-    showToast(`📥 Arquivo laudo_obsat_${d.id}.csv baixado!`);
+    showToast(`Arquivo laudo_obsat_${d.id}.csv baixado.`);
   }
 
   function exportarTudoCSV() {
@@ -2009,7 +2033,7 @@
       csv += `${i.id},"${i.timestamp}",${i.mode},${i.freqMedia || i.freq},${i.fftPeakFreq || i.freqMedia || i.freq},${i.gzPico || i.gz},${i.gresPico || i.gz},${i.arms || ''},"${i.operator}","${i.payload || 'CubeSat 1U'}","${i.status}","${i.source || 'local'}","${i.notes}"\n`;
     });
     baixarArquivoTexto(csv, "historico_geral_bancada_adastra.csv");
-    showToast("📥 Histórico completo exportado para CSV!");
+    showToast("Histórico completo exportado para CSV.");
   }
 
   function baixarArquivoTexto(conteudo, nomeArquivo) {
@@ -2028,7 +2052,7 @@
   // 9. INTEGRAÇÃO COM WI-FI & GOOGLE PLANILHAS (NUVEM)
   // ==========================================================================
   function escanearRedesWifi() {
-    showToast('🔍 Escaneando redes Wi-Fi próximas na ESP32...');
+    showToast('Escaneando redes Wi-Fi próximas na ESP32...');
     fetch('/api/wifi/scan')
       .then(r => r.json())
       .then(d => {
@@ -2044,9 +2068,9 @@
         customOpt.value = '_custom';
         customOpt.innerText = '+ Digitar outro SSID manualmente...';
         sel.appendChild(customOpt);
-        showToast(`✅ ${(d.networks || []).length} redes Wi-Fi encontradas!`);
+        showToast(`${(d.networks || []).length} redes Wi-Fi encontradas.`);
       })
-      .catch(() => showToast('⚠️ Não foi possível escanear agora.', true));
+      .catch(() => showToast('Não foi possível escanear agora.', true));
   }
 
   function conectarWifiESP32() {
@@ -2074,11 +2098,11 @@
           document.getElementById('diagStaIp').innerText = d.staIp;
           document.getElementById('wifiStaBadge').innerText = 'STA Conectado: ' + d.staIp;
         }
-        showToast('📡 Credenciais Wi-Fi e URL do Google Planilhas salvas!');
+        showToast('Credenciais Wi-Fi e URL do Google Planilhas salvas.');
       })
       .catch(() => {
         fb.innerText = 'URL salva no navegador.';
-        showToast('💾 Configuração salva localmente!');
+        showToast('Configuração salva localmente.');
       });
   }
 
@@ -2087,12 +2111,12 @@
     const webhook = document.getElementById('webhookUrl').value.trim() || localStorage.getItem('adastra_webhook_url') || '';
 
     if (!webhook) {
-      showToast('⚠️ Configure a URL do Google Planilhas na aba "Rede Wi-Fi & ESP32" primeiro!', true);
+      showToast('Configure a URL do Google Planilhas na aba "Rede" primeiro.', true);
       switchTab('rede');
       return;
     }
 
-    showToast('☁️ Enviando relatório do ensaio para o Google Planilhas...');
+    showToast('Enviando relatório do ensaio para o Google Planilhas...');
 
     const payload = {
       id: currentEnsaioData.id,
@@ -2114,7 +2138,6 @@
       notes: currentEnsaioData.notes
     };
 
-    // Envia via backend da ESP32/Simulador (ou fallback direto no navegador)
     fetch('/api/cloud/sync', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -2123,29 +2146,28 @@
       .then(r => r.json())
       .then(d => {
         if (d.status === 'ok') {
-          showToast(`☁️ Ensaio ${payload.id} sincronizado com sucesso no Google Planilhas!`);
+          showToast(`Ensaio ${payload.id} sincronizado com sucesso no Google Planilhas.`);
         } else {
           throw new Error(d.msg || 'Falha no proxy');
         }
       })
       .catch(() => {
-        // Fallback direto do navegador via fetch no-cors para o Google Apps Script
         fetch(webhook, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         }).then(() => {
-          showToast(`☁️ Ensaio ${payload.id} enviado ao Google Planilhas pelo navegador!`);
+          showToast(`Ensaio ${payload.id} enviado ao Google Planilhas pelo navegador.`);
         }).catch(() => {
-          showToast('❌ Sem conexão com a internet para acessar o Google Planilhas.', true);
+          showToast('Sem conexão com a internet para acessar o Google Planilhas.', true);
         });
       });
   }
 
   function carregarHistoricoNuvem() {
     const webhook = document.getElementById('webhookUrl').value.trim() || localStorage.getItem('adastra_webhook_url') || '';
-    showToast('☁️ Buscando histórico de ensaios anteriores na nuvem...');
+    showToast('Buscando histórico de ensaios anteriores na nuvem...');
 
     fetch(`/api/cloud/history?webhookUrl=${encodeURIComponent(webhook)}`)
       .then(r => r.json())
@@ -2162,17 +2184,16 @@
             }
           });
           renderizarTabelaHistorico();
-          showToast(`☁️ Sincronização concluída! ${added} ensaio(s) carregado(s) da nuvem.`);
+          showToast(`Sincronização concluída. ${added} ensaio(s) carregado(s) da nuvem.`);
         } else {
-          showToast('ℹ️ Nenhum novo teste encontrado na planilha remota.');
+          showToast('Nenhum novo teste encontrado na planilha remota.');
         }
       })
       .catch(() => {
-        showToast('⚠️ Configure a URL do Google Apps Script na aba Rede para puxar da nuvem.', true);
+        showToast('Configure a URL do Google Apps Script na aba Rede para puxar da nuvem.', true);
       });
   }
 
-  // Gera dados de demonstração iniciais ao abrir a página pela primeira vez
   function gerarPacoteSinteticoFallback(targetFreq, duration) {
     const fs = 1000;
     const N = 1024;
@@ -2201,7 +2222,6 @@
     return { mode: 'OBSAT', targetFreq, duration, sampleRate: fs, rawZ, timeSeries };
   }
 
-  // Inicialização Geral
   window.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem('adastra_theme') || 'dark';
     applyTheme(savedTheme);
