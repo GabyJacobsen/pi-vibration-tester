@@ -8,17 +8,18 @@ Documentação dos circuitos de potência, condicionamento de sinais, placas de 
 
 ```text
 hardware/
-├── boards/                         # Projetos e placas KiCad versionados incrementalmente
-│   ├── 01_esc_adxl345/                 # Circuito com sensor acelerômetro ADXL345 (I2C GPIO 21/22)
-│   ├── 02_esc_lcd_adxl345/             # Circuito com ADXL345 e Display LCD 16x2 I2C compartilhado
-│   ├── 03_esc_lcd_adxl345_buck/        # Bancada autônoma com regulador Buck LM2596 (12V para 5V)
-│   ├── 04_esc_lcd_adxl345_buck_buttons/ # Bancada autônoma completa com Chave KCD1 e Joystick IHM
-│   └── main_controller/                # Placa controladora principal consolidada
-├── wiring/                         # Diagramas de chicote elétrico de bancada e conexões físicas
-└── exports/                        # Arquivos gerados para manufatura e documentação
-    ├── schematics/                 # Esquemáticos exportados em PDF e SVG
-    ├── gerber/                     # Arquivos de fabricação industrial (.zip com arquivos Gerber RS-274X)
-    └── bom/                        # Lista de materiais elétricos (Bill of Materials - BOM.csv)
+├── boards/                                              # Projetos e placas KiCad versionados incrementalmente
+│   ├── 01_esc_adxl345/                                  # Circuito com sensor acelerômetro ADXL345 (I2C GPIO 21/22)
+│   ├── 02_esc_lcd_adxl345/                              # Circuito com ADXL345 e Display LCD 16x2 I2C compartilhado
+│   ├── 03_esc_lcd_adxl345_buck/                         # Bancada autônoma com regulador Buck LM2596 (12V para 5V)
+│   ├── 04_esc_lcd_adxl345_buck_buttons/                 # Bancada autônoma completa com Chave KCD1 e Joystick IHM
+│   ├── 05_esc_lcd_adxl345_buck_buttons_single/          # Versão face simples (CNC LPKF) para ESP32 38 pinos
+│   ├── 06_esc_lcd_adxl345_buck_buttons_single_v2/       # Versão face simples v2 otimizada (1 jumper, GPIO 13)
+│   ├── 07_esc_lcd_adxl345_buck_buttons_single_v2_30p/   # Adaptação face simples para ESP32 30 pinos
+│   ├── 08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/ # Versão compacta 30 pinos (Opção A, 0 jumpers)
+│   ├── 09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/# Versão compacta 30 pinos em duas colunas (Opção B)
+│   └── main_controller/                                 # Diretório reservado para consolidação final
+└── schematics/                                          # Esquemáticos consolidados exportados em PDF (01 a 09)
 ```
 
 > 💡 **Convenção de Projetos no KiCad:**  

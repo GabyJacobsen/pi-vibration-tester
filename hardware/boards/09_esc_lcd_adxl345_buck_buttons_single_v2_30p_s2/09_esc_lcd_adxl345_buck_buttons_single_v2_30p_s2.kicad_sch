@@ -5,11 +5,12 @@
 	(uuid "b92e14cd-710a-4a33-9b1c-fe3a92d10b09")
 	(paper "A4")
 	(title_block
-		(title "Bancada de Ensaios Vibratórios OBSAT v6.0 - Opção A (80x65mm)")
+		(title "Bancada de Ensaios Vibratórios v6.0 (80x80mm)")
 		(date "2026-11-17")
 		(rev "v3.0-30P-OptA")
-		(company "IFSC / Ad Astra - OBSAT")
-		(comment 1 "Esquemático com I2C remapeado para GPIO25 (SDA) e GPIO26 (SCL)")
+		(company "IFSC / Ad Astra ")
+		(comment 1 "Gabrielly Jacobsen & Laura Roesler")
+		(comment 2 "I2C remapeado para GPIO25 (SDA) e GPIO26 (SCL)")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"

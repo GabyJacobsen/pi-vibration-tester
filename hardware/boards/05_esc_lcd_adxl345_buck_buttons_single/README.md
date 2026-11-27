@@ -100,24 +100,7 @@ Esta versão foi desenvolvida sob medida para simplificar e acelerar a **fabrica
 
 ## 6. Arquivos do Projeto
 
-- `05_esc_lcd_adxl345_buck_buttons_single.kicad_pro`: Arquivo de projeto KiCad 10.
-- `05_esc_lcd_adxl345_buck_buttons_single.kicad_sch`: Esquemático elétrico KiCad 10.
-- `05_esc_lcd_adxl345_buck_buttons_single.kicad_pcb`: Layout de PCB Face Simples com zona contínua de GND preenchida.
-- `3d_models/`: Diretório dedicado com os modelos sólidos CAD 3D (`LM2596.step` e `PCB_ESP32-38Pines.step`).
-- `05_esc_lcd_adxl345_buck_buttons_single_bcu.pdf`: Desenho técnico da camada de cobre inferior para fresagem LPKF.
-- `05_esc_lcd_adxl345_buck_buttons_single_assembly.pdf`: Gabarito de montagem com serigrafia e furações.
-- `05_esc_lcd_adxl345_buck_buttons_single_pcb.pdf`: Documento técnico consolidado da placa de circuito impresso.
-- `render_3d_iso.png`: Renderização 3D fotorrealística em perspectiva isométrica.
-- `render_3d_top.png`: Renderização 3D da face superior dos componentes.
-- `render_3d_bottom.png`: Renderização 3D da face inferior das trilhas usinadas em B.Cu.
-- `build_05_pcb.py`: Script determinístico de automação e geração do layout KiCad com caminhos portáveis `${KIPRJMOD}`.
-- `build_05_schematic.py`: Script determinístico de automação do esquemático elétrico.
-
-
----
-
-## 7. Diagrama Visual de Fiação e Conexões Externas
-
-Para facilitar a visualização imediata da integração da placa com os componentes da caixa (SolidWorks e montagem em bancada), foi gerado o diagrama de chicotes ilustrado:
-- Imagem de alta resolução: [wiring_diagram.png](wiring_diagram.png)
-- Script gerador: [generate_wiring_diagram.py](generate_wiring_diagram.py)
+- [`05_esc_lcd_adxl345_buck_buttons_single.kicad_pro`](./05_esc_lcd_adxl345_buck_buttons_single.kicad_pro): Arquivo de projeto KiCad 10.
+- [`05_esc_lcd_adxl345_buck_buttons_single.kicad_sch`](./05_esc_lcd_adxl345_buck_buttons_single.kicad_sch): Esquemático elétrico KiCad 10.
+- [`05_esc_lcd_adxl345_buck_buttons_single.kicad_pcb`](./05_esc_lcd_adxl345_buck_buttons_single.kicad_pcb): Layout de PCB Face Simples com zona contínua de GND preenchida.
+- [`05_esc_lcd_adxl345_buck_buttons_single.pdf`](./05_esc_lcd_adxl345_buck_buttons_single.pdf): Esquemático exportado em PDF (também disponível em [`hardware/schematics/`](../../schematics/05_esc_lcd_adxl345_buck_buttons_single.pdf)).

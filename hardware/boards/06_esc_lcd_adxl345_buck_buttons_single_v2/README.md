@@ -108,26 +108,10 @@ Esta versão foi desenvolvida sob medida para simplificar e acelerar a **fabrica
 
 ## 6. Arquivos do Projeto
 
-- `06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_pro`: Arquivo de projeto KiCad 10.
-- `06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_sch`: Esquemático elétrico KiCad 10.
-- `06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_pcb`: Layout de PCB Face Simples com zona contínua de GND preenchida.
-- `3d_models/`: Diretório dedicado com os modelos sólidos CAD 3D (`LM2596.step` e `PCB_ESP32-38Pines.step`).
-- `06_esc_lcd_adxl345_buck_buttons_single_v2_bcu.pdf`: Desenho técnico da camada de cobre inferior para fresagem LPKF.
-- `06_esc_lcd_adxl345_buck_buttons_single_v2_assembly.pdf`: Gabarito de montagem com serigrafia e furações.
-- `06_esc_lcd_adxl345_buck_buttons_single_v2_pcb.pdf`: Documento técnico consolidado da placa de circuito impresso.
-- `06_esc_lcd_adxl345_buck_buttons_single_v2_sch.pdf`: Desenho técnico do esquemático elétrico atualizado.
-- `render_3d_iso.png`: Renderização 3D fotorrealística em perspectiva isométrica.
-- `render_3d_top.png`: Renderização 3D da face superior dos componentes.
-- `render_3d_bottom.png`: Renderização 3D da face inferior das trilhas usinadas em B.Cu.
-- `wiring_diagram.png`: Diagrama visual completo de fiação e ligação de chicotes.
-- `build_06_pcb.py`: Script determinístico de automação e geração do layout KiCad com caminhos portáveis `${KIPRJMOD}`.
-- `build_06_schematic.py`: Script determinístico de automação do esquemático elétrico.
-- `generate_wiring_diagram.py`: Script gerador do diagrama visual de fiação.
-
----
-
-## 7. Diagrama Visual de Fiação e Conexões Externas
-
-Para facilitar a visualização imediata da integração da placa com os componentes da caixa (SolidWorks e montagem em bancada), foi gerado o diagrama de chicotes ilustrado:
-- Imagem de alta resolução: [wiring_diagram.png](wiring_diagram.png)
-- Script gerador: [generate_wiring_diagram.py](generate_wiring_diagram.py)
+- [`06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_pro`](./06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_pro): Arquivo de projeto KiCad 10.
+- [`06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_sch`](./06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_sch): Esquemático elétrico KiCad 10.
+- [`06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_pcb`](./06_esc_lcd_adxl345_buck_buttons_single_v2.kicad_pcb): Layout de PCB Face Simples com zona contínua de GND preenchida.
+- [`06_esc_lcd_adxl345_buck_buttons_single_v2.pdf`](./06_esc_lcd_adxl345_buck_buttons_single_v2.pdf): Esquemático exportado em PDF (também disponível em [`hardware/schematics/`](../../schematics/06_esc_lcd_adxl345_buck_buttons_single_v2.pdf)).
+- [`render_3d_iso.png`](./render_3d_iso.png): Renderização 3D fotorrealística em perspectiva isométrica.
+- [`render_3d_top.png`](./render_3d_top.png): Renderização 3D da face superior dos componentes.
+- [`render_3d_bottom.png`](./render_3d_bottom.png): Renderização 3D da face inferior das trilhas usinadas em B.Cu.

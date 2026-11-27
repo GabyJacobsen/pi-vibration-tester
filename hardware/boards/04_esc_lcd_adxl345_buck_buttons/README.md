@@ -9,17 +9,10 @@ Este diretório contém o projeto de hardware KiCad 10 para a **bancada de teste
 * **Arquivo de Projeto:** [`04_esc_lcd_adxl345_buck_buttons.kicad_pro`](./04_esc_lcd_adxl345_buck_buttons.kicad_pro)
 * **Esquemático Elétrico:** [`04_esc_lcd_adxl345_buck_buttons.kicad_sch`](./04_esc_lcd_adxl345_buck_buttons.kicad_sch)
 * **Placa de Circuito Impresso:** [`04_esc_lcd_adxl345_buck_buttons.kicad_pcb`](./04_esc_lcd_adxl345_buck_buttons.kicad_pcb)
-* **Netlist Compilado:** [`04_esc_lcd_adxl345_buck_buttons.net`](./04_esc_lcd_adxl345_buck_buttons.net)
-* **Relatório ERC do Esquemático:** [`04_esc_lcd_adxl345_buck_buttons-erc.rpt`](./04_esc_lcd_adxl345_buck_buttons-erc.rpt) (**0 Erros**, 9 avisos)
-* **Relatório DRC do Layout da PCB:** [`04_esc_lcd_adxl345_buck_buttons-drc.rpt`](./04_esc_lcd_adxl345_buck_buttons-drc.rpt) (**0 Erros Elétricos**, **0 Ilhas Desconectadas**)
-* **Pré-visualizações e Desenhos Técnicos:**
-  * [Esquemático em PDF](./04_esc_lcd_adxl345_buck_buttons.pdf)
-  * [Layout da PCB em PDF Multipágina (F.Cu, B.Cu, Silk, Edge)](./04_esc_lcd_adxl345_buck_buttons_pcb.pdf)
-  * [Exportação em SVG](./04_esc_lcd_adxl345_buck_buttons.svg)
-* **Scripts Geradores Automatizados:**
-  * Gerador do Esquemático: [`build_04_schematic.py`](./build_04_schematic.py)
-  * Gerador do Layout da PCB: [`build_04_pcb.py`](./build_04_pcb.py)
-* **Arquivos de Fabricação CNC LPKF (Gerbers & Furadeira):** [`manufacturing/gerber/`](./manufacturing/gerber/)
+* **Biblioteca de Footprints:** [`OBSAT_Footprints.pretty/`](./OBSAT_Footprints.pretty/) e [`fp-lib-table`](./fp-lib-table)
+* **Pré-visualizações:**
+  * [Esquemático em PDF (Local)](./04_esc_lcd_adxl345_buck_buttons.pdf)
+  * [Esquemático em PDF (Central)](../../schematics/04_esc_lcd_adxl345_buck_buttons.pdf)
 
 ---
 

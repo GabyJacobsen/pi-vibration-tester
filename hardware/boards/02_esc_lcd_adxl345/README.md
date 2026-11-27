@@ -8,13 +8,9 @@ Este diretório contém o projeto de hardware KiCad 10 para a bancada de ensaios
 
 * **Arquivo de Projeto:** [`02_esc_lcd_adxl345.kicad_pro`](./02_esc_lcd_adxl345.kicad_pro)
 * **Esquemático Elétrico:** [`02_esc_lcd_adxl345.kicad_sch`](./02_esc_lcd_adxl345.kicad_sch)
-* **Placa de Circuito Impresso:** [`02_esc_lcd_adxl345.kicad_pcb`](./02_esc_lcd_adxl345.kicad_pcb)
-* **Netlist Compilado:** [`02_esc_lcd_adxl345.net`](./02_esc_lcd_adxl345.net)
-* **Relatório ERC:** [`02_esc_lcd_adxl345-erc.rpt`](./02_esc_lcd_adxl345-erc.rpt) (**0 Erros**)
 * **Pré-visualizações:**
-  * [Exportação em PDF da Placa](./02_esc_lcd_adxl345.pdf)
-  * [Exportação Central em PDF](../../exports/schematics/02_esc_lcd_adxl345.pdf)
-  * [Exportação em SVG](./02_esc_lcd_adxl345.svg)
+  * [Esquemático em PDF (Local)](./02_esc_lcd_adxl345.pdf)
+  * [Esquemático em PDF (Central)](../../schematics/02_esc_lcd_adxl345.pdf)
 
 ---
 

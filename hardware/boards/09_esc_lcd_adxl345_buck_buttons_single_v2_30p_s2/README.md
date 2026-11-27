@@ -47,12 +47,11 @@ Idêntico ao implementado na Placa 08 (Opção A) para manter compatibilidade to
 
 ## 4. Documentos e Entregáveis Disponíveis
 
-- **Esquemático KiCad:** [09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_sch](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_sch)
-- **Layout PCB KiCad:** [09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_pcb](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_pcb)
-- **PDF Técnico do Esquemático:** [09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2-schematic.pdf](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2-schematic.pdf)
-- **PDF Técnico de Montagem (PCB):** [09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2-pcb.pdf](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2-pcb.pdf)
-- **PDF Técnico de Usinagem CNC (B.Cu Espelhado):** [09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2-bcu.pdf](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2-bcu.pdf)
-- **Pasta de Gerbers e Furação LPKF:** [gerber/](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/gerber/)
-- **Render 3D Isométrico:** [render_3d_iso.png](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/render_3d_iso.png)
-- **Render 3D Topo:** [render_3d_top.png](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/render_3d_top.png)
-- **Render 3D Inferior (Cobre B.Cu):** [render_3d_bottom.png](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2/render_3d_bottom.png)
+- **Projeto KiCad:** [`09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_pro`](./09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_pro)
+- **Esquemático KiCad:** [`09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_sch`](./09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_sch)
+- **Layout PCB KiCad:** [`09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_pcb`](./09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.kicad_pcb)
+- **PDF do Esquemático (Local):** [`09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.pdf`](./09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.pdf)
+- **PDF do Esquemático (Central):** [`hardware/schematics/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.pdf`](../../schematics/09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2.pdf)
+- **PDF da Camada de Cobre Inferior (`B.Cu`):** [`09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2-B_Cu.pdf`](./09_esc_lcd_adxl345_buck_buttons_single_v2_30p_s2-B_Cu.pdf)
+- **Pasta de Gerbers e Furação LPKF:** [`gerber/`](./gerber/)
+- **Modelos 3D (STEP):** [`3d_models/`](./3d_models/)

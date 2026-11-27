@@ -2932,7 +2932,7 @@
 		(uuid "4bc10e26-5a95-4b8c-b318-2ef4d7fbd200")
 	)
 	(junction
-		(at 34.29 45.72)
+		(at 34.29 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4e0f5784-324c-4c92-8836-f59725ca4471")
@@ -3135,6 +3135,16 @@
 	)
 	(wire
 		(pts
+			(xy 39.37 45.72) (xy 39.37 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1dc516e8-f9a0-4b99-97d3-880254853202")
+	)
+	(wire
+		(pts
 			(xy 198.12 128.27) (xy 187.96 128.27)
 		)
 		(stroke
@@ -3302,16 +3312,6 @@
 			(type default)
 		)
 		(uuid "5dacc56c-b081-4914-8af0-2b872a154606")
-	)
-	(wire
-		(pts
-			(xy 39.37 43.18) (xy 55.88 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5eb36dcc-3b65-4486-9562-4b9f9848c414")
 	)
 	(wire
 		(pts
@@ -3505,6 +3505,16 @@
 	)
 	(wire
 		(pts
+			(xy 39.37 43.18) (xy 55.88 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c801e2a2-3906-44bd-a192-50940d062357")
+	)
+	(wire
+		(pts
 			(xy 71.12 158.75) (xy 71.12 166.37)
 		)
 		(stroke
@@ -3535,7 +3545,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 45.72) (xy 34.29 45.72)
+			(xy 39.37 48.26) (xy 34.29 48.26)
 		)
 		(stroke
 			(width 0)
@@ -4109,7 +4119,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 44.45 43.18 0)
+		(at 44.45 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4119,7 +4129,7 @@
 		(dnp no)
 		(uuid "1892a8c1-56a0-4454-802a-35a3d28bb373")
 		(property "Reference" "J1"
-			(at 40.64 39.37 0)
+			(at 40.64 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4129,7 +4139,7 @@
 			)
 		)
 		(property "Value" "Jack P4 / Borne 12V"
-			(at 45.72 49.276 0)
+			(at 45.72 51.816 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4139,7 +4149,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 44.45 43.18 0)
+			(at 44.45 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4150,7 +4160,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 44.45 43.18 0)
+			(at 44.45 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4161,7 +4171,7 @@
 			)
 		)
 		(property "Description" "Entrada de Alimentação 12V DC da Fonte Externa"
-			(at 44.45 43.18 0)
+			(at 44.45 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5546,7 +5556,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 34.29 45.72 0)
+		(at 34.29 48.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5556,7 +5566,7 @@
 		(dnp no)
 		(uuid "92908ba6-6334-4e74-aa04-d77ff1be0836")
 		(property "Reference" "#PWR"
-			(at 34.29 43.18 0)
+			(at 34.29 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5567,7 +5577,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 34.29 50.546 0)
+			(at 34.29 53.086 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5577,7 +5587,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 34.29 45.72 0)
+			(at 34.29 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5588,7 +5598,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 34.29 45.72 0)
+			(at 34.29 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5599,7 +5609,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 34.29 45.72 0)
+			(at 34.29 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6485,7 +6495,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 34.29 45.72 0)
+		(at 34.29 48.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6495,7 +6505,7 @@
 		(dnp no)
 		(uuid "fa0aaa63-cf2f-45df-b780-3f38b60ca119")
 		(property "Reference" "#FLG"
-			(at 34.29 43.82 0)
+			(at 34.29 46.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6506,7 +6516,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 34.29 41.91 0)
+			(at 34.29 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6517,7 +6527,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 34.29 45.72 0)
+			(at 34.29 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6528,7 +6538,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 34.29 45.72 0)
+			(at 34.29 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6539,7 +6549,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 34.29 45.72 0)
+			(at 34.29 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

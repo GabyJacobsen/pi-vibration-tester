@@ -143,12 +143,9 @@ void setup() {
 
 ## 6. Documentos e Entregáveis Disponíveis
 
-- **Esquemático KiCad:** [08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_sch](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_sch)
-- **Layout PCB KiCad:** [08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_pcb](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_pcb)
-- **PDF Técnico do Esquemático:** [08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s-schematic.pdf](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s-schematic.pdf)
-- **PDF Técnico de Montagem (PCB):** [08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s-pcb.pdf](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s-pcb.pdf)
-- **PDF Técnico de Usinagem CNC (B.Cu Espelhado):** [08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s-bcu.pdf](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s-bcu.pdf)
-- **Pasta de Gerbers e Furação LPKF:** [gerber/](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/gerber/)
-- **Render 3D Isométrico:** [render_3d_iso.png](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/render_3d_iso.png)
-- **Render 3D Topo:** [render_3d_top.png](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/render_3d_top.png)
-- **Render 3D Inferior (Cobre B.Cu):** [render_3d_bottom.png](file:///C:/Users/gabyj/VS%20Code/pi-vibration-tester/hardware/boards/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s/render_3d_bottom.png)
+- **Projeto KiCad:** [`08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_pro`](./08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_pro)
+- **Esquemático KiCad:** [`08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_sch`](./08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_sch)
+- **Layout PCB KiCad:** [`08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_pcb`](./08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.kicad_pcb)
+- **PDF do Esquemático (Local):** [`08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.pdf`](./08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.pdf)
+- **PDF do Esquemático (Central):** [`hardware/schematics/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.pdf`](../../schematics/08_esc_lcd_adxl345_buck_buttons_single_v2_30p_s.pdf)
+- **Render 3D Isométrico:** [`render_3d_iso.png`](./render_3d_iso.png)

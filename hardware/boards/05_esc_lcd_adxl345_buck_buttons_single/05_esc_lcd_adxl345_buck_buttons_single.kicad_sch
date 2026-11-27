@@ -2950,6 +2950,12 @@
 		(color 0 0 0 0)
 		(uuid "5b97c432-bf1b-4ab8-99a4-9973105837e3")
 	)
+	(junction
+		(at 31.75 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "91a468aa-f9bd-4951-a9e4-1d52de573004")
+	)
 	(no_connect
 		(at 95.25 129.54)
 		(uuid "0454cfd5-bb52-4856-8275-15128e4c5f56")
@@ -3109,6 +3115,16 @@
 			(type default)
 		)
 		(uuid "16b278c0-652a-4fa9-be66-4eb264e6d06b")
+	)
+	(wire
+		(pts
+			(xy 36.83 50.8) (xy 36.83 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "170b3546-93a7-4e37-a691-9c18bd6d07bf")
 	)
 	(wire
 		(pts
@@ -3292,6 +3308,16 @@
 	)
 	(wire
 		(pts
+			(xy 36.83 44.45) (xy 55.88 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "677a49da-d80b-4350-bd08-b0cb5f85fab8")
+	)
+	(wire
+		(pts
 			(xy 199.39 87.63) (xy 193.04 87.63)
 		)
 		(stroke
@@ -3352,23 +3378,13 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 46.99) (xy 33.02 46.99)
+			(xy 36.83 53.34) (xy 31.75 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "894dba22-d21d-4971-8203-ca40feb3e38c")
-	)
-	(wire
-		(pts
-			(xy 33.02 45.72) (xy 33.02 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8bea9bfe-5e5d-49cd-8fd2-21ace8147bd3")
 	)
 	(wire
 		(pts
@@ -3482,6 +3498,16 @@
 	)
 	(wire
 		(pts
+			(xy 31.75 53.34) (xy 31.75 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aeef7064-0606-40c2-bff3-3f50f53dfb40")
+	)
+	(wire
+		(pts
 			(xy 194.31 125.73) (xy 184.15 125.73)
 		)
 		(stroke
@@ -3509,6 +3535,16 @@
 			(type default)
 		)
 		(uuid "b761b48d-8266-4d81-9986-e761101f24e9")
+	)
+	(wire
+		(pts
+			(xy 31.75 53.34) (xy 31.75 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9a8a901-ba5d-4f82-878f-7dcffeac2210")
 	)
 	(wire
 		(pts
@@ -3559,16 +3595,6 @@
 			(type default)
 		)
 		(uuid "c7476fbc-ba7c-42a4-8e86-4f75b7011bf8")
-	)
-	(wire
-		(pts
-			(xy 38.1 44.45) (xy 55.88 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c82dea33-eb14-4cbd-84c4-70f76206a40f")
 	)
 	(wire
 		(pts
@@ -5497,7 +5523,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 33.02 45.72 0)
+		(at 31.75 52.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5507,7 +5533,7 @@
 		(dnp no)
 		(uuid "902f3585-edcf-45ee-b533-a5598561e5e1")
 		(property "Reference" "#FLG"
-			(at 33.02 43.82 0)
+			(at 31.75 50.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5518,7 +5544,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 33.02 41.91 0)
+			(at 31.75 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5529,7 +5555,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 33.02 45.72 0)
+			(at 31.75 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5540,7 +5566,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 33.02 45.72 0)
+			(at 31.75 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5551,7 +5577,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 33.02 45.72 0)
+			(at 31.75 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5903,7 +5929,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 33.02 49.53 0)
+		(at 31.75 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5913,7 +5939,7 @@
 		(dnp no)
 		(uuid "c8ae2436-b95e-49df-adcc-bade47d4a511")
 		(property "Reference" "#PWR"
-			(at 33.02 46.99 0)
+			(at 31.75 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5924,7 +5950,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 33.02 54.61 0)
+			(at 31.75 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5934,7 +5960,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 33.02 49.53 0)
+			(at 31.75 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5945,7 +5971,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 33.02 49.53 0)
+			(at 31.75 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5956,7 +5982,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 33.02 49.53 0)
+			(at 31.75 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6221,7 +6247,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 43.18 44.45 0)
+		(at 41.91 50.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6231,7 +6257,7 @@
 		(dnp no)
 		(uuid "d560a1a5-fab8-47b0-bd75-0a9a1a4381f6")
 		(property "Reference" "J1"
-			(at 40.894 40.386 0)
+			(at 41.91 47.244 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6241,7 +6267,7 @@
 			)
 		)
 		(property "Value" "Jack P4 / Borne 12V"
-			(at 43.942 50.546 0)
+			(at 42.672 56.896 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6251,7 +6277,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 43.18 44.45 0)
+			(at 41.91 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6262,7 +6288,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 43.18 44.45 0)
+			(at 41.91 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6273,7 +6299,7 @@
 			)
 		)
 		(property "Description" "Entrada de Alimentação 12V DC da Fonte Externa"
-			(at 43.18 44.45 0)
+			(at 41.91 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
