@@ -1,0 +1,63 @@
+** Drc report for 07_esc_lcd_adxl345_buck_buttons_single_v2_30p.kicad_pcb **
+** Created on 2026-11-20T14:49:22 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 15 DRC violations **
+[lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
+    Local override; warning
+    @(102.0000 mm, 46.0000 mm): Footprint H1
+[lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
+    Local override; warning
+    @(188.0000 mm, 46.0000 mm): Footprint H2
+[lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
+    Local override; warning
+    @(102.0000 mm, 117.0000 mm): Footprint H3
+[lib_footprint_mismatch]: O footprint 'MountingHole_3.2mm_M3' não corresponde à cópia na biblioteca 'MountingHole'
+    Local override; warning
+    @(188.0000 mm, 117.0000 mm): Footprint H4
+[lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
+    Local override; warning
+    @(113.0000 mm, 50.2000 mm): Footprint J1
+[lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
+    Local override; warning
+    @(124.0000 mm, 50.2000 mm): Footprint SW1
+[lib_footprint_mismatch]: O footprint 'CP_Radial_D12.5mm_P5.00mm' não corresponde à cópia na biblioteca 'Capacitor_THT'
+    Local override; warning
+    @(125.0000 mm, 63.7000 mm): Footprint C1
+[lib_footprint_issues]: A configuração atual não inclui a biblioteca de footprints 'OBSAT_Footprints'
+    Local override; warning
+    @(158.0000 mm, 58.2000 mm): Footprint VR1
+[lib_footprint_mismatch]: O footprint 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal' não corresponde à cópia na biblioteca 'TerminalBlock_Phoenix'
+    Local override; warning
+    @(189.5000 mm, 60.7800 mm): Footprint J3
+[lib_footprint_issues]: A configuração atual não inclui a biblioteca de footprints 'OBSAT_Footprints'
+    Local override; warning
+    @(144.0000 mm, 90.7000 mm): Footprint U1
+[lib_footprint_mismatch]: O footprint 'PinHeader_1x04_P2.54mm_Horizontal' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(106.5000 mm, 113.7000 mm): Footprint DS1
+[lib_footprint_mismatch]: O footprint 'PinHeader_1x05_P2.54mm_Horizontal' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(126.2200 mm, 113.7000 mm): Footprint JOY1
+[lib_footprint_mismatch]: O footprint 'PinHeader_1x08_P2.54mm_Horizontal' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(146.5000 mm, 113.7000 mm): Footprint U2
+[lib_footprint_mismatch]: O footprint 'PinHeader_1x03_P2.54mm_Horizontal' não corresponde à cópia na biblioteca 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(175.0000 mm, 113.7000 mm): Footprint J2
+[lib_footprint_issues]: A configuração atual não inclui a biblioteca de footprints 'OBSAT_Footprints'
+    Local override; warning
+    @(128.7600 mm, 108.2000 mm): Footprint JMP3
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
