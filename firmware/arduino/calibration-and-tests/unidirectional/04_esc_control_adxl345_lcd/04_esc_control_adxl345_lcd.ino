@@ -7,7 +7,7 @@
  *   - ESP32-WROOM-32 (DevKit V1 - 30 pinos)
  *   - Módulo Acelerômetro ADXL345 (GY-291) via I2C (SDA=21, SCL=22, Addr=0x53)
  *   - Display LCD 16x2 com Módulo I2C PCF8574 (Addr=0x27 ou 0x3F, alimentado em VIN 5V)
- *   - ESC Unidirecional (Sinal PWM no GPIO 18, 1000 us a 2000 us)
+ *   - ESC Unidirecional (Sinal PWM no GPIO 13, 1000 us a 2000 us)
  *   - Módulo Joystick Analógico: VRx=GPIO 34, VRy=GPIO 35 (ADC1), SW=GPIO 32 (PULLUP)
  * =====================================================================================
  */
@@ -28,7 +28,7 @@
 #define LCD_ADDR              0x27 // Se não exibir caracteres, altere para 0x3F
 
 // Pinagem ESP32
-const int PIN_ESC       = 18;  // Saída de sinal PWM da ESC
+const int PIN_ESC       = 13;  // Saída de sinal PWM da ESC (Pino 15 da ESP32 / J2:1 na placa)
 const int PIN_JOY_X     = 34;  // Eixo X do Joystick (ADC1)
 const int PIN_JOY_Y     = 35;  // Eixo Y do Joystick (ADC1)
 const int PIN_JOY_SW    = 32;  // Pushbutton do Joystick (Digital Input PULLUP)

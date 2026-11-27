@@ -20,7 +20,7 @@ O módulo GY-291 possui pinos de seleção de modo e endereço que precisam de a
     GND            ────────────────►  SDO  (Define o endereço I2C como 0x53)
 
  [ Conexões da ESC mantidas do teste anterior: ]
-    GPIO 18 (p9)  ────────────────►  Fio fino Amarelo/Branco (Sinal PWM)
+    GPIO 13 (p15) ────────────────►  Fio fino Amarelo/Branco (Sinal PWM)
     GND           ────────────────►  Fio fino Preto/Marrom (GND de sinal)
     (Isolado)     ────────────────   Fio fino Vermelho da ESC (BEC 5V cortado/isolado)
     Fonte 12V     ────────────────►  Cabos grossos da ESC (Vermelho no +, Preto no -)

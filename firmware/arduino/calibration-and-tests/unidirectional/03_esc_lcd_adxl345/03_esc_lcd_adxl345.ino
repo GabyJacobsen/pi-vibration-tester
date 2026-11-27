@@ -15,7 +15,7 @@
 LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
 
 // --- LIMITES DA ESC UNIDIRECIONAL ---
-const int ESC_PIN   = 18;       // GPIO ligado ao sinal PWM da ESC
+const int ESC_PIN   = 13;       // GPIO ligado ao sinal PWM da ESC (GPIO 13 / Pino 15 na placa)
 const int MIN_PULSE = 1000;     // 1000 us = 0% (Motor parado)
 const int MAX_PULSE = 2000;     // 2000 us = 100% rotação
 

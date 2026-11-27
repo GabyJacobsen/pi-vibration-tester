@@ -9,7 +9,7 @@
 #define ADXL345_DATAX0        0x32
 
 // Constantes de controle da ESC Unidirecional
-const int ESC_PIN   = 18;       // GPIO ligado ao fio fino de sinal da ESC
+const int ESC_PIN   = 13;       // GPIO ligado ao sinal PWM da ESC (GPIO 13 / Pino 15 na placa)
 const int MIN_PULSE = 1000;     // 1000 us = Motor parado (0%)
 const int MAX_PULSE = 2000;     // 2000 us = Rotação máxima (100%)
 

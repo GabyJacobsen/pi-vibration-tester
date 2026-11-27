@@ -11,7 +11,7 @@ Documentação técnica do firmware para acionamento e controle dos motores brus
 * **Microcontrolador Alvo:** ESP32-WROOM-32 (ESP32 DevKit V1)
 * **Frequência de Pulso ESC:** 50 Hz (período de 20 ms)
 * **Faixa de Trabalho do Pulso:** 1000 µs (0% / parado) a 2000 µs (100% / ~14.000 RPM a 233 Hz)
-* **Pino de Saída PWM:** GPIO 18 (ligado em paralelo ao sinal dos dois ESCs)
+* **Pino de Saída PWM:** GPIO 13 (Pino 15 da ESP32 / J2:1 na placa física)
 * **Taxa de Comunicação Serial:** 115200 baud
 
 
@@ -126,7 +126,7 @@ Para verificar a saúde do microcontrolador sem carregar códigos complexos:
                                    ▼
  [ ESP32-WROOM ]             [ ESCs 1 e 2 ] ═══════════ (3 Fases) ════► [ 2x Motores BLDC ]
     GND          ───────────► Fios FINOS Pretos/Marrons (GND)
-    GPIO 18      ───────────► Fios FINOS Brancos/Amarelos (Sinal PWM em paralelo)
+    GPIO 13      ───────────► Fios FINOS Brancos/Amarelos (Sinal PWM em paralelo)
    (NÃO LIGAR)                Fio FINO Vermelho do ESC 2 ─────────────► [ISOLADO COM FITA]
 ```
 
