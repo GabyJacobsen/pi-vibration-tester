@@ -11,7 +11,10 @@ O projeto está configurado com múltiplos ambientes no `platformio.ini`, permit
 | Ambiente (`env`) | Arquivo Fonte | Descrição | Equivalente Arduino IDE |
 | :--- | :--- | :--- | :--- |
 | **`01_esc_unidirectional`** | `src/01_esc_unidirectional.cpp` | Ensaio 01: Controle de RPM do ESC Unidirecional (1000–2000 µs) via Serial | [`01_esc_unidirectional.ino`](../arduino/calibration-and-tests/unidirectional/01_esc_unidirectional/01_esc_unidirectional.ino) |
-| **`02_esc_unidirectional_adxl345`** *(Padrão)* | `src/02_esc_unidirectional_adxl345.cpp` | Ensaio 02: Controle PWM + Leitura I2C do ADXL345 (Freq. Hz e Aceleração Pico g) | [`02_esc_unidirectional_adxl345.ino`](../arduino/calibration-and-tests/unidirectional/02_esc_unidirectional_adxl345/02_esc_unidirectional_adxl345.ino) |
+| **`02_esc_unidirectional_adxl345`** | `src/02_esc_unidirectional_adxl345.cpp` | Ensaio 02: Controle PWM + Leitura I2C do ADXL345 (Freq. Hz e Aceleração Pico g) | [`02_esc_unidirectional_adxl345.ino`](../arduino/calibration-and-tests/unidirectional/02_esc_unidirectional_adxl345/02_esc_unidirectional_adxl345.ino) |
+| **`03_esc_lcd_adxl345`** | `src/03_esc_lcd_adxl345.cpp` | Ensaio 03: Controle PWM + ADXL345 + Display LCD 16x2 I2C | [`03_esc_lcd_adxl345.ino`](../arduino/calibration-and-tests/unidirectional/03_esc_lcd_adxl345/03_esc_lcd_adxl345.ino) |
+| **`04_esc_control_adxl345_lcd`** | `src/04_esc_control_adxl345_lcd.cpp` | Ensaio 04: Malha Fechada + LCD 16x2 + Joystick IHM | [`04_esc_control_adxl345_lcd.ino`](../arduino/calibration-and-tests/unidirectional/04_esc_control_adxl345_lcd/04_esc_control_adxl345_lcd.ino) |
+| **`05_main_web_controller`** *(Padrão)* | `src/05_main_web_controller.cpp` | Ensaio 05 (Principal): Malha Fechada + LCD 16x2 + Plataforma Web Dual-Core | [`main_controller.ino`](../arduino/main_controller/main_controller.ino) |
 
 ---
 
@@ -24,7 +27,10 @@ firmware/platformio/
 ├── lib/                                   # Bibliotecas locais do projeto
 ├── src/
 │   ├── 01_esc_unidirectional.cpp          # Código-fonte do Ensaio 01
-│   └── 02_esc_unidirectional_adxl345.cpp  # Código-fonte do Ensaio 02
+│   ├── 02_esc_unidirectional_adxl345.cpp  # Código-fonte do Ensaio 02
+│   ├── 03_esc_lcd_adxl345.cpp             # Código-fonte do Ensaio 03
+│   ├── 04_esc_control_adxl345_lcd.cpp     # Código-fonte do Ensaio 04
+│   └── 05_main_web_controller.cpp         # Código-fonte do Ensaio 05 (Principal)
 ├── test/                                  # Testes unitários (opcional)
 ├── platformio.ini                         # Configuração de build multi-ambiente
 └── README.md                              # Este guia de operação
