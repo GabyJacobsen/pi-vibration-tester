@@ -13,7 +13,7 @@
  *
  * Hardware (Placa V2):
  *   - ESP32-WROOM-32
- *   - ADXL345 (GY-291) via I2C (SDA=21, SCL=22, Addr=0x53)
+ *   - ADXL345 (GY-291) via I2C (SDA=26, SCL=25, Addr=0x53)
  *   - Display LCD 16x2 I2C PCF8574 (Addr=0x27 ou 0x3F)
  *   - ESC Unidirecional (Sinal PWM no GPIO 13, 1000 us a 2000 us)
  *   - Módulo Joystick Analógico: VRx=GPIO 34, VRy=GPIO 35 (ADC1), SW=GPIO 32 (PULLUP)
@@ -39,6 +39,8 @@
 #define LCD_ADDR              0x27 // Se não exibir caracteres, altere para 0x3F
 
 // Pinagem Oficial da Placa V2
+const int PIN_I2C_SDA   = 26;  // Barramento I2C SDA (ADXL345 + LCD)
+const int PIN_I2C_SCL   = 25;  // Barramento I2C SCL (ADXL345 + LCD)
 const int PIN_ESC       = 13;  // Saída de sinal PWM da ESC (GPIO 13)
 const int PIN_JOY_X     = 34;  // Eixo X do Joystick (ADC1)
 const int PIN_JOY_Y     = 35;  // Eixo Y do Joystick (ADC1)
@@ -571,7 +573,7 @@ void setup() {
   Serial.println("=======================================================");
 
   // 1. Configuração I2C na ESP32 (400 kHz Fast-Mode)
-  Wire.begin(21, 22);
+  Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
   Wire.setClock(400000);
 
   // 2. Inicialização do Display LCD
