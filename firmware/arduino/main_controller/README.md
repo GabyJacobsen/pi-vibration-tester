@@ -21,8 +21,9 @@ Versão Arduino IDE equivalente ao [`05_main_web_controller.cpp`](../../platform
 ```text
 firmware/arduino/main_controller/
 ├── main_controller.ino   # Sketch principal (Core 1: FSM LCD, Joystick, ADXL345 1 kHz, ESC PWM)
+├── vibration_control.h   # FFT Radix-2 em tempo real (256 pts) + Controlador 2-DOF + Slew-Rate Limiter
 ├── vibration_buffers.h   # Gravação em RAM de série temporal e janela 1 kHz p/ FFT
-├── web_server.h          # Core 0: Wi-Fi AP+STA, Captive Portal DNS, mDNS, API REST
+├── web_server.h          # Core 0: Wi-Fi AP+STA, Captive Portal DNS, mDNS, API REST (Mailbox)
 └── web_page.h            # Interface SPA embarcada
 ```
 > ⚠️ **Lembrete Arduino IDE:** Abra o arquivo [`main_controller.ino`](./main_controller.ino) dentro da pasta `main_controller/` (requer as bibliotecas `ESP32Servo` e `LiquidCrystal_I2C`).

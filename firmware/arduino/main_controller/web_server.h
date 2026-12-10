@@ -37,11 +37,13 @@ extern volatile bool  sensorWatchdogFalha;
 extern VibrationDataRecorder dataRecorder;
 
 extern bool estaExecutandoEnsaio();
-extern String obterEstadoFsmString();
-extern String obterModoAtivoString();
-extern void iniciarEnsaioViaWeb(const String &modo, int freq, int duracao);
-extern void acionarParadaEmergencia(bool falhaSensor);
-extern void resetarEmergenciaViaWeb();
+extern const char* obterEstadoFsmString();
+extern const char* obterModoAtivoString();
+
+// Comandos thread-safe (Core 0 -> Mailbox -> Core 1): nunca acessam ESC/FSM direto do Core 0
+extern void solicitarInicioViaWeb(const String &modo, int freq, int duracao);
+extern void solicitarEstopViaWeb();
+extern void solicitarResetViaWeb();
 
 static WebServer webServer(80);
 static DNSServer dnsServer;
@@ -88,9 +90,9 @@ static void configurarRotasWeb() {
       remainingTimeSec,
       targetTimeSec,
       targetFreq,
-      obterModoAtivoString().c_str(),
+      obterModoAtivoString(),
       running ? "true" : "false",
-      obterEstadoFsmString().c_str(),
+      obterEstadoFsmString(),
       ESP.getFreeHeap(),
       staIpStr.c_str(),
       joystickHabilitado ? "true" : "false",
@@ -102,7 +104,7 @@ static void configurarRotasWeb() {
 
   // Rearme da Bancada / Sair de Parada de Emergência (E-STOP -> PRONTA)
   webServer.on("/api/reset", HTTP_GET, []() {
-    resetarEmergenciaViaWeb();
+    solicitarResetViaWeb();
     webServer.send(200, "application/json", "{\"status\":\"ok\",\"msg\":\"Bancada rearmada e pronta para operacao.\"}");
   });
 
@@ -123,7 +125,7 @@ static void configurarRotasWeb() {
     webServer.send(200, "application/json", resp);
   });
 
-  // Disparo de Ensaio Remoto
+  // Disparo de Ensaio Remoto (via mailbox segura para o Core 1)
   webServer.on("/api/start", HTTP_GET, []() {
     if (!webServer.hasArg("mode")) {
       webServer.send(400, "application/json", "{\"error\":\"Parametro mode ausente\"}");
@@ -133,13 +135,13 @@ static void configurarRotasWeb() {
     int f = webServer.hasArg("freq") ? webServer.arg("freq").toInt() : 230;
     int t = webServer.hasArg("time") ? webServer.arg("time").toInt() : 60;
 
-    iniciarEnsaioViaWeb(m, f, t);
+    solicitarInicioViaWeb(m, f, t);
     webServer.send(200, "application/json", "{\"status\":\"ok\",\"msg\":\"Ensaio iniciado via Web\"}");
   });
 
   // Parada de Emergência (E-STOP)
   webServer.on("/api/estop", HTTP_GET, []() {
-    acionarParadaEmergencia(false);
+    solicitarEstopViaWeb();
     webServer.send(200, "application/json", "{\"status\":\"ok\",\"msg\":\"E-STOP acionado (1000 us)\"}");
   });
 
