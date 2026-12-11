@@ -979,10 +979,6 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
                 <input type="checkbox" id="chkFastSim" style="width:16px; height:16px;">
                 <span>Ensaio Rápido (6s)</span>
               </label>
-              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.84rem; color:var(--text);" title="Mantenha desmarcado se o joystick físico estiver desconectado ou com mau contato">
-                <input type="checkbox" id="chkJoyEnabled" style="width:16px; height:16px;" onchange="atualizarConfigHardware()">
-                <span>Joystick Físico Ativo</span>
-              </label>
               <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.84rem; color:var(--text);" title="Desmarque caso queira testar a interface com a fonte 12V do motor desligada">
                 <input type="checkbox" id="chkWdEnabled" style="width:16px; height:16px;" checked onchange="atualizarConfigHardware()">
                 <span>Watchdog do Sensor ADXL345</span>
@@ -1473,12 +1469,11 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
   }
 
   function atualizarConfigHardware() {
-    const joy = document.getElementById('chkJoyEnabled').checked ? 1 : 0;
     const wd = document.getElementById('chkWdEnabled').checked ? 1 : 0;
-    fetch(`/api/hw-config?joy=${joy}&wd=${wd}`)
+    fetch(`/api/hw-config?wd=${wd}`)
       .then(r => r.json())
       .then(d => {
-        showToast(`Hardware atualizado: Joystick ${d.joyEnabled ? 'Ativo' : 'Desativado'} | Watchdog ${d.wdEnabled ? 'Ativo' : 'Desativado'}`);
+        showToast(`Hardware atualizado: Watchdog ${d.wdEnabled ? 'Ativo' : 'Desativado'}`);
       })
       .catch(() => {});
   }
@@ -1876,9 +1871,6 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
       estopBanner.style.display = 'none';
     }
 
-    if (typeof d.joyEnabled === 'boolean') {
-      document.getElementById('chkJoyEnabled').checked = d.joyEnabled;
-    }
     if (typeof d.wdEnabled === 'boolean') {
       document.getElementById('chkWdEnabled').checked = d.wdEnabled;
     }

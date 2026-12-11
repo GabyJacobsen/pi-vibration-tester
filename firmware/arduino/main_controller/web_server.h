@@ -31,7 +31,6 @@ extern volatile int   pulsoAtualPWM;
 extern volatile int   remainingTimeSec;
 extern volatile int   targetFreq;
 extern volatile int   targetTimeSec;
-extern volatile bool  joystickHabilitado;
 extern volatile bool  watchdogSensorHabilitado;
 extern volatile bool  sensorWatchdogFalha;
 extern VibrationDataRecorder dataRecorder;
@@ -78,7 +77,7 @@ static void configurarRotasWeb() {
       "{\"freq\":%.1f,\"setpoint\":%.1f,\"gx\":%.2f,\"gy\":%.2f,\"gz\":%.2f,"
       "\"pwm\":%d,\"remaining\":%d,\"targetTime\":%d,\"targetFreq\":%d,"
       "\"mode\":\"%s\",\"running\":%s,\"stateStr\":\"%s\",\"heap\":%u,\"staIp\":\"%s\","
-      "\"joyEnabled\":%s,\"wdEnabled\":%s,\"wdFault\":%s}",
+      "\"wdEnabled\":%s,\"wdFault\":%s}",
       freqMedidaHz,
       setpointDinamicoHz,
       curGX,
@@ -93,7 +92,6 @@ static void configurarRotasWeb() {
       obterEstadoFsmString().c_str(),
       ESP.getFreeHeap(),
       staIpStr.c_str(),
-      joystickHabilitado ? "true" : "false",
       watchdogSensorHabilitado ? "true" : "false",
       sensorWatchdogFalha ? "true" : "false"
     );
@@ -106,18 +104,14 @@ static void configurarRotasWeb() {
     webServer.send(200, "application/json", "{\"status\":\"ok\",\"msg\":\"Bancada rearmada e pronta para operacao.\"}");
   });
 
-  // Configuração em tempo real do Joystick Físico e do Watchdog do Sensor
+  // Configuração em tempo real do Watchdog do Sensor
   webServer.on("/api/hw-config", HTTP_GET, []() {
-    if (webServer.hasArg("joy")) {
-      joystickHabilitado = (webServer.arg("joy").toInt() != 0);
-    }
     if (webServer.hasArg("wd")) {
       watchdogSensorHabilitado = (webServer.arg("wd").toInt() != 0);
     }
-    char resp[140];
+    char resp[100];
     snprintf(resp, sizeof(resp),
-      "{\"status\":\"ok\",\"joyEnabled\":%s,\"wdEnabled\":%s}",
-      joystickHabilitado ? "true" : "false",
+      "{\"status\":\"ok\",\"wdEnabled\":%s}",
       watchdogSensorHabilitado ? "true" : "false"
     );
     webServer.send(200, "application/json", resp);

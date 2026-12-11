@@ -97,7 +97,6 @@ volatile FsmState currentState = STATE_BOOT_SPLASH;
 volatile CustomMode currentCustomMode = MODE_FIXA;
 volatile bool modoObsatAtivo = true;
 volatile bool disparadoViaWeb = false;
-volatile bool joystickHabilitado = false;       // Inicia desativado para operar pelo celular com jumpers desconectados
 volatile bool watchdogSensorHabilitado = true;  // Pode ser desativado via Web para testes a seco (sem motor 12V)
 
 // Instâncias de Periféricos e Gravador de Buffers
@@ -114,6 +113,7 @@ int finishSel = 0;           // 0: [NOVO], 1: [RELAT]
 int focusRow = 0;            // 0: Linha superior (valor), 1: Linha inferior (botões)
 int buttonNavSel = 1;        // 0: [◄], 1: [►]
 bool joyLocked = false;
+bool btnLocked = false;
 volatile bool precisaAtualizarLCD = true;
 
 // Parâmetros do Ensaio
@@ -272,17 +272,21 @@ void processarAmostragemInercial() {
 // 4. CAMADA DE ENTRADA DO JOYSTICK COM FILTRO DE ZONA MORTA
 // =====================================================================================
 JoyAction lerJoystick() {
-  if (!joystickHabilitado) {
-    return ACT_NONE;
-  }
-
   int x = analogRead(PIN_JOY_X);
   int y = analogRead(PIN_JOY_Y);
   bool click = (digitalRead(PIN_JOY_SW) == LOW);
 
+  if (btnLocked) {
+    if (!click) {
+      btnLocked = false;
+    }
+    return ACT_NONE;
+  }
+
   if (click) {
     delay(25);
     if (digitalRead(PIN_JOY_SW) == LOW) {
+      btnLocked = true;
       return ACT_CLICK;
     }
   }
@@ -686,7 +690,7 @@ void loop() {
   JoyAction acao = lerJoystick();
 
   if (currentState == STATE_TEST_RUNNING) {
-    if (acao != ACT_NONE) {
+    if (acao == ACT_CLICK) {
       acionarParadaEmergencia(false);
     }
   } else {
@@ -855,6 +859,7 @@ void loop() {
 
       case STATE_EMERGENCY_STOP:
         if (acao == ACT_CLICK) {
+          sensorWatchdogFalha = false;
           currentState = STATE_MENU_MAIN;
           precisaAtualizarLCD = true;
         }

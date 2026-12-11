@@ -45,7 +45,6 @@ class BenchSimulator:
         self.sta_ssid = "IFSC-Academico"
         self.sta_ip = "Desconectado"
         self.webhook_url = ""
-        self.joy_enabled = False
         self.wd_enabled = True
         self.wd_fault = False
         self.last_dataset = self._generate_dataset("OBSAT", 230.0, 60)
@@ -286,7 +285,6 @@ class ESP32MockHandler(BaseHTTPRequestHandler):
                 "stateStr": SIM.state_str,
                 "heap": 274432,
                 "staIp": SIM.sta_ip,
-                "joyEnabled": SIM.joy_enabled,
                 "wdEnabled": SIM.wd_enabled,
                 "wdFault": SIM.wd_fault
             })
@@ -298,13 +296,10 @@ class ESP32MockHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/hw-config":
-            if "joy" in query:
-                SIM.joy_enabled = (int(query["joy"][0]) != 0)
             if "wd" in query:
                 SIM.wd_enabled = (int(query["wd"][0]) != 0)
             self._send_json({
                 "status": "ok",
-                "joyEnabled": SIM.joy_enabled,
                 "wdEnabled": SIM.wd_enabled
             })
             return
