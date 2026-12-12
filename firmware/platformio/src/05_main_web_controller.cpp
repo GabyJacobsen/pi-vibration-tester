@@ -301,10 +301,11 @@ JoyAction lerJoystick() {
     return ACT_NONE;
   }
 
-  if (x > JOY_THRESHOLD_HIGH) { joyLocked = true; return ACT_RIGHT; }
-  if (x < JOY_THRESHOLD_LOW)  { joyLocked = true; return ACT_LEFT;  }
-  if (y > JOY_THRESHOLD_HIGH) { joyLocked = true; return ACT_DOWN;  }
-  if (y < JOY_THRESHOLD_LOW)  { joyLocked = true; return ACT_UP;    }
+  // Mapeamento invertido (180 graus): módulo montado com o terminal para o lado direito
+  if (x > JOY_THRESHOLD_HIGH) { joyLocked = true; return ACT_LEFT;  }
+  if (x < JOY_THRESHOLD_LOW)  { joyLocked = true; return ACT_RIGHT; }
+  if (y > JOY_THRESHOLD_HIGH) { joyLocked = true; return ACT_UP;    }
+  if (y < JOY_THRESHOLD_LOW)  { joyLocked = true; return ACT_DOWN;  }
 
   return ACT_NONE;
 }
