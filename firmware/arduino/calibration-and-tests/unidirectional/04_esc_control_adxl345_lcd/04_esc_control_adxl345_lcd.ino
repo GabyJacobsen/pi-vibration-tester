@@ -3,9 +3,9 @@
  * PROJETO INTEGRADOR ELETROMECÂNICO - IFSC / AD ASTRA
  * BANCADA INERCIAL DE VIBRAÇÃO PARAMETRIZÁVEL (0 a 233 Hz) - OBSAT
  * 
- * Hardware:
+ * Hardware (Placa V2):
  *   - ESP32-WROOM-32 (DevKit V1 - 30 pinos)
- *   - Módulo Acelerômetro ADXL345 (GY-291) via I2C (SDA=21, SCL=22, Addr=0x53)
+ *   - Módulo Acelerômetro ADXL345 (GY-291) via I2C (SDA=26, SCL=25, Addr=0x53)
  *   - Display LCD 16x2 com Módulo I2C PCF8574 (Addr=0x27 ou 0x3F, alimentado em VIN 5V)
  *   - ESC Unidirecional (Sinal PWM no GPIO 13, 1000 us a 2000 us)
  *   - Módulo Joystick Analógico: VRx=GPIO 34, VRy=GPIO 35 (ADC1), SW=GPIO 32 (PULLUP)
@@ -27,8 +27,10 @@
 
 #define LCD_ADDR              0x27 // Se não exibir caracteres, altere para 0x3F
 
-// Pinagem ESP32
-const int PIN_ESC       = 13;  // Saída de sinal PWM da ESC (Pino 15 da ESP32 / J2:1 na placa)
+// Pinagem Oficial da Placa V2
+const int PIN_I2C_SDA   = 26;  // Barramento I2C SDA (ADXL345 + LCD)
+const int PIN_I2C_SCL   = 25;  // Barramento I2C SCL (ADXL345 + LCD)
+const int PIN_ESC       = 13;  // Saída de sinal PWM da ESC (GPIO 13)
 const int PIN_JOY_X     = 34;  // Eixo X do Joystick (ADC1)
 const int PIN_JOY_Y     = 35;  // Eixo Y do Joystick (ADC1)
 const int PIN_JOY_SW    = 32;  // Pushbutton do Joystick (Digital Input PULLUP)
@@ -105,6 +107,7 @@ int finishSel = 0;           // 0: [NOVO], 1: [RELAT]
 int focusRow = 0;            // 0: Linha superior (valor), 1: Linha inferior (botões)
 int buttonNavSel = 1;        // 0: [◄], 1: [►]
 bool joyLocked = false;
+bool btnLocked = false;
 bool precisaAtualizarLCD = true;
 
 // Parâmetros do Ensaio
@@ -198,10 +201,19 @@ JoyAction lerJoystick() {
   int y = analogRead(PIN_JOY_Y);
   bool click = (digitalRead(PIN_JOY_SW) == LOW);
 
-  // E-STOP imediato com o clique
+  if (btnLocked) {
+    if (!click) {
+      btnLocked = false;
+    }
+    return ACT_NONE;
+  }
+
   if (click) {
-    delay(20); // Debounce de transição mecânica
-    return ACT_CLICK;
+    delay(25); // Debounce de transição mecânica
+    if (digitalRead(PIN_JOY_SW) == LOW) {
+      btnLocked = true;
+      return ACT_CLICK;
+    }
   }
 
   // Trava para evitar disparos repetidos por vibração da mesa
@@ -213,10 +225,11 @@ JoyAction lerJoystick() {
     return ACT_NONE;
   }
 
-  if (x > JOY_THRESHOLD_HIGH) { joyLocked = true; return ACT_RIGHT; }
-  if (x < JOY_THRESHOLD_LOW)  { joyLocked = true; return ACT_LEFT;  }
-  if (y > JOY_THRESHOLD_HIGH) { joyLocked = true; return ACT_DOWN;  }
-  if (y < JOY_THRESHOLD_LOW)  { joyLocked = true; return ACT_UP;    }
+  // Mapeamento invertido (180 graus): módulo montado com o terminal para o lado direito
+  if (x > JOY_THRESHOLD_HIGH) { joyLocked = true; return ACT_LEFT;  }
+  if (x < JOY_THRESHOLD_LOW)  { joyLocked = true; return ACT_RIGHT; }
+  if (y > JOY_THRESHOLD_HIGH) { joyLocked = true; return ACT_UP;    }
+  if (y < JOY_THRESHOLD_LOW)  { joyLocked = true; return ACT_DOWN;  }
 
   return ACT_NONE;
 }
@@ -509,7 +522,7 @@ void setup() {
   Serial.println("=======================================================");
 
   // 1. Configuração I2C na ESP32 (400 kHz Fast-Mode)
-  Wire.begin(21, 22);
+  Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
   Wire.setClock(400000);
 
   // 2. Inicialização do Display LCD
@@ -614,8 +627,8 @@ void loop() {
   JoyAction acao = lerJoystick();
 
   if (currentState == STATE_TEST_RUNNING) {
-    // Parada de Emergência ativa: Qualquer comando com o motor ligado corta o PWM
-    if (acao != ACT_NONE) {
+    // Parada de Emergência ativa via clique no botão do joystick (evita disparo por vibração nos eixos)
+    if (acao == ACT_CLICK) {
       acionarParadaEmergencia(false);
     }
   } else {
@@ -785,6 +798,7 @@ void loop() {
 
       case STATE_EMERGENCY_STOP:
         if (acao == ACT_CLICK) {
+          sensorWatchdogFalha = false;
           currentState = STATE_MENU_MAIN;
           precisaAtualizarLCD = true;
         }
