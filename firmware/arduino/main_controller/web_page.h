@@ -857,7 +857,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
         <div class="card">
           <div class="kpi-title">Pulso PWM da ESC</div>
           <div class="kpi-val" id="dashPWM" style="font-size:1.4rem;">1000 µs</div>
-          <div class="kpi-sub">Faixa segura: 1000 a 1750 µs (GPIO 13)</div>
+          <div class="kpi-sub">Malha aberta validada: 1250 a 1400 µs (25%–40% • GPIO 13)</div>
         </div>
         <div class="card">
           <div class="kpi-title">Decomposição Lateral (X / Y)</div>
@@ -938,19 +938,19 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
             <div class="mode-card" id="modeCardFIXA" onclick="selectMode('FIXA')">
               <span class="mode-tag" style="background:rgba(29,99,184,0.18); color:var(--primary-bright);">CUSTOM</span>
               <h3 style="font-size:1.02rem; margin-bottom:4px;">Frequência Fixa</h3>
-              <p style="color:var(--text-muted); font-size:0.81rem;">Permite parametrizar a frequência alvo (10–250 Hz) e o tempo de exposição.</p>
+              <p style="color:var(--text-muted); font-size:0.81rem;">Permite parametrizar a frequência alvo (10–230 Hz / 25%–40% PWM) e o tempo de exposição.</p>
             </div>
 
             <div class="mode-card" id="modeCardRAMPA" onclick="selectMode('RAMPA')">
               <span class="mode-tag" style="background:var(--warning-bg); color:var(--warning);">VARREDURA</span>
               <h3 style="font-size:1.02rem; margin-bottom:4px;">Rampa Progressiva</h3>
-              <p style="color:var(--text-muted); font-size:0.81rem;">Varredura 70% subida (20 Hz até Fmáx) e 30% desaceleração controlada.</p>
+              <p style="color:var(--text-muted); font-size:0.81rem;">Varredura 70% subida (25% até PWM alvo) e 30% desaceleração controlada até 25%.</p>
             </div>
 
             <div class="mode-card" id="modeCardRANDOM" onclick="selectMode('RANDOM')">
               <span class="mode-tag" style="background:var(--danger-bg); color:var(--adastra-red);">MULTIPATAMAR</span>
               <h3 style="font-size:1.02rem; margin-bottom:4px;">Degraus (Random)</h3>
-              <p style="color:var(--text-muted); font-size:0.81rem;">Saltos automáticos a cada 5s entre 7 patamares (40 a 230 Hz).</p>
+              <p style="color:var(--text-muted); font-size:0.81rem;">Saltos automáticos a cada 5s entre 7 patamares na faixa validada (25% a 40% PWM).</p>
             </div>
           </div>
 
@@ -958,9 +958,9 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px;">
               <div class="form-group">
                 <label>Frequência Alvo: <b id="valFreqSlider" style="color:var(--primary-bright); font-size:0.95rem;">230</b> Hz</label>
-                <input type="range" min="10" max="250" step="5" value="230" id="sliderFreq" oninput="document.getElementById('valFreqSlider').innerText = this.value">
+                <input type="range" min="10" max="230" step="5" value="230" id="sliderFreq" oninput="document.getElementById('valFreqSlider').innerText = this.value">
                 <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:4px;">
-                  <span>10 Hz</span><span>130 Hz</span><span>230 Hz (OBSAT)</span><span>250 Hz</span>
+                  <span>10 Hz (25%)</span><span>120 Hz (32.5%)</span><span>230 Hz (40% OBSAT)</span>
                 </div>
               </div>
               <div class="form-group">
@@ -979,8 +979,8 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
                 <input type="checkbox" id="chkFastSim" style="width:16px; height:16px;">
                 <span>Ensaio Rápido (6s)</span>
               </label>
-              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.84rem; color:var(--text);" title="Desmarque caso queira testar a interface com a fonte 12V do motor desligada">
-                <input type="checkbox" id="chkWdEnabled" style="width:16px; height:16px;" checked onchange="atualizarConfigHardware()">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.84rem; color:var(--text);" title="Opcional em malha aberta: corta o motor caso não haja sinal do acelerômetro por 3s">
+                <input type="checkbox" id="chkWdEnabled" style="width:16px; height:16px;" onchange="atualizarConfigHardware()">
                 <span>Watchdog do Sensor ADXL345</span>
               </label>
             </div>

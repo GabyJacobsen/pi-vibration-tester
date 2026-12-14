@@ -1,19 +1,27 @@
 /*
  * =====================================================================================
  * PROJETO INTEGRADOR ELETROMECÂNICO - IFSC / AD ASTRA
- * BANCADA INERCIAL DE VIBRAÇÃO PARAMETRIZÁVEL (0 a 233 Hz) - OBSAT
+ * BANCADA INERCIAL DE VIBRAÇÃO PARAMETRIZÁVEL (0 a 230 Hz) - OBSAT
  *
- * Arquivo: 05_main_web_controller.cpp (Baseado no Ensaio 04 + Plataforma Web Dual-Core)
+ * Arquivo: 06_main_web_controller.cpp / main_controller.ino (Malha Aberta Validada v4.0)
  *
  * Arquitetura Modular:
- *   - 05_main_web_controller.cpp (Core 1): FSM LCD 16x2, Joystick, ADXL345 1 kHz, ESC PWM
+ *   - 06_main_web_controller.cpp (Core 1): FSM LCD 16x2, Joystick, ADXL345 1 kHz, ESC PWM
  *   - vibration_buffers.h: Gravação em RAM da série temporal e janela 1 kHz p/ FFT no navegador
  *   - web_server.h (Core 0): Wi-Fi AP+STA, Captive Portal DNS, mDNS, API REST e Nuvem
  *   - web_page.h: Interface SPA Ad Astra + IFSC (Dark/Light Mode + FFT Radix-2 em JS)
  *
+ * Controle em Malha Aberta Validado em Bancada:
+ *   - Faixa de frequência alvo: 10 Hz a 230 Hz (limitada a 230 Hz no display e na Web)
+ *   - Faixa operacional de PWM: 25% (1250 us, mínimo p/ rotação) a 40% (1400 us, ~230 Hz)
+ *   - OBSAT (230 Hz / 60s): opera diretamente em 40% (1400 us)
+ *   - FIXA (10 a 230 Hz): mapeamento linear entre 25% (1250 us) e 40% (1400 us)
+ *   - RAMPA: subida suave de 25% até o PWM alvo em 70% do tempo e descida suave nos 30% finais
+ *   - RANDOM: 7 degraus discretos na faixa validada (25% a 40% em passos de 2,5%) a cada 5s
+ *
  * Hardware (Placa V2):
  *   - ESP32-WROOM-32
- *   - ADXL345 (GY-291) via I2C (SDA=21, SCL=22, Addr=0x53)
+ *   - ADXL345 (GY-291) via I2C (SDA=26, SCL=25, Addr=0x53)
  *   - Display LCD 16x2 I2C PCF8574 (Addr=0x27 ou 0x3F)
  *   - ESC Unidirecional (Sinal PWM no GPIO 13, 1000 us a 2000 us)
  *   - Módulo Joystick Analógico: VRx=GPIO 34, VRy=GPIO 35 (ADC1), SW=GPIO 32 (PULLUP)
@@ -28,7 +36,7 @@
 #include "web_server.h"
 
 // =====================================================================================
-// 1. CONFIGURAÇÕES DE HARDWARE E CONSTANTES FÍSICAS
+// 1. CONFIGURAÇÕES DE HARDWARE E CONSTANTES FÍSICAS (PLACA V2)
 // =====================================================================================
 #define ADXL345_ADDR          0x53
 #define ADXL345_BW_RATE       0x2C
@@ -39,15 +47,22 @@
 #define LCD_ADDR              0x27 // Se não exibir caracteres, altere para 0x3F
 
 // Pinagem Oficial da Placa V2
+const int PIN_I2C_SDA   = 26;  // Barramento I2C SDA (ADXL345 + LCD)
+const int PIN_I2C_SCL   = 25;  // Barramento I2C SCL (ADXL345 + LCD)
 const int PIN_ESC       = 13;  // Saída de sinal PWM da ESC (GPIO 13)
 const int PIN_JOY_X     = 34;  // Eixo X do Joystick (ADC1)
 const int PIN_JOY_Y     = 35;  // Eixo Y do Joystick (ADC1)
 const int PIN_JOY_SW    = 32;  // Pushbutton do Joystick (Digital Input PULLUP)
 
-// Parâmetros da ESC Unidirecional
-const int MIN_PULSE     = 1000; // 1000 us = Motor parado (repouso)
-const int START_PULSE   = 1080; // Pulso mínimo para vencer a inércia do rotor
-const int MAX_PULSE_SEG = 1750; // Teto de segurança para evitar sobrecorrente na bancada
+// Parâmetros Validados da ESC Unidirecional em Malha Aberta
+const int MIN_PULSE     = 1000; // 1000 us (0%)  = Motor parado (repouso / E-STOP)
+const int PWM_MIN_OPER  = 1250; // 1250 us (25%) = PWM mínimo para vencer a inércia e girar
+const int PWM_MAX_OPER  = 1400; // 1400 us (40%) = PWM validado em ~230 Hz com ótima amplitude
+const int MAX_PULSE_ESC = 2000; // 2000 us (100%)= Limite físico de calibração do sinal servo
+
+// Faixa de Frequência Selecionável e Limite Exibido no Display
+const int FREQ_MIN_ALVO = 10;   // Frequência mínima selecionável (mapeada para 25% / 1250 us)
+const int FREQ_MAX_ALVO = 230;  // Limite máximo (OBSAT 230 Hz = 40% / 1400 us)
 
 // Limiares e Zona Morta do Joystick (ADC 12 bits: 0 a 4095)
 const int JOY_THRESHOLD_LOW  = 1000;
@@ -97,7 +112,8 @@ volatile FsmState currentState = STATE_BOOT_SPLASH;
 volatile CustomMode currentCustomMode = MODE_FIXA;
 volatile bool modoObsatAtivo = true;
 volatile bool disparadoViaWeb = false;
-volatile bool watchdogSensorHabilitado = true;  // Pode ser desativado via Web para testes a seco (sem motor 12V)
+// Em malha aberta o PWM não dispara por falta de sinal; watchdog fica opcional via Web
+volatile bool watchdogSensorHabilitado = false;
 
 // Instâncias de Periféricos e Gravador de Buffers
 Servo esc;
@@ -117,7 +133,7 @@ bool btnLocked = false;
 volatile bool precisaAtualizarLCD = true;
 
 // Parâmetros do Ensaio
-volatile int targetFreq = 230;
+volatile int targetFreq = FREQ_MAX_ALVO;
 volatile int targetTimeSec = 60;
 volatile int remainingTimeSec = 60;
 unsigned long inicioEnsaioMs = 0;
@@ -140,7 +156,7 @@ volatile float curGX = 0.0f;
 volatile float curGY = 0.0f;
 volatile float acelPicoG = 0.0f;
 
-// Variáveis de Malha de Controle da ESC
+// Variáveis de Controle em Malha Aberta da ESC
 volatile int pulsoAtualPWM = MIN_PULSE;
 volatile float setpointDinamicoHz = 0.0f;
 unsigned long timerControle = 0;
@@ -148,13 +164,26 @@ unsigned long timerEnsaioSegundo = 0;
 unsigned long timerSemSinalSensor = 0;
 volatile bool sensorWatchdogFalha = false;
 
-// Tabela de Patamares para o Modo RANDOM
-const int patamaresRandom[7] = {40, 80, 110, 140, 175, 205, 230};
+// Tabela de 7 Patamares Discretos para o Modo RANDOM na faixa validada (25% a 40% PWM)
+const int patamaresPwmRandom[7]  = {1250, 1275, 1300, 1325, 1350, 1375, 1400};
+const int patamaresFreqRandom[7] = {  40,   80,  110,  140,  175,  205,  230};
 int indiceRandomAtual = 0;
 int tempoNoPatamar = 0;
 
 // Protótipos
 void iniciarEnsaio(bool viaWeb = false);
+void processarControleMalhaAberta();
+
+// =====================================================================================
+// FUNÇÃO DE MAPEAMENTO MALHA ABERTA: FREQUÊNCIA ALVO (10..230 Hz) -> PWM (25%..40%)
+// =====================================================================================
+int calcularPwmMalhaAberta(float freqAlvoHz) {
+  if (freqAlvoHz <= 0.0f) return MIN_PULSE;
+  float f = constrain(freqAlvoHz, (float)FREQ_MIN_ALVO, (float)FREQ_MAX_ALVO);
+  float ratio = (f - (float)FREQ_MIN_ALVO) / (float)(FREQ_MAX_ALVO - FREQ_MIN_ALVO);
+  int pwm = PWM_MIN_OPER + (int)roundf(ratio * (float)(PWM_MAX_OPER - PWM_MIN_OPER));
+  return constrain(pwm, PWM_MIN_OPER, PWM_MAX_OPER);
+}
 
 // =====================================================================================
 // FUNÇÕES DE INTERFACE COM O SERVIDOR WEB (CORE 0 <-> CORE 1)
@@ -191,11 +220,11 @@ void iniciarEnsaioViaWeb(const String &modo, int freq, int duracao) {
 
   if (modo == "OBSAT") {
     modoObsatAtivo = true;
-    targetFreq = 230;
+    targetFreq = FREQ_MAX_ALVO;
     targetTimeSec = (duracao > 0 && duracao <= 300) ? duracao : 60;
   } else {
     modoObsatAtivo = false;
-    targetFreq = constrain(freq, 10, 250);
+    targetFreq = constrain(freq, FREQ_MIN_ALVO, FREQ_MAX_ALVO);
     targetTimeSec = constrain(duracao, 5, 300);
     if (modo == "FIXA") currentCustomMode = MODE_FIXA;
     else if (modo == "RAMPA") currentCustomMode = MODE_RAMPA;
@@ -423,7 +452,7 @@ void atualizarTelaLCD() {
       break;
 
     case STATE_CUSTOM_RANDOM_CONFIRM:
-      lcd.setCursor(0, 0); lcd.print("DEGRAUS ALEATOR.");
+      lcd.setCursor(0, 0); lcd.print("DEGRAUS 25%-40% ");
       lcd.setCursor(0, 1);
       if (randomConfirmSel == 0) {
         lcd.print(">["); lcd.write(0); lcd.print("]   [INICIAR] ");
@@ -432,15 +461,18 @@ void atualizarTelaLCD() {
       }
       break;
 
-    case STATE_TEST_RUNNING:
+    case STATE_TEST_RUNNING: {
       lcd.setCursor(0, 0);
-      snprintf(buffer, sizeof(buffer), "TEMPO:%02ds [%s]", remainingTimeSec, disparadoViaWeb ? "WEB" : "IHM");
+      snprintf(buffer, sizeof(buffer), "TEMPO:%3ds [%s]", remainingTimeSec, disparadoViaWeb ? "WEB" : "IHM");
       lcd.print(buffer);
 
+      // Frequência exibida no display limitada ao teto de 230.0 Hz
+      float freqExibida = min((float)freqMedidaHz, (float)FREQ_MAX_ALVO);
       lcd.setCursor(0, 1);
-      snprintf(buffer, sizeof(buffer), " %5.1fHz  %4.2fg ", freqMedidaHz, acelPicoG);
+      snprintf(buffer, sizeof(buffer), " %5.1fHz  %4.2fg ", freqExibida, acelPicoG);
       lcd.print(buffer);
       break;
+    }
 
     case STATE_TEST_FINISHED:
       lcd.setCursor(0, 0); lcd.print("ENSAIO CONCLUIDO");
@@ -468,7 +500,7 @@ void atualizarTelaLCD() {
 }
 
 // =====================================================================================
-// 6. MOTOR CONTROL & DINÂMICA DE MALHA FECHADA
+// 6. CONTROLE DO MOTOR EM MALHA ABERTA (25% A 40% PWM -> 1250 us A 1400 us)
 // =====================================================================================
 void acionarParadaEmergencia(bool falhaSensor) {
   esc.writeMicroseconds(MIN_PULSE);
@@ -483,14 +515,14 @@ void iniciarEnsaio(bool viaWeb) {
   disparadoViaWeb = viaWeb;
   if (!viaWeb && currentState == STATE_OBSAT_CONFIRM) {
     modoObsatAtivo = true;
-    targetFreq = 230;
+    targetFreq = FREQ_MAX_ALVO;
     targetTimeSec = 60;
   } else if (!viaWeb) {
     modoObsatAtivo = false;
   }
 
+  targetFreq = constrain((int)targetFreq, FREQ_MIN_ALVO, FREQ_MAX_ALVO);
   remainingTimeSec = targetTimeSec;
-  pulsoAtualPWM = MIN_PULSE;
   tempoNoPatamar = 0;
   indiceRandomAtual = 0;
   sensorWatchdogFalha = false;
@@ -501,38 +533,22 @@ void iniciarEnsaio(bool viaWeb) {
   dataRecorder.iniciarGravacao(obterModoAtivoString(), targetFreq, targetTimeSec);
 
   currentState = STATE_TEST_RUNNING;
+  processarControleMalhaAberta(); // Aplica imediatamente o PWM inicial da malha aberta
   precisaAtualizarLCD = true;
   timerEnsaioSegundo = millis();
+
+  Serial.printf("[ENSAIO] Modo=%s | FreqAlvo=%d Hz | Duracao=%ds | PWM Inicial=%d us (%.1f%%)\n",
+                obterModoAtivoString().c_str(), targetFreq, targetTimeSec,
+                pulsoAtualPWM, (pulsoAtualPWM - MIN_PULSE) / 10.0f);
 }
 
-// Algoritmo de malha fechada executado a cada 100 ms (10 Hz)
-void processarMalhaControle() {
+// Atualização do PWM em Malha Aberta executada a cada 100 ms (10 Hz)
+void processarControleMalhaAberta() {
   if (currentState != STATE_TEST_RUNNING) return;
 
-  // 1. Definição do Setpoint Dinâmico conforme o Modo de Operação
-  if (modoObsatAtivo || currentCustomMode == MODE_FIXA) {
-    setpointDinamicoHz = (float)targetFreq;
-  }
-  else if (currentCustomMode == MODE_RAMPA) {
-    float tempoDecorrido = (float)(targetTimeSec - remainingTimeSec);
-    float t70 = targetTimeSec * 0.70f;
-
-    if (tempoDecorrido <= t70) {
-      setpointDinamicoHz = 20.0f + ((float)targetFreq - 20.0f) * (tempoDecorrido / t70);
-    } else {
-      float t30 = targetTimeSec * 0.30f;
-      float tempoNaDescida = tempoDecorrido - t70;
-      setpointDinamicoHz = (float)targetFreq * (1.0f - (tempoNaDescida / t30));
-      if (setpointDinamicoHz < 0.0f) setpointDinamicoHz = 0.0f;
-    }
-  }
-  else if (currentCustomMode == MODE_RANDOM) {
-    setpointDinamicoHz = (float)patamaresRandom[indiceRandomAtual];
-  }
-
-  // 2. Watchdog de Segurança Ativo
-  if (watchdogSensorHabilitado && pulsoAtualPWM > (START_PULSE + 30) && freqMedidaHz <= 3.0f) {
-    if (millis() - timerSemSinalSensor > 1500) {
+  // Watchdog opcional (desligado por padrão em malha aberta; habilitável via Web)
+  if (watchdogSensorHabilitado && pulsoAtualPWM >= PWM_MIN_OPER && freqMedidaHz <= 3.0f) {
+    if (millis() - timerSemSinalSensor > 3000) {
       acionarParadaEmergencia(true);
       return;
     }
@@ -540,26 +556,37 @@ void processarMalhaControle() {
     timerSemSinalSensor = millis();
   }
 
-  // 3. Soft-Start Integrativo em Malha Fechada
-  if (pulsoAtualPWM < START_PULSE) {
-    pulsoAtualPWM = START_PULSE;
-  } else {
-    float erro = setpointDinamicoHz - freqMedidaHz;
+  int novoPulso = MIN_PULSE;
 
-    if (abs(erro) > 2.0f) {
-      if (erro > 15.0f) {
-        pulsoAtualPWM += 4;
-      } else if (erro > 0) {
-        pulsoAtualPWM += 1;
-      } else if (erro < -15.0f) {
-        pulsoAtualPWM -= 4;
-      } else {
-        pulsoAtualPWM -= 1;
-      }
+  // 1. OBSAT (230 Hz -> 40% / 1400 us) ou FIXA (10..230 Hz -> 25%..40% / 1250..1400 us)
+  if (modoObsatAtivo || currentCustomMode == MODE_FIXA) {
+    setpointDinamicoHz = (float)constrain((int)targetFreq, FREQ_MIN_ALVO, FREQ_MAX_ALVO);
+    novoPulso = calcularPwmMalhaAberta(setpointDinamicoHz);
+  }
+  // 2. RAMPA: sobe suavemente de 25% até PWM alvo em 70% do tempo e desce nos 30% finais
+  else if (currentCustomMode == MODE_RAMPA) {
+    int pwmAlvo = calcularPwmMalhaAberta((float)targetFreq);
+    float tempoDecorrido = (millis() - inicioEnsaioMs) / 1000.0f;
+    float t70 = max(1.0f, (float)targetTimeSec * 0.70f);
+    float t30 = max(1.0f, (float)targetTimeSec * 0.30f);
+
+    if (tempoDecorrido <= t70) {
+      float frac = constrain(tempoDecorrido / t70, 0.0f, 1.0f);
+      setpointDinamicoHz = (float)FREQ_MIN_ALVO + ((float)targetFreq - (float)FREQ_MIN_ALVO) * frac;
+      novoPulso = PWM_MIN_OPER + (int)roundf((float)(pwmAlvo - PWM_MIN_OPER) * frac);
+    } else {
+      float fracDesc = constrain((tempoDecorrido - t70) / t30, 0.0f, 1.0f);
+      setpointDinamicoHz = (float)targetFreq - ((float)targetFreq - (float)FREQ_MIN_ALVO) * fracDesc;
+      novoPulso = pwmAlvo - (int)roundf((float)(pwmAlvo - PWM_MIN_OPER) * fracDesc);
     }
   }
+  // 3. RANDOM (DEGRAUS): alterna a cada 5s entre 7 níveis na faixa 25% a 40% (1250..1400 us)
+  else if (currentCustomMode == MODE_RANDOM) {
+    setpointDinamicoHz = (float)patamaresFreqRandom[indiceRandomAtual];
+    novoPulso = patamaresPwmRandom[indiceRandomAtual];
+  }
 
-  pulsoAtualPWM = constrain(pulsoAtualPWM, MIN_PULSE, MAX_PULSE_SEG);
+  pulsoAtualPWM = constrain(novoPulso, PWM_MIN_OPER, PWM_MAX_OPER);
   esc.writeMicroseconds(pulsoAtualPWM);
 }
 
@@ -571,12 +598,13 @@ void setup() {
   delay(500);
 
   Serial.println("\n=======================================================");
-  Serial.println("  BANCADA DE VIBRACAO OBSAT - FIRMWARE WEB v3.0        ");
+  Serial.println("  BANCADA DE VIBRACAO OBSAT - MALHA ABERTA WEB v4.0    ");
   Serial.println("  Equipe Ad Astra • IFSC Campus Florianopolis          ");
+  Serial.println("  Faixa Validada: 25% (1250 us) a 40% (1400 us / 230Hz)");
   Serial.println("=======================================================");
 
-  // 1. Configuração I2C na ESP32 (400 kHz Fast-Mode)
-  Wire.begin(21, 22);
+  // 1. Configuração I2C na ESP32 (Placa V2: SDA=26, SCL=25, 400 kHz Fast-Mode)
+  Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
   Wire.setClock(400000);
 
   // 2. Inicialização do Display LCD
@@ -595,7 +623,7 @@ void setup() {
   // 5. Configuração do Servo PWM da ESC (50 Hz no GPIO 13)
   ESP32PWM::allocateTimer(0);
   esc.setPeriodHertz(50);
-  esc.attach(PIN_ESC, MIN_PULSE, 2000);
+  esc.attach(PIN_ESC, MIN_PULSE, MAX_PULSE_ESC);
 
   // Rotina Obrigatória de Armamento da ESC Unidirecional (3,5 segundos a 1000 us)
   Serial.println("[ESC] Enviando pulso neutro de 1000 us para armamento...");
@@ -605,7 +633,7 @@ void setup() {
   // 6. Inicia Servidor Web, Captive Portal e mDNS no Core 0
   iniciarServidorWebCore0();
 
-  Serial.println("[SISTEMA] ESC armada e Plataforma Web ativa!");
+  Serial.println("[SISTEMA] ESC armada e Plataforma Web ativa (Malha Aberta 25%-40%)!");
   currentState = STATE_MENU_MAIN;
   atualizarTelaLCD();
 
@@ -654,11 +682,11 @@ void loop() {
   }
 
   // -----------------------------------------------------------------------------------
-  // TAREFA 3: Malha de Controle da ESC (a cada 100 ms / 10 Hz)
+  // TAREFA 3: Atualização do Controle em Malha Aberta da ESC (a cada 100 ms / 10 Hz)
   // -----------------------------------------------------------------------------------
   if (millis() - timerControle >= 100) {
     timerControle = millis();
-    processarMalhaControle();
+    processarControleMalhaAberta();
   }
 
   // -----------------------------------------------------------------------------------
@@ -701,7 +729,7 @@ void loop() {
         if (acao == ACT_RIGHT || acao == ACT_DOWN) { menuSelection = 1; precisaAtualizarLCD = true; }
         if (acao == ACT_CLICK) {
           if (menuSelection == 0) {
-            targetFreq = 230;
+            targetFreq = FREQ_MAX_ALVO;
             targetTimeSec = 60;
             obsatConfirmSel = 1;
             currentState = STATE_OBSAT_CONFIRM;
@@ -746,7 +774,7 @@ void loop() {
               currentState = STATE_MENU_MAIN;
             } else {
               if (currentCustomMode == MODE_RANDOM) {
-                targetFreq = 230;
+                targetFreq = FREQ_MAX_ALVO;
                 targetTimeSec = 60;
                 randomConfirmSel = 1;
                 currentState = STATE_CUSTOM_RANDOM_CONFIRM;
@@ -766,8 +794,8 @@ void loop() {
         if (acao == ACT_DOWN) { focusRow = 1; precisaAtualizarLCD = true; }
 
         if (focusRow == 0) {
-          if (acao == ACT_LEFT)  { targetFreq = max(10, (int)targetFreq - 5);  precisaAtualizarLCD = true; }
-          if (acao == ACT_RIGHT) { targetFreq = min(250, (int)targetFreq + 5); precisaAtualizarLCD = true; }
+          if (acao == ACT_LEFT)  { targetFreq = max(FREQ_MIN_ALVO, (int)targetFreq - 5); precisaAtualizarLCD = true; }
+          if (acao == ACT_RIGHT) { targetFreq = min(FREQ_MAX_ALVO, (int)targetFreq + 5); precisaAtualizarLCD = true; }
           if (acao == ACT_CLICK) { focusRow = 1; precisaAtualizarLCD = true; }
         } else {
           if (acao == ACT_LEFT)  { buttonNavSel = 0; precisaAtualizarLCD = true; }
